@@ -592,7 +592,7 @@ class Agent(BaseAgent):
             return
 
         if getattr(self.stage, "task_type", "standard") == "track":
-            teacher_name = "model.ckpt-track-nav"
+            teacher_name = "model.ckpt-nav"
         else:
             teacher_name = "model.ckpt-locomotion"
         loco_path = f"{path}/{teacher_name}-{str(id)}.pkl"
@@ -630,6 +630,19 @@ class Agent(BaseAgent):
             model_file_path = os.path.join(path, f"{ckpt_name}-{str(id)}.pkl")
         else:
             model_file_path = os.path.join(path, f"model.ckpt-{str(id)}.pkl")
+
+        # Older Track teacher runs used a two-segment name that is invisible to
+        # the platform probe regex.  Read it once for continuity; all new saves
+        # use the probe-compatible model.ckpt-nav-{id}.pkl name.
+        if (
+            not os.path.exists(model_file_path)
+            and ckpt_name == "model.ckpt-nav"
+        ):
+            legacy_path = os.path.join(
+                path, f"model.ckpt-track-nav-{str(id)}.pkl"
+            )
+            if os.path.exists(legacy_path):
+                model_file_path = legacy_path
 
         if not os.path.exists(model_file_path):
             raise FileNotFoundError(
@@ -719,10 +732,12 @@ class Agent(BaseAgent):
         """
         ckpt_name = getattr(self.stage, "ckpt_name", "model.ckpt-lbc-loco")
         main_path = f"{path}/{ckpt_name}-{str(id)}.pkl"
+        legacy_main_path = f"{path}/model.ckpt-track-lbc-loco-{str(id)}.pkl"
         alias_path = f"{path}/model.ckpt-{str(id)}.pkl"
         teacher_paths = [
-            alias_path,
+            f"{path}/model.ckpt-nav-{str(id)}.pkl",
             f"{path}/model.ckpt-track-nav-{str(id)}.pkl",
+            alias_path,
             f"{path}/model.ckpt-locomotion-{str(id)}.pkl",
         ]
 
@@ -741,6 +756,8 @@ class Agent(BaseAgent):
         is_eval = getattr(self, "is_eval", False)
         if is_eval:
             vision_path = main_path if os.path.exists(main_path) else None
+            if vision_path is None and os.path.exists(legacy_main_path):
+                vision_path = legacy_main_path
             if vision_path is None and _is_lbc_checkpoint(alias_path):
                 vision_path = alias_path
             if vision_path is None:
@@ -755,15 +772,22 @@ class Agent(BaseAgent):
             return
 
         # 训练期路径 P1: 续训 main ckpt
-        if os.path.exists(main_path):
+        resume_path = (
+            main_path
+            if os.path.exists(main_path)
+            else legacy_main_path
+            if os.path.exists(legacy_main_path)
+            else None
+        )
+        if resume_path is not None:
             self.algorithm.load(
-                main_path,
+                resume_path,
                 expected_format=self.algorithm_name,
                 load_optimizer=True,
             )
-            self.cur_model_name = main_path
+            self.cur_model_name = resume_path
             self.logger.info(
-                f"[LBC-Loco] Loaded main ckpt {main_path} "
+                f"[LBC-Loco] Loaded main ckpt {resume_path} "
                 f"(iter={self.algorithm.current_iteration})"
             )
             return

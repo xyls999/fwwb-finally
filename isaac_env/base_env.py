@@ -615,7 +615,7 @@ def apply_usr_conf_to_env_cfg(env_cfg, usr_conf: dict, logger=None):
 
             # --- [terrain.track] track-specific parameters ---
             # 覆盖 TrackTerrainGeneratorCfg 的 track_length、num_parallel_tracks、
-            # sub_terrains_random、sub_terrains_order 等参数。
+            # sub_terrains_order 等平台校验允许的参数。
             track_conf = terrain_conf.get("track", {})
             if track_conf and hasattr(tg, "track_length"):
                 # track_length → num_rows (X-axis, sub-terrain sequence)
@@ -632,22 +632,19 @@ def apply_usr_conf_to_env_cfg(env_cfg, usr_conf: dict, logger=None):
                     tg.num_cols = int(npt)  # num_cols is overridden by num_parallel_tracks
                     _log(f"[terrain.track] Set num_parallel_tracks={npt} (num_cols={npt})")
 
-                # sub_terrains_random
-                sr = track_conf.get("sub_terrains_random")
-                if sr is not None:
-                    tg.sub_terrains_random = bool(sr)
-                    _log(f"[terrain.track] Set sub_terrains_random={sr}")
-
                 # sub_terrains_order (explicit) takes priority over sub_terrains (shorthand)
                 sto = track_conf.get("sub_terrains_order")
                 if sto is not None and isinstance(sto, list):
-                    tg.sub_terrains_order = list(sto)
-                    _log(f"[terrain.track] Set sub_terrains_order={sto}")
+                    track_order = list(sto)
                 else:
                     st = track_conf.get("sub_terrains")
                     if st is not None and isinstance(st, list):
-                        tg.sub_terrains_order = list(st)
-                        _log(f"[terrain.track] Set sub_terrains_order={st} (from sub_terrains)")
+                        track_order = list(st)
+                    else:
+                        track_order = None
+                if track_order is not None:
+                    tg.sub_terrains_order = track_order
+                    _log(f"[terrain.track] Set sub_terrains_order={track_order}")
 
                 # track_wall_enabled / track_wall_height / track_wall_thickness
                 twe = track_conf.get("track_wall_enabled")
@@ -674,7 +671,6 @@ def apply_usr_conf_to_env_cfg(env_cfg, usr_conf: dict, logger=None):
                 _track_meta_keys = {
                     "track_length",
                     "num_parallel_tracks",
-                    "sub_terrains_random",
                     "sub_terrains_order",
                     "sub_terrains",
                     "track_wall_enabled",
@@ -3032,7 +3028,6 @@ if __name__ == "__main__":
             },
             # "track": {
             #     "track_length": 5,
-            #     "sub_terrains_random": False,
             #     "sub_terrains": ["pyramid_stairs", "pyramid_slope", "maze"],
             # },
         },

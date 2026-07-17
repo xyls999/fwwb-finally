@@ -38,11 +38,37 @@ class RewardProcess(RewardProcessBase):
     # Locomotion quality rewards
     # -----------------------------------------------------------------------
 
-    def _reward_track_lin_vel_xy(self, std: float = 0.25, command_name: str = "base_velocity"):
+    @staticmethod
+    def _velocity_tracking_error(
+        cmd_xy: torch.Tensor,
+        actual_xy: torch.Tensor,
+        forward_overspeed_tolerance: float = 0.0,
+    ) -> torch.Tensor:
+        """Squared XY error with a forward-only overspeed tolerance band."""
+        tolerance = max(float(forward_overspeed_tolerance), 0.0)
+        lag_error = torch.clamp(cmd_xy[:, 0] - actual_xy[:, 0], min=0.0)
+        overspeed_error = torch.clamp(
+            actual_xy[:, 0] - cmd_xy[:, 0] - tolerance,
+            min=0.0,
+        )
+        forward_error = lag_error + overspeed_error
+        lateral_error = cmd_xy[:, 1] - actual_xy[:, 1]
+        return torch.square(forward_error) + torch.square(lateral_error)
+
+    def _reward_track_lin_vel_xy(
+        self,
+        std: float = 0.25,
+        command_name: str = "base_velocity",
+        forward_overspeed_tolerance: float = 0.0,
+    ):
         asset = self._get_robot_asset()
         cmd = self._tracking_command(command_name)
-        error = cmd[:, :2] - asset.data.root_lin_vel_b[:, :2]
-        return torch.exp(-torch.sum(torch.square(error), dim=1) / max(std * std, 1e-6))
+        error = self._velocity_tracking_error(
+            cmd[:, :2],
+            asset.data.root_lin_vel_b[:, :2],
+            forward_overspeed_tolerance,
+        )
+        return torch.exp(-error / max(std * std, 1e-6))
 
     def _reward_command_speed_advantage(
         self,
@@ -324,6 +350,7 @@ class RewardProcess(RewardProcessBase):
         posture_std: float = 0.25,
         power_scale: float = 35.0,
         posture_weight: float = 0.6,
+        forward_overspeed_tolerance: float = 0.0,
     ):
         """Small bounded bonus aligned with time, posture, and energy scores.
 
@@ -338,7 +365,11 @@ class RewardProcess(RewardProcessBase):
         cmd_speed = torch.linalg.norm(cmd_xy, dim=1)
         moving_cmd = cmd_speed > min_command
 
-        vel_error = torch.sum(torch.square(cmd_xy - actual_xy), dim=1)
+        vel_error = self._velocity_tracking_error(
+            cmd_xy,
+            actual_xy,
+            forward_overspeed_tolerance,
+        )
         tracking_score = torch.exp(-vel_error / max(tracking_std * tracking_std, 1e-6))
 
         roll, pitch = self._quat_to_roll_pitch(asset.data.root_quat_w)
@@ -379,6 +410,14 @@ class RewardProcess(RewardProcessBase):
         except Exception:
             pass
         return failure.float()
+
+    def _reward_timeout(self):
+        """Penalize episodes that consume the full time budget without finishing.
+
+        This is intentionally separate from ``termination`` because that term
+        excludes ``time_outs`` to distinguish falls from unfinished runs.
+        """
+        return self.env.termination_manager.time_outs.float()
 
     def _reward_action_smoothness(self):
         """2nd-order action smoothness penalty (squared action acceleration).
@@ -816,6 +855,49 @@ class RewardProcess(RewardProcessBase):
             temperature=temperature,
         )
         return torch.clamp(wall_score - wall_score_threshold, min=0.0) * gate
+
+    def _reward_wall_clearance(
+        self,
+        obstacle_threshold: float = -0.48,
+        front_cols: int = 14,
+        body_y_start: int = 1,
+        body_y_end: int = 15,
+        min_open_fraction: float = 0.82,
+        temperature: float = 0.16,
+        maze_goal_dist_gate: float = 14.0,
+        maze_gate_obstacle_threshold: float = -0.80,
+    ):
+        """Penalize insufficient free scan space before actual wall contact.
+
+        Unlike ``wall_collision``, this term uses the open fraction of a wide
+        near-field sector.  It therefore creates a safety margin around walls
+        and still acts while the robot is stationary.
+        """
+        grid = self._height_grid()
+        if grid is None:
+            return torch.zeros(self.env.num_envs, device=self.env.device)
+
+        front_cols = max(1, min(int(front_cols), grid.shape[2]))
+        body_y_start = max(0, min(int(body_y_start), grid.shape[1] - 1))
+        body_y_end = max(body_y_start + 1, min(int(body_y_end), grid.shape[1]))
+        sector = grid[:, body_y_start:body_y_end, :front_cols]
+        open_probability = torch.sigmoid(
+            (sector - obstacle_threshold) / max(temperature, 1e-6)
+        )
+        open_fraction = open_probability.mean(dim=(1, 2))
+        min_open_fraction = min(max(float(min_open_fraction), 1e-6), 1.0)
+        clearance_deficit = torch.clamp(
+            (min_open_fraction - open_fraction) / min_open_fraction,
+            min=0.0,
+            max=1.0,
+        )
+        gate = self._maze_context_gate(
+            grid,
+            goal_dist_gate=maze_goal_dist_gate,
+            obstacle_threshold=maze_gate_obstacle_threshold,
+            temperature=temperature,
+        )
+        return clearance_deficit * gate
 
     def _reward_wall_collision(
         self,

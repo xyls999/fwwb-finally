@@ -30,9 +30,9 @@ sub_terrains = ["pyramid_slope", "pyramid_slope_inv", "pyramid_stairs", "pyramid
 enable_domain_rand = true
 randomize_friction = true
 friction_range = [0.45, 1.4]
-push_robots = false
-push_interval_s = 15
-max_push_vel_xy = 0.5
+push_robots = true
+push_interval_s = 12
+max_push_vel_xy = 0.2
 
 [noise]
 add_noise = true
@@ -44,12 +44,12 @@ pos = [0.0, 0.0, 0.35]
 resampling_time = [2.5, 4.0]
 
 [commands.limit]
-lin_vel_x = [0.0, 0.8]
+lin_vel_x = [0.0, 0.35]
 lin_vel_y = [-0.3, 0.3]
 ang_vel_z = [-1.5, 1.5]
 
 [commands.ranges]
-lin_vel_x = [0.8, 0.8]
+lin_vel_x = [0.35, 0.35]
 lin_vel_y = [0.0, 0.0]
 ang_vel_yaw = [0.0, 0.0]
 
@@ -68,11 +68,11 @@ log_interval = 20
 save_interval = 50
 save_time_interval_seconds = 180
 num_steps_per_env = 24
-# Progressive DAgger: resume the distilled student, gradually let it drive the
-# environment, and keep training against privileged teacher labels on the
-# student-induced state distribution.
-student_drive = true
-dagger_training = true
+# First distillation stage: the frozen teacher drives the environment while the
+# vision student learns its privileged latent. Enable DAgger only after a
+# student checkpoint has converged enough to drive safely.
+student_drive = false
+dagger_training = false
 dagger_start_ratio = 0.25
 dagger_end_ratio = 1.0
 dagger_ramp_iterations = 500

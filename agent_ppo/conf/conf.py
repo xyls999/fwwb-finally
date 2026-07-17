@@ -167,7 +167,7 @@ class TrackNavConfig(LocomotionConfig):
     task_type = "track"
     # Keep teacher fine-tuning separate from the platform alias and the frozen
     # vision-student checkpoint produced by TrackLBCLocoConfig.
-    ckpt_name = "model.ckpt-track-nav"
+    ckpt_name = "model.ckpt-nav"
     num_goal_obs = 3
     lr = 1.5e-5
     num_learning_epochs = 3
@@ -247,7 +247,8 @@ class TrackLBCLocoConfig(LBCLocoConfig):
 
     name = "track_lbc_loco"
     task_type = "track"
-    ckpt_name = "model.ckpt-track-lbc-loco"
+    # Single alpha segment keeps the checkpoint visible to the platform probe.
+    ckpt_name = "model.ckpt-lbc"
     num_goal_obs = 3
 
 
@@ -270,9 +271,10 @@ class Config:
 
     # Explicit stage selector for both training and evaluation.
     # 训练和评估均显式使用该阶段，避免环境名称误改模型结构。
-    # Train the privileged Track teacher.  The vision student is not built or
-    # added to the PPO optimizer in this stage, so its checkpoint stays frozen.
-    CURRENT = TrackNavConfig
+    # Distill the frozen Track teacher into the depth-camera student.  The LBC
+    # optimizer contains only vision_encoder parameters; teacher weights remain
+    # immutable throughout this stage.
+    CURRENT = TrackLBCLocoConfig
 
     @staticmethod
     def load_conf(logger):
