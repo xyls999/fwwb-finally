@@ -12,6 +12,37 @@ import math
 
 import torch
 import torch.nn.functional as F
+_HEIGHT_SCAN_ROWS = 16
+_HEIGHT_SCAN_COLS = 16
+_HEIGHT_SCAN_DIM = _HEIGHT_SCAN_ROWS * _HEIGHT_SCAN_COLS
+
+
+def zero_near_height_scan(
+    obs: torch.Tensor,
+    scan_start: int,
+    near_cols: int = 5,
+) -> torch.Tensor:
+    """Mask configurable near scan columns while preserving observation shape."""
+    scan_end = scan_start + _HEIGHT_SCAN_DIM
+    if obs.shape[-1] < scan_end:
+        raise ValueError(
+            f"Observation dim {obs.shape[-1]} is too small for height_scan "
+            f"slice [{scan_start}:{scan_end}]."
+        )
+
+    near_cols = int(near_cols)
+    if not 0 <= near_cols <= _HEIGHT_SCAN_COLS:
+        raise ValueError(
+            f"near_cols must be in [0, {_HEIGHT_SCAN_COLS}], got {near_cols}."
+        )
+
+    masked_obs = obs.clone()
+    scan = masked_obs[..., scan_start:scan_end].reshape(
+        *masked_obs.shape[:-1], _HEIGHT_SCAN_ROWS, _HEIGHT_SCAN_COLS
+    )
+    if near_cols:
+        scan[..., :, :near_cols] = 0.0
+    return masked_obs
 
 
 def depth_camera_image(env) -> torch.Tensor:
