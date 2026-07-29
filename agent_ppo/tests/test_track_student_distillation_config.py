@@ -12,7 +12,7 @@ import torch.nn as nn
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from agent_ppo.conf.conf import Config, TrackLBCLocoConfig  # noqa: E402
+from agent_ppo.conf.conf import Config, TrackLBCLocoConfig, TrackNavConfig  # noqa: E402
 
 algorithm_spec = importlib.util.spec_from_file_location(
     "algorithm_lbc_under_test", ROOT / "agent_ppo" / "algorithm" / "algorithm_lbc.py"
@@ -32,10 +32,12 @@ class TrackStudentDistillationConfigTest(unittest.TestCase):
             cls.config = tomllib.load(config_file)
 
     def test_selects_track_visual_distillation_stage(self):
-        self.assertIs(Config.CURRENT, TrackLBCLocoConfig)
+        # Teacher PPO retraining is the current first stage; visual
+        # distillation remains available explicitly as TrackLBCLocoConfig.
+        self.assertIs(Config.CURRENT, TrackNavConfig)
         self.assertEqual(TrackLBCLocoConfig.task_type, "track")
         self.assertEqual(TrackLBCLocoConfig.algorithm, "lbc_loco")
-        self.assertEqual(TrackLBCLocoConfig.ckpt_name, "model.ckpt-lbc")
+        self.assertEqual(TrackLBCLocoConfig.ckpt_name, "model.ckpt-track-lbc-loco")
 
     def test_distillation_matches_teacher_command_distribution(self):
         self.assertNotIn("sub_terrains_random", self.config["terrain"]["track"])

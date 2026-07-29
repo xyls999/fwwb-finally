@@ -1,9 +1,9 @@
 # -*- coding: UTF-8 -*-
 ###########################################################################
-# Copyright  1998 - 2026 Tencent. All Rights Reserved.
+# Copyright © 1998 - 2026 Tencent. All Rights Reserved.
 ###########################################################################
 """
-RewardProcess  PPO locomotion and pure-RL maze navigation rewards.
+RewardProcess — PPO locomotion and pure-RL maze navigation rewards.
 
 The locomotion terms keep the pretrained gait stable.  The navigation terms
 shape target-facing progress, completion, wall avoidance, and a very small
@@ -36,39 +36,14 @@ class RewardProcess(RewardProcessBase):
 
     # -----------------------------------------------------------------------
     # Locomotion quality rewards
+    # 运动质量奖励
     # -----------------------------------------------------------------------
 
-    @staticmethod
-    def _velocity_tracking_error(
-        cmd_xy: torch.Tensor,
-        actual_xy: torch.Tensor,
-        forward_overspeed_tolerance: float = 0.0,
-    ) -> torch.Tensor:
-        """Squared XY error with a forward-only overspeed tolerance band."""
-        tolerance = max(float(forward_overspeed_tolerance), 0.0)
-        lag_error = torch.clamp(cmd_xy[:, 0] - actual_xy[:, 0], min=0.0)
-        overspeed_error = torch.clamp(
-            actual_xy[:, 0] - cmd_xy[:, 0] - tolerance,
-            min=0.0,
-        )
-        forward_error = lag_error + overspeed_error
-        lateral_error = cmd_xy[:, 1] - actual_xy[:, 1]
-        return torch.square(forward_error) + torch.square(lateral_error)
-
-    def _reward_track_lin_vel_xy(
-        self,
-        std: float = 0.25,
-        command_name: str = "base_velocity",
-        forward_overspeed_tolerance: float = 0.0,
-    ):
+    def _reward_track_lin_vel_xy(self, std: float = 0.25, command_name: str = "base_velocity"):
         asset = self._get_robot_asset()
         cmd = self._tracking_command(command_name)
-        error = self._velocity_tracking_error(
-            cmd[:, :2],
-            asset.data.root_lin_vel_b[:, :2],
-            forward_overspeed_tolerance,
-        )
-        return torch.exp(-error / max(std * std, 1e-6))
+        error = cmd[:, :2] - asset.data.root_lin_vel_b[:, :2]
+        return torch.exp(-torch.sum(torch.square(error), dim=1) / max(std * std, 1e-6))
 
     def _reward_command_speed_advantage(
         self,
@@ -106,7 +81,7 @@ class RewardProcess(RewardProcessBase):
     def _reward_feet_air_time(self, command_name: str = "base_velocity", threshold: float = 0.5):
         """Reward long steps (feet air time above threshold when moving).
 
-
+        奖励长步幅（移动时脚部滞空时间超过阈值）。
         Ref: Rudin et al., "Learning to Walk in Minutes", RSS 2022 (legged_gym).
         """
         sensor_cfg = self._get_foot_sensor_cfg()
@@ -190,8 +165,8 @@ class RewardProcess(RewardProcessBase):
         """Reward swing feet moving forward enough to follow the body on stairs.
 
         This complements feet_clearance: clearance helps the foot avoid stair
-        edges vertically, while this term encourages the swing footespecially
-        the rear feetto reach forward instead of taking a short high step that
+        edges vertically, while this term encourages the swing foot—especially
+        the rear feet—to reach forward instead of taking a short high step that
         still lands on the stair edge.
         """
         sensor_cfg = self._get_foot_sensor_cfg()
@@ -216,8 +191,8 @@ class RewardProcess(RewardProcessBase):
     def _reward_feet_slide(self):
         """Penalize feet sliding on the ground (velocity while in contact).
 
-
-         net_forces_w_history  3D  +  max
+        惩罚脚部在地面上的滑动（接触时的速度）。
+        使用 net_forces_w_history 的 3D 力范数 + 多帧取 max 判定接触。
         Ref: Miki et al., Science Robotics 2022.
         """
         sensor_cfg = self._get_foot_sensor_cfg()
@@ -239,29 +214,29 @@ class RewardProcess(RewardProcessBase):
     ):
         """Penalize joint position deviation from default pose.
 
-
+        惩罚关节位置偏离默认姿态；静止时惩罚倍增（鼓励站立保持默认姿势）。
         Ref: Kumar et al., "RMA: Rapid Motor Adaptation", RSS 2021.
 
         Bug fix: original code used `cmd > 0.0` (exact-zero check).
         Since velocity commands are sampled from continuous distributions, the
         probability of all three components being EXACTLY 0.0 simultaneously is
-        essentially zero  stand_still_scale never fired in practice.
+        essentially zero — stand_still_scale never fired in practice.
         Fixed to use `cmd > cmd_threshold` (default 0.1 m/s equivalent) so the
         scale activates whenever the robot is genuinely commanded to stand still.
 
-         `cmd > 0.0`
-         0 stand_still_scale
-         `cmd > cmd_threshold` 0.1
+        原始实现使用 `cmd > 0.0`（精确零判断）。由于速度指令来自连续分布，
+        三个分量同时精确等于 0 的概率几乎为零，stand_still_scale 实际上从不生效。
+        修复为 `cmd > cmd_threshold`（默认 0.1），让真正的零速指令时才放大惩罚。
 
         Args:
-            stand_still_scale: Penalty multiplier when standing still (cmd  0).
-                               cmd  0
+            stand_still_scale: Penalty multiplier when standing still (cmd ≈ 0).
+                               静止（cmd ≈ 0）时的惩罚倍数。
             velocity_threshold: Body velocity threshold to confirm robot is not moving (m/s).
-                                 (m/s)
+                                机体速度阈值，低于此值判定为静止 (m/s)。
             cmd_threshold: Command norm threshold below which robot is "standing still" (m/s).
-                            (m/s)
+                           速度指令模长阈值，低于此值视为零速指令 (m/s)。
             ang_cmd_threshold: Yaw-rate command threshold below which robot is treated as not turning.
-
+                               偏航角速度指令阈值，低于此值视为未被要求转向。
         """
         asset = self._get_robot_asset()
         cmd = self._tracking_command("base_velocity")
@@ -290,9 +265,9 @@ class RewardProcess(RewardProcessBase):
     ):
         """Penalize body oscillation and leg fidgeting under near-zero commands.
 
-         0
-        /
-        pitch/roll
+        连续命令采样几乎不会精确落在 0 速度，因此“站立不动”往往训练不足。
+        本奖励在近零线速度/角速度命令带内激活，直接惩罚机身上下晃动、
+        pitch/roll 摇摆以及小腿频繁抬放造成的关节速度。
 
         Args:
             lin_cmd_threshold: Near-zero threshold for XY linear command norm (m/s).
@@ -350,7 +325,6 @@ class RewardProcess(RewardProcessBase):
         posture_std: float = 0.25,
         power_scale: float = 35.0,
         posture_weight: float = 0.6,
-        forward_overspeed_tolerance: float = 0.0,
     ):
         """Small bounded bonus aligned with time, posture, and energy scores.
 
@@ -365,11 +339,7 @@ class RewardProcess(RewardProcessBase):
         cmd_speed = torch.linalg.norm(cmd_xy, dim=1)
         moving_cmd = cmd_speed > min_command
 
-        vel_error = self._velocity_tracking_error(
-            cmd_xy,
-            actual_xy,
-            forward_overspeed_tolerance,
-        )
+        vel_error = torch.sum(torch.square(cmd_xy - actual_xy), dim=1)
         tracking_score = torch.exp(-vel_error / max(tracking_std * tracking_std, 1e-6))
 
         roll, pitch = self._quat_to_roll_pitch(asset.data.root_quat_w)
@@ -387,8 +357,8 @@ class RewardProcess(RewardProcessBase):
     def _reward_feet_stumble(self):
         """Penalize feet hitting vertical surfaces (stair edges, walls).
 
-         > 5
-         5  legged_gym
+        惩罚脚撞到垂直面（台阶边缘、墙壁）。水平力 > 5× 垂直力时触发。
+        阈值 5× 对齐 legged_gym 原版。
         """
         sensor_cfg = self._get_foot_sensor_cfg()
         contact_sensor = self.env.scene.sensors[sensor_cfg.name]
@@ -399,8 +369,8 @@ class RewardProcess(RewardProcessBase):
     def _reward_termination(self):
         """Penalize real failures (terminated AND NOT timed-out).
 
-           legged_gym `reset_buf * ~time_out_buf`
-        ""
+        惩罚真正的失败（被终止 且 非超时截断），对应 legged_gym `reset_buf * ~time_out_buf` 逻辑。
+        防止策略学会"倒地不起"以规避其他惩罚。
         """
         term_mgr = self.env.termination_manager
         failure = term_mgr.terminated & ~term_mgr.time_outs
@@ -411,20 +381,12 @@ class RewardProcess(RewardProcessBase):
             pass
         return failure.float()
 
-    def _reward_timeout(self):
-        """Penalize episodes that consume the full time budget without finishing.
-
-        This is intentionally separate from ``termination`` because that term
-        excludes ``time_outs`` to distinguish falls from unfinished runs.
-        """
-        return self.env.termination_manager.time_outs.float()
-
     def _reward_action_smoothness(self):
         """2nd-order action smoothness penalty (squared action acceleration).
 
-
-        a_t - 2*a_{t-1} + a_{t-2}  action_rate
-         env  prev_prev_action
+        动作二阶平滑惩罚（动作加速度的平方和）。
+        a_t - 2*a_{t-1} + a_{t-2} 的平方和，比一阶 action_rate 更能抑制抖动。
+        在 env 上缓存 prev_prev_action 以跨调用维持状态。
         """
         curr = self.env.action_manager.action
         prev = self.env.action_manager.prev_action
@@ -435,23 +397,20 @@ class RewardProcess(RewardProcessBase):
         return torch.sum(torch.square(accel), dim=1)
 
     def _reward_energy(self):
-        """Energy penalty: sum of |torque  joint_velocity|.
+        """Energy penalty: sum of |torque × joint_velocity|.
 
-
-         energy
+        能耗惩罚：扭矩绝对值与关节角速度的乘积之和。
+        对应赛题 energy 评分项，鼓励高效步态。
         """
         asset = self._get_robot_asset()
         return torch.sum(torch.abs(asset.data.applied_torque * asset.data.joint_vel), dim=1)
 
     def _reward_energy_score_formula(self):
-        """Platform-aligned energy score: exp(-0.01 * sum(|torque  joint_vel|)).
-
-         0.01  base_scorer.py
-        energy_score = 100 * exp(-0.01 * mean_energy)
-         (0, 1] 1
-        """
+        """Match the competition energy-score shape used by the K16 Teacher."""
         asset = self._get_robot_asset()
-        power = torch.sum(torch.abs(asset.data.applied_torque * asset.data.joint_vel), dim=1)
+        power = torch.sum(
+            torch.abs(asset.data.applied_torque * asset.data.joint_vel), dim=1
+        )
         return torch.exp(-0.01 * power)
 
     def _reward_pose_score_formula(self):
@@ -463,14 +422,7 @@ class RewardProcess(RewardProcessBase):
         return torch.exp(-5.0 * pose_deviation)
 
     def _reward_posture_stability(self):
-        """Penalize rapid changes in roll and pitch (1st-order finite difference).
-
-         roll/pitch
-
-
-
-        roll/pitch
-        """
+        """Penalize first-order roll/pitch changes to reduce body oscillation."""
         asset = self._get_robot_asset()
         roll, pitch = self._quat_to_roll_pitch(asset.data.root_quat_w)
 
@@ -491,17 +443,16 @@ class RewardProcess(RewardProcessBase):
 
         self.env._posture_prev_roll = roll.clone()
         self.env._posture_prev_pitch = pitch.clone()
-
         return roll_rate + pitch_rate
 
     def _reward_correct_base_height(self, target_height: float = 0.38):
         """Penalize deviation of base height from target (squared).
 
-
-         posture Go2   0.38 m
+        惩罚机身高度偏离目标高度（平方误差）。
+        对应赛题 posture 评分项。Go2 标准站立高度 ≈ 0.38 m。
 
         Args:
-            target_height: Target base height in meters. /
+            target_height: Target base height in meters. / 目标机身高度（米）。
         """
         asset = self._get_robot_asset()
         return torch.square(asset.data.root_pos_w[:, 2] - target_height)
@@ -509,9 +460,9 @@ class RewardProcess(RewardProcessBase):
     def _reward_hip_to_default(self):
         """Penalize hip joint deviation from default angle (squared sum).
 
-
-        Go2  0 FL=0, FR=3, RL=6, RR=9
-
+        惩罚髋关节偏离默认角度（平方和）。
+        Go2 髋关节为每腿第 0 个关节：FL=0, FR=3, RL=6, RR=9。
+        辅助保持自然站姿，防止外八或内八步态。
         """
         asset = self._get_robot_asset()
         hip_idx = [0, 3, 6, 9]
@@ -519,26 +470,26 @@ class RewardProcess(RewardProcessBase):
         return torch.sum(torch.square(hip_dev), dim=1)
 
     def _reward_front_hip_to_default(self):
-        """Penalize front-hip splay (only FL=0, FR=3).
-
-
-
-        """
+        """Preserve the K16 front-leg shape regularizer during fine-tuning."""
         asset = self._get_robot_asset()
         front_hip_idx = [0, 3]
-        front_hip_dev = asset.data.joint_pos[:, front_hip_idx] - asset.data.default_joint_pos[:, front_hip_idx]
+        front_hip_dev = (
+            asset.data.joint_pos[:, front_hip_idx]
+            - asset.data.default_joint_pos[:, front_hip_idx]
+        )
         return torch.sum(torch.square(front_hip_dev), dim=1)
 
     # -----------------------------------------------------------------------
     # Gait quality rewards (Round-4 addition)
+    # 步态质量奖励（第四轮新增）
     # -----------------------------------------------------------------------
 
     def _reward_dof_vel(self):
         """Penalize large joint velocities (L2 norm of joint velocity vector).
 
-         L2
-        ""
-        Ref: baseline gait regularization reward design.
+        惩罚过大的关节速度（关节速度向量的 L2 范数）。
+        关节速度无约束是步态"鬼畜"的根本原因之一；该惩罚鼓励流畅、低速摆腿。
+        Ref: agent_diy/feature/reward_process.py
         """
         asset = self._get_robot_asset()
         return torch.sum(torch.square(asset.data.joint_vel), dim=1)
@@ -546,14 +497,14 @@ class RewardProcess(RewardProcessBase):
     def _reward_base_lateral_vel(self, command_name: str = "base_velocity"):
         """Penalize untracked lateral (Y-axis) velocity to prevent crab walking.
 
-        ****
+        惩罚**未被指令覆盖**的侧向速度，防止螃蟹步或横向侧滑。
 
-         root_lin_vel_b[:,1] lin_vel_y
-        [-0.3, 0.3]
-        track_lin_vel_xy
+        注意：不能无条件惩罚 root_lin_vel_b[:,1]，因为速度指令中含有 lin_vel_y
+        分量（[-0.3, 0.3]），机器人有时被要求侧向行走。无条件惩罚会与
+        track_lin_vel_xy 正向奖励产生梯度冲突。
 
-         ( - )""
-        0
+        正确做法：惩罚 (实际侧向速度 - 指令侧向速度)²，即"横移误差"。
+        机器人照指令侧走时误差≈0，不罚；无指令自发侧漂时才受惩罚。
         Ref: custom_rewards.py penalize_base_lat_vel_l2 (error-based variant)
         """
         asset = self._get_robot_asset()
@@ -578,10 +529,10 @@ class RewardProcess(RewardProcessBase):
     def _reward_air_time_variance_penalty(self):
         """Penalize variance in per-foot air time to enforce gait rhythm symmetry.
 
-         trot
-         posture  energy
-         clamp(max=0.5s)
-        Ref: baseline gait regularization reward design.
+        惩罚各脚滞空时间的方差，促进对称步态节律（如 trot）。
+        对称步态更稳定、更节能，有助于提高 posture 与 energy 评分。
+        使用 clamp(max=0.5s) 避免单脚异常值主导方差计算。
+        Ref: agent_diy/feature/reward_process.py
         """
         sensor_cfg = self._get_foot_sensor_cfg()
         contact_sensor = self.env.scene.sensors[sensor_cfg.name]
@@ -597,10 +548,10 @@ class RewardProcess(RewardProcessBase):
     ):
         """Penalize uncommanded pivoting: rotating on the spot without lifting feet.
 
-        < lin_vel_threshold
-        > ang_vel_threshold yaw
-        lift & place
-
+        惩罚非指令要求的原地蹭脚转弯——线速度低（< lin_vel_threshold）但偏航角速度高
+        （> ang_vel_threshold），且没有明显 yaw 命令时，仍有多脚接触地面则给予惩罚。
+        鼓励通过迈步（lift & place）完成转弯，而非用脚蹭地旋转，减少关节磨损和
+        步态不自然。
         When the local navigator explicitly commands a large yaw rate, this
         penalty is gated off so emergency in-place turns do not fight the rule
         controller.
@@ -608,9 +559,9 @@ class RewardProcess(RewardProcessBase):
 
         Args:
             lin_vel_threshold: Max horizontal speed (m/s) for pivoting detection.
-                                (m/s)
+                               判定原地旋转的最大水平速度阈值 (m/s)。
             ang_vel_threshold: Min yaw rate (rad/s) for pivoting detection.
-                                (rad/s)
+                               判定原地旋转的最小偏航角速度阈值 (rad/s)。
             command_name: Velocity command name.
             yaw_cmd_threshold: Yaw command above which pivoting is considered commanded.
         """
@@ -640,7 +591,7 @@ class RewardProcess(RewardProcessBase):
 
     # -----------------------------------------------------------------------
     # Goal-reaching rewards (activated only in track terrain)
-    #  track
+    # 目标到达奖励（仅 track 地形时激活）
     # -----------------------------------------------------------------------
 
     def _goal_delta_body(self):
@@ -669,8 +620,18 @@ class RewardProcess(RewardProcessBase):
         local_y = sin_h * delta_w[:, 0] + cos_h * delta_w[:, 1]
         return torch.stack((local_x, local_y), dim=1), torch.linalg.norm(delta_w, dim=1)
 
+    def _has_valid_goal(self):
+        goal = getattr(self.env, "goal_positions", None)
+        return (
+            goal is not None
+            and hasattr(goal, "shape")
+            and goal.ndim >= 2
+            and goal.shape[0] == self.env.num_envs
+            and goal.shape[1] >= 2
+        )
+
     # -----------------------------------------------------------------------
-    # Scan helper  pure height_scanner grid, no navigation.py dependency
+    # Scan helper — pure height_scanner grid, no navigation.py dependency
     # -----------------------------------------------------------------------
 
     def _height_grid(self):
@@ -678,7 +639,28 @@ class RewardProcess(RewardProcessBase):
         if scanner is None:
             return None
         scan = scanner.data.pos_w[:, 2:3] - scanner.data.ray_hits_w[..., 2]
-        return scan.view(self.env.num_envs, 16, 16)
+        if scan.ndim != 2 or scan.shape[0] != self.env.num_envs or scan.shape[1] != 256:
+            return None
+        # Invalid ray hits must not poison every reward term with NaN/Inf.
+        scan = torch.nan_to_num(scan, nan=0.0, posinf=0.0, neginf=0.0)
+        return scan.reshape(self.env.num_envs, 16, 16)
+
+    def _maze_phase_gate(self, goal_dist_gate: float = 20.0):
+        """Gate maze shaping by measured distance to the public final goal.
+
+        K16 used a 20 m final-goal gate.  Unlike the previous segment estimate,
+        this does not assume that every generated Track is exactly 36 m long.
+        Missing/invalid goals return a closed gate instead of enabling shaping.
+        """
+        if not self._has_valid_goal():
+            return torch.zeros(self.env.num_envs, device=self.env.device)
+        try:
+            _, goal_dist = self._goal_delta_body()
+            valid = torch.isfinite(goal_dist)
+            gate = valid & (goal_dist <= max(float(goal_dist_gate), 0.0))
+            return gate.to(device=self.env.device, dtype=torch.float)
+        except Exception:
+            return torch.zeros(self.env.num_envs, device=self.env.device)
 
     def _goal_vector_body(self):
         local_goal, dist = self._goal_delta_body()
@@ -696,18 +678,61 @@ class RewardProcess(RewardProcessBase):
             return torch.zeros(sector.shape[0], device=sector.device)
         return torch.sigmoid((obstacle_threshold - sector) / max(temperature, 1e-6)).mean(dim=(1, 2))
 
+    def _maze_front_block_intensity(
+        self,
+        grid: torch.Tensor | None,
+        obstacle_threshold: float = -0.62,
+        temperature: float = 0.16,
+        front_cols: int = 6,
+        body_y_start: int = 3,
+        body_y_end: int = 13,
+        wall_score_threshold: float = 0.22,
+    ):
+        """Return a smooth [0, 1] front-block score in the maze phase."""
+        if grid is None:
+            return torch.zeros(self.env.num_envs, device=self.env.device)
+        cols = max(1, min(int(front_cols), grid.shape[2]))
+        y0 = max(0, min(int(body_y_start), grid.shape[1] - 1))
+        y1 = max(y0 + 1, min(int(body_y_end), grid.shape[1]))
+        wall_score = self._wall_score_from_sector(
+            grid[:, y0:y1, :cols], obstacle_threshold, temperature
+        )
+        intensity = torch.clamp(
+            (wall_score - wall_score_threshold)
+            / max(1.0 - wall_score_threshold, 1.0e-6),
+            0.0,
+            1.0,
+        )
+        return intensity * self._maze_phase_gate()
+
+    def _goal_block_relief(
+        self,
+        relieve_when_blocked: bool,
+        blocker_obstacle_threshold: float = -0.62,
+        blocker_temperature: float = 0.16,
+        blocker_front_cols: int = 6,
+    ):
+        if not relieve_when_blocked:
+            return torch.ones(self.env.num_envs, device=self.env.device)
+        blocked = self._maze_front_block_intensity(
+            self._height_grid(),
+            obstacle_threshold=blocker_obstacle_threshold,
+            temperature=blocker_temperature,
+            front_cols=blocker_front_cols,
+        )
+        return 1.0 - blocked
+
     def _maze_context_gate(
         self,
         grid: torch.Tensor,
-        goal_dist_gate: float = 14.0,
         obstacle_threshold: float = -0.80,
         temperature: float = 0.18,
         front_cols: int = 10,
         side_width: int = 3,
-        side_col_threshold: float = 0.28,
-        side_depth_ratio: float = 0.45,
-        front_col_threshold: float = 0.55,
-        front_depth_ratio: float = 0.35,
+        side_col_threshold: float = 0.32,
+        side_depth_ratio: float = 0.55,
+        front_col_threshold: float = 0.62,
+        front_depth_ratio: float = 0.45,
         stair_uniformity_threshold: float = 0.16,
         stair_max_front_depth_ratio: float = 0.32,
     ):
@@ -722,7 +747,6 @@ class RewardProcess(RewardProcessBase):
         if grid is None:
             return torch.zeros(self.env.num_envs, device=self.env.device)
 
-        num_envs = grid.shape[0]
         cols = max(1, min(int(front_cols), grid.shape[2]))
         side = max(1, min(int(side_width), grid.shape[1] // 2))
         temp = max(temperature, 1e-6)
@@ -752,17 +776,13 @@ class RewardProcess(RewardProcessBase):
         front_gate = thick_front_wall.float() * (1.0 - stair_or_slope_like.float())
         visual_gate = torch.clamp(side_corridor.float() + front_gate, max=1.0)
 
-        if hasattr(self.env, "goal_positions") and self.env.goal_positions is not None:
-            _, goal_dist = self._goal_delta_body()
-            phase_gate = (goal_dist < goal_dist_gate).float()
-        else:
-            phase_gate = torch.ones(num_envs, device=grid.device)
-
-        return phase_gate * visual_gate
+        # The visual classifier prevents stair risers from looking like maze
+        # walls; the phase gate prevents the same reward from firing before the
+        # final open-entry-maze segment.
+        return visual_gate * self._maze_phase_gate()
 
     def _reward_maze_context_gate(
         self,
-        goal_dist_gate: float = 14.0,
         obstacle_threshold: float = -0.80,
         temperature: float = 0.18,
         front_cols: int = 10,
@@ -771,7 +791,6 @@ class RewardProcess(RewardProcessBase):
         grid = self._height_grid()
         return self._maze_context_gate(
             grid,
-            goal_dist_gate=goal_dist_gate,
             obstacle_threshold=obstacle_threshold,
             temperature=temperature,
             front_cols=front_cols,
@@ -793,30 +812,143 @@ class RewardProcess(RewardProcessBase):
         vx = robot.data.root_lin_vel_b[:, 0]
         return torch.clamp(-(vx + deadband), min=0.0)
 
-    def _reward_goal_heading_alignment(self, std: float = 0.75):
+    def _reward_goal_heading_alignment(
+        self,
+        std: float = 0.75,
+        relieve_when_blocked: bool = False,
+        blocker_obstacle_threshold: float = -0.62,
+        blocker_temperature: float = 0.16,
+        blocker_front_cols: int = 6,
+    ):
         """Reward facing the target with the head before moving forward."""
         _, dist, goal_dir = self._goal_vector_body()
         # goal_dir[:, 0] = cos(target angle in body frame).
         angle_error = torch.atan2(goal_dir[:, 1], goal_dir[:, 0])
-        return torch.exp(-torch.square(angle_error / max(std, 1e-6))) * (dist > 0.6).float()
+        relief = self._goal_block_relief(
+            relieve_when_blocked,
+            blocker_obstacle_threshold,
+            blocker_temperature,
+            blocker_front_cols,
+        )
+        return (
+            torch.exp(-torch.square(angle_error / max(std, 1e-6)))
+            * (dist > 0.6).float()
+            * relief
+        )
 
-    def _reward_goal_velocity_projection(self, max_speed: float = 0.75):
+    def _reward_goal_velocity_projection(
+        self,
+        max_speed: float = 0.75,
+        relieve_when_blocked: bool = False,
+        blocker_obstacle_threshold: float = -0.62,
+        blocker_temperature: float = 0.16,
+        blocker_front_cols: int = 6,
+    ):
         """Reward body velocity projected onto the target direction."""
         robot = self._get_robot_asset()
         _, dist, goal_dir = self._goal_vector_body()
         body_xy = robot.data.root_lin_vel_b[:, :2]
         projection = torch.sum(body_xy * goal_dir, dim=1)
-        return torch.clamp(projection / max(max_speed, 1e-6), min=-1.0, max=1.0) * (dist > 0.6).float()
+        relief = self._goal_block_relief(
+            relieve_when_blocked,
+            blocker_obstacle_threshold,
+            blocker_temperature,
+            blocker_front_cols,
+        )
+        return (
+            torch.clamp(projection / max(max_speed, 1e-6), min=-1.0, max=1.0)
+            * (dist > 0.6).float()
+            * relief
+        )
 
-    def _reward_goal_backtrack_penalty(self, deadband: float = 0.02):
+    def _reward_stair_climb_drive(
+        self,
+        step_delta_threshold: float = 0.055,
+        delta_quantile: float = 0.80,
+        uniformity_threshold: float = 0.18,
+        wall_score_threshold: float = 0.42,
+        obstacle_threshold: float = -0.70,
+        temperature: float = 0.035,
+        body_y_start: int = 4,
+        body_y_end: int = 12,
+        near_x_start: int = 1,
+        near_x_end: int = 9,
+        target_forward_speed: float = 0.35,
+        target_up_speed: float = 0.08,
+        up_weight: float = 0.35,
+    ):
+        """Reward body drive over stair-like scan patterns, not wall blocks.
+
+        Feet clearance can produce a high step that still lands on the riser.
+        This term adds the missing body-level signal: when the front scan looks
+        like a laterally uniform stair/step band, reward forward body velocity
+        and a small amount of upward velocity, while suppressing the reward for
+        thick front-wall patterns.
+        """
+        robot = self._get_robot_asset()
+        grid = self._height_grid()
+        if grid is None:
+            return torch.zeros(self.env.num_envs, device=self.env.device)
+
+        y0 = max(0, min(int(body_y_start), grid.shape[1] - 1))
+        y1 = max(y0 + 1, min(int(body_y_end), grid.shape[1]))
+        x0 = max(0, min(int(near_x_start), grid.shape[2] - 1))
+        x1 = max(x0 + 2, min(int(near_x_end), grid.shape[2]))
+        window = grid[:, y0:y1, x0:x1]
+        if window.shape[1] == 0 or window.shape[2] < 2:
+            return torch.zeros(self.env.num_envs, device=self.env.device)
+
+        temp = max(float(temperature), 1.0e-6)
+        deltas = torch.abs(window[:, :, 1:] - window[:, :, :-1]).flatten(1)
+        local_step = torch.quantile(deltas, max(0.0, min(float(delta_quantile), 1.0)), dim=1)
+        step_score = torch.sigmoid((local_step - step_delta_threshold) / temp)
+
+        lateral_uniformity = window.std(dim=1).mean(dim=1)
+        uniform_score = torch.sigmoid((uniformity_threshold - lateral_uniformity) / temp)
+
+        wall_prob = torch.sigmoid((obstacle_threshold - window) / max(temp * 4.0, 1.0e-6))
+        wall_score = wall_prob.mean(dim=(1, 2))
+        not_wall = 1.0 - torch.sigmoid((wall_score - wall_score_threshold) / max(temp * 2.0, 1.0e-6))
+        stair_gate = step_score * uniform_score * not_wall
+
+        forward = torch.clamp(robot.data.root_lin_vel_b[:, 0] / max(target_forward_speed, 1.0e-6), 0.0, 1.0)
+        upward = torch.clamp(robot.data.root_lin_vel_b[:, 2] / max(target_up_speed, 1.0e-6), 0.0, 1.0)
+        return stair_gate * (forward + up_weight * upward)
+    def _reward_forward_overspeed_penalty(self, speed_limit: float = 0.55, scale: float = 0.10):
+        """Penalize forward speed above the fixed transition-stage limit."""
+        robot = self._get_robot_asset()
+        vx = robot.data.root_lin_vel_b[:, 0]
+        overspeed = torch.clamp(vx - speed_limit, min=0.0)
+        return torch.square(overspeed / max(scale, 1e-6))
+
+    def _reward_goal_backtrack_penalty(
+        self,
+        deadband: float = 0.02,
+        relieve_when_blocked: bool = False,
+        blocker_obstacle_threshold: float = -0.62,
+        blocker_temperature: float = 0.16,
+        blocker_front_cols: int = 6,
+    ):
         """Penalize velocity whose projection moves away from the target."""
         robot = self._get_robot_asset()
         _, dist, goal_dir = self._goal_vector_body()
         projection = torch.sum(robot.data.root_lin_vel_b[:, :2] * goal_dir, dim=1)
-        return torch.clamp(-(projection + deadband), min=0.0) * (dist > 0.8).float()
+        relief = self._goal_block_relief(
+            relieve_when_blocked,
+            blocker_obstacle_threshold,
+            blocker_temperature,
+            blocker_front_cols,
+        )
+        return (
+            torch.clamp(-(projection + deadband), min=0.0)
+            * (dist > 0.8).float()
+            * relief
+        )
 
     def _reward_goal_distance(self, scale: float = 8.0):
         """Dense bounded reward that increases as the robot gets closer."""
+        if not self._has_valid_goal():
+            return torch.zeros(self.env.num_envs, device=self.env.device)
         _, dist = self._goal_delta_body()
         return torch.exp(-dist / max(scale, 1e-6))
 
@@ -839,7 +971,6 @@ class RewardProcess(RewardProcessBase):
         body_y_end: int = 14,
         wall_score_threshold: float = 0.18,
         temperature: float = 0.18,
-        maze_goal_dist_gate: float = 14.0,
         maze_gate_obstacle_threshold: float = -0.80,
     ):
         """Small penalty for being close to wall-like geometry."""
@@ -850,54 +981,10 @@ class RewardProcess(RewardProcessBase):
         wall_score = self._wall_score_from_sector(sector, obstacle_threshold, temperature)
         gate = self._maze_context_gate(
             grid,
-            goal_dist_gate=maze_goal_dist_gate,
             obstacle_threshold=maze_gate_obstacle_threshold,
             temperature=temperature,
         )
         return torch.clamp(wall_score - wall_score_threshold, min=0.0) * gate
-
-    def _reward_wall_clearance(
-        self,
-        obstacle_threshold: float = -0.48,
-        front_cols: int = 14,
-        body_y_start: int = 1,
-        body_y_end: int = 15,
-        min_open_fraction: float = 0.82,
-        temperature: float = 0.16,
-        maze_goal_dist_gate: float = 14.0,
-        maze_gate_obstacle_threshold: float = -0.80,
-    ):
-        """Penalize insufficient free scan space before actual wall contact.
-
-        Unlike ``wall_collision``, this term uses the open fraction of a wide
-        near-field sector.  It therefore creates a safety margin around walls
-        and still acts while the robot is stationary.
-        """
-        grid = self._height_grid()
-        if grid is None:
-            return torch.zeros(self.env.num_envs, device=self.env.device)
-
-        front_cols = max(1, min(int(front_cols), grid.shape[2]))
-        body_y_start = max(0, min(int(body_y_start), grid.shape[1] - 1))
-        body_y_end = max(body_y_start + 1, min(int(body_y_end), grid.shape[1]))
-        sector = grid[:, body_y_start:body_y_end, :front_cols]
-        open_probability = torch.sigmoid(
-            (sector - obstacle_threshold) / max(temperature, 1e-6)
-        )
-        open_fraction = open_probability.mean(dim=(1, 2))
-        min_open_fraction = min(max(float(min_open_fraction), 1e-6), 1.0)
-        clearance_deficit = torch.clamp(
-            (min_open_fraction - open_fraction) / min_open_fraction,
-            min=0.0,
-            max=1.0,
-        )
-        gate = self._maze_context_gate(
-            grid,
-            goal_dist_gate=maze_goal_dist_gate,
-            obstacle_threshold=maze_gate_obstacle_threshold,
-            temperature=temperature,
-        )
-        return clearance_deficit * gate
 
     def _reward_wall_collision(
         self,
@@ -911,7 +998,6 @@ class RewardProcess(RewardProcessBase):
         slow_speed: float = 0.15,
         impact_speed: float = 0.55,
         impact_penalty: float = 1.60,
-        maze_goal_dist_gate: float = 14.0,
         maze_gate_obstacle_threshold: float = -0.80,
     ):
         """Speed-scaled wall penalty: touching slowly is cheap, ramming is expensive."""
@@ -935,7 +1021,6 @@ class RewardProcess(RewardProcessBase):
         penalty = touch_penalty + (impact_penalty - touch_penalty) * torch.square(speed_ratio)
         gate = self._maze_context_gate(
             grid,
-            goal_dist_gate=maze_goal_dist_gate,
             obstacle_threshold=maze_gate_obstacle_threshold,
             temperature=temperature,
         )
@@ -951,7 +1036,6 @@ class RewardProcess(RewardProcessBase):
         temperature: float = 0.18,
         still_speed: float = 0.12,
         goal_dist_threshold: float = 0.8,
-        maze_goal_dist_gate: float = 14.0,
         maze_gate_obstacle_threshold: float = -0.80,
     ):
         """Penalty for waiting near a clear front wall or pillar.
@@ -979,7 +1063,6 @@ class RewardProcess(RewardProcessBase):
         stall_gate = (body_speed < still_speed).float() * (goal_dist > goal_dist_threshold).float()
         maze_gate = self._maze_context_gate(
             grid,
-            goal_dist_gate=maze_goal_dist_gate,
             obstacle_threshold=maze_gate_obstacle_threshold,
             temperature=temperature,
         )
@@ -991,20 +1074,80 @@ class RewardProcess(RewardProcessBase):
         front_cols: int = 8,
         body_y_start: int = 1,
         body_y_end: int = 15,
-        maze_goal_dist_gate: float = 14.0,
-        maze_gate_obstacle_threshold: float = -0.80,
     ):
-        """Tiny reward for staying in locally open space."""
+        """Reward open space throughout the maze, including its open entry."""
         grid = self._height_grid()
         if grid is None:
             return torch.zeros(self.env.num_envs, device=self.env.device)
         sector = grid[:, body_y_start:body_y_end, :front_cols]
-        gate = self._maze_context_gate(
-            grid,
-            goal_dist_gate=maze_goal_dist_gate,
-            obstacle_threshold=maze_gate_obstacle_threshold,
-        )
+        gate = self._maze_phase_gate()
         return (sector > obstacle_threshold).float().mean(dim=(1, 2)) * gate
+
+    def _reward_obstacle_detour(
+        self,
+        obstacle_threshold: float = -0.62,
+        temperature: float = 0.16,
+        front_cols: int = 6,
+        side_width: int = 6,
+        wall_score_threshold: float = 0.22,
+        target_yaw_rate: float = 0.45,
+        symmetric_margin: float = 0.05,
+        forward_speed_limit: float = 0.55,
+        forward_penalty_scale: float = 0.45,
+    ):
+        """Reward turning toward the clearer side when the maze front is blocked.
+
+        This is reward shaping only: it does not write commands or actions.  A
+        nearly symmetric pillar rewards either initial turn direction; once one
+        side becomes clearer, only the matching yaw direction is rewarded.
+
+        Isaac Lab custom reward functions return ``(num_envs,)`` tensors and
+        receive TOML ``params`` as keyword arguments through RewardTermCfg.
+        Source: https://isaac-sim.github.io/IsaacLab/v2.3.0/_modules/isaaclab/managers/manager_term_cfg.html#RewardTermCfg
+        """
+        grid = self._height_grid()
+        if grid is None:
+            return torch.zeros(self.env.num_envs, device=self.env.device)
+
+        cols = max(1, min(int(front_cols), grid.shape[2]))
+        side = max(1, min(int(side_width), grid.shape[1] // 2))
+        temp = max(float(temperature), 1.0e-6)
+        wall_prob = torch.sigmoid(
+            (obstacle_threshold - grid[:, :, :cols]) / temp
+        )
+        left_wall = wall_prob[:, :side, :].mean(dim=(1, 2))
+        right_wall = wall_prob[:, -side:, :].mean(dim=(1, 2))
+        center_wall = wall_prob[:, side:-side, :]
+        if center_wall.shape[1] == 0:
+            center_wall = wall_prob
+        front_score = center_wall.mean(dim=(1, 2))
+        blocked = torch.clamp(
+            (front_score - wall_score_threshold)
+            / max(1.0 - wall_score_threshold, 1.0e-6),
+            0.0,
+            1.0,
+        ) * self._maze_phase_gate()
+
+        robot = self._get_robot_asset()
+        yaw_rate = robot.data.root_ang_vel_b[:, 2]
+        # +yaw turns left.  High left-wall score therefore selects -yaw/right.
+        desired_sign = torch.sign(right_wall - left_wall)
+        side_difference = torch.abs(right_wall - left_wall)
+        directional_turn = torch.clamp(
+            yaw_rate * desired_sign / max(target_yaw_rate, 1.0e-6), 0.0, 1.0
+        )
+        symmetric_turn = torch.clamp(
+            torch.abs(yaw_rate) / max(target_yaw_rate, 1.0e-6), 0.0, 1.0
+        )
+        turn_score = torch.where(
+            side_difference < symmetric_margin, symmetric_turn, directional_turn
+        )
+        forward_ratio = torch.clamp(
+            robot.data.root_lin_vel_b[:, 0] / max(forward_speed_limit, 1.0e-6),
+            0.0,
+            1.0,
+        )
+        return blocked * (turn_score - forward_penalty_scale * forward_ratio)
 
     def _reward_corridor_centering(
         self,
@@ -1013,7 +1156,6 @@ class RewardProcess(RewardProcessBase):
         wall_score_threshold: float = 0.20,
         temperature: float = 0.18,
         center_band_half_width: int = 1,
-        maze_goal_dist_gate: float = 14.0,
         maze_gate_obstacle_threshold: float = -0.80,
     ):
         """Penalize off-center walking only when both corridor walls are visible."""
@@ -1051,7 +1193,6 @@ class RewardProcess(RewardProcessBase):
         imbalance = torch.abs(left_dist - right_dist) / torch.clamp(left_dist + right_dist, min=1e-6)
         maze_gate = self._maze_context_gate(
             grid,
-            goal_dist_gate=maze_goal_dist_gate,
             obstacle_threshold=maze_gate_obstacle_threshold,
             temperature=temperature,
         )
@@ -1062,6 +1203,7 @@ class RewardProcess(RewardProcessBase):
         radius: float = 0.55,
         memory_size: int = 96,
         goal_heading_std: float = 1.0,
+        blocked_detour_bonus: float = 0.0,
     ):
         """Tiny novelty reward, gated by target-facing direction.
 
@@ -1091,6 +1233,12 @@ class RewardProcess(RewardProcessBase):
         _, goal_dist, goal_dir = self._goal_vector_body()
         angle_error = torch.atan2(goal_dir[:, 1], goal_dir[:, 0])
         toward_goal_gate = torch.exp(-torch.square(angle_error / max(goal_heading_std, 1e-6)))
+        if blocked_detour_bonus > 0.0:
+            blocked = self._maze_front_block_intensity(self._height_grid())
+            toward_goal_gate = torch.maximum(
+                toward_goal_gate,
+                blocked * min(float(blocked_detour_bonus), 1.0),
+            )
         reward = novel.float() * toward_goal_gate * (goal_dist > 1.0).float()
 
         ptr = self.env._rl_nav_visit_ptr
@@ -1143,8 +1291,8 @@ class RewardProcess(RewardProcessBase):
         speed; when blocked the reward is suppressed, discouraging wall-
         hugging that occasionally yields approach_goal progress.
 
-        Pure visual gating  no nav_route_info.
-
+        Pure visual gating — no nav_route_info.
+        前方畅通时奖励前进速度，前方堵塞时抑制——纯视觉门控。
         """
         robot = self._get_robot_asset()
         grid = self._height_grid()
@@ -1155,7 +1303,13 @@ class RewardProcess(RewardProcessBase):
         open_score = (near > obstacle_threshold).float().mean(dim=(1, 2))
         return forward_speed * open_score
 
-    def _reward_approach_goal(self):
+    def _reward_approach_goal(
+        self,
+        relieve_when_blocked: bool = False,
+        blocker_obstacle_threshold: float = -0.62,
+        blocker_temperature: float = 0.16,
+        blocker_front_cols: int = 6,
+    ):
         if not hasattr(self.env, "goal_positions") or self.env.goal_positions is None:
             return torch.zeros(self.env.num_envs, device=self.env.device)
 
@@ -1184,7 +1338,13 @@ class RewardProcess(RewardProcessBase):
         delta = torch.where(valid_mask, delta, torch.zeros_like(delta))
         self.env._nav_previous_goal_dist = current_dist.clone()
         self.env._nav_previous_goal_valid = ~reset_mask
-        return -delta
+        relief = self._goal_block_relief(
+            relieve_when_blocked,
+            blocker_obstacle_threshold,
+            blocker_temperature,
+            blocker_front_cols,
+        )
+        return -delta * relief
 
     def _reward_stuck_penalty(self, min_command: float = 0.15, still_speed: float = 0.08):
         robot = self._get_robot_asset()
@@ -1199,15 +1359,15 @@ class RewardProcess(RewardProcessBase):
 
     def _reward_reach_goal(self, threshold: float = 0.6):
         """Reward for reaching the maze exit (returns 1.0 when distance < 0.6 m).
-        distance < 0.6 m  1.0
+        到达迷宫出口奖励（distance < 0.6 m 时返回 1.0）。
 
         Note:
             The threshold must match the threshold of _goal_reached_termination
             in tools/unitree_rl_lab/.../velocity_env_cfg.py (currently 0.6 m),
             otherwise a "termination-reward dead zone" will appear.
-            threshold  tools/unitree_rl_lab/.../velocity_env_cfg.py
-            _goal_reached_termination  threshold  0.6 m
-            "-"
+            threshold 必须与 tools/unitree_rl_lab/.../velocity_env_cfg.py 中
+            _goal_reached_termination 的 threshold 一致（当前 0.6 m），
+            否则会产生"终止-奖励死区"。
         """
         if not hasattr(self.env, "goal_positions") or self.env.goal_positions is None:
             return torch.zeros(self.env.num_envs, device=self.env.device)

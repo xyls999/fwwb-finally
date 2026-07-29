@@ -63,6 +63,9 @@ class StageConfig:
     num_proprio_obs = 45  # proprioceptive obs dim / 本体感知观测维度
     num_scan = 256  # 16x16 height-scan dim / 16x16 高度扫描维度
     num_critic_observations = 316  # proprio(45) + scan(256) + privileged(15)
+    # Legacy teachers hid five near scan columns.  TrackNav overrides this to
+    # expose near-wall evidence used by its avoidance rewards.
+    height_scan_near_mask_cols = 5
 
     # --- Observation / model architecture
     # 观测 / 模型架构 ---
@@ -163,23 +166,23 @@ class StairInvFineTuneConfig(LocomotionConfig):
 class TrackNavConfig(LocomotionConfig):
     """Track navigation fine-tune using the existing Encoder policy."""
 
-    name = "nav"
-    task_type = "track"
-    # Keep teacher fine-tuning separate from the platform alias and the frozen
-    # vision-student checkpoint produced by TrackLBCLocoConfig.
-    ckpt_name = "model.ckpt-nav"
-    num_goal_obs = 3
-    lr = 1.5e-5
+    name = "nav"  # 训练阶段名；对应 train_env_conf_track_nav.toml。
+    task_type = "track"  # 必须是 Track 老师任务，不走 standard/loco。
+    ckpt_name = "model.ckpt-nav"  # 老师 PPO checkpoint 前缀；学生蒸馏再读这个。
+    num_goal_obs = 3  # Track 额外目标信息维度：local x/y + goal distance。
+    height_scan_near_mask_cols = 0  # 新老师看到完整近场；观测维度仍为 256。
+    # K16 is an already-trained Track policy.  Keep PPO updates conservative so
+    # obstacle fine-tuning does not overwrite its gait before navigation learns.
+    lr = 1e-5
     num_learning_epochs = 3
-    num_mini_batches = 4
-    num_steps_per_env = 48
+    num_mini_batches = 8
+    num_steps_per_env = 64
     entropy_coef = 0.0008
-    desired_kl = 0.003
-    init_noise_std = 0.80
-    min_normalized_std = [0.05, 0.025, 0.05] * 4
-    max_normalized_std = [0.24, 0.14, 0.24] * 4
-    model_save_interval = 20
-
+    desired_kl = 0.0025
+    init_noise_std = 0.45
+    min_normalized_std = [0.035, 0.020, 0.035] * 4
+    max_normalized_std = [0.18, 0.12, 0.18] * 4
+    model_save_interval = 50  # checkpoint 保存间隔；训练不稳时可以调小方便回滚。
 
 class LBCLocoConfig(StageConfig):
     """
@@ -243,13 +246,66 @@ class LBCLocoConfig(StageConfig):
 
 
 class TrackLBCLocoConfig(LBCLocoConfig):
-    """Depth-camera distillation for the UWB-guided TrackNav teacher."""
+    """Depth-camera distillation for a TrackNav teacher.
+
+    This is a separate second-stage branch.  Keep Config.CURRENT on
+    TrackNavConfig for PPO training, then explicitly switch to this class when
+    distilling a validated Track PPO checkpoint into a depth-camera student.
+    """
 
     name = "track_lbc_loco"
     task_type = "track"
-    # Single alpha segment keeps the checkpoint visible to the platform probe.
-    ckpt_name = "model.ckpt-lbc"
+    ckpt_name = "model.ckpt-track-lbc-loco"
+    teacher_ckpt_name = "model.ckpt-nav"
     num_goal_obs = 3
+    height_scan_near_mask_cols = 0  # 与重新训练的 Track Teacher 预处理一致。
+
+
+def adapt_deploy_cfg_for_stage(deploy_cfg, stage):
+    """Remove training-only privileged scan metadata from Track-LBC deploy cfg.
+
+    Track-LBC training observations contain ``height_scan`` so the frozen
+    teacher can supervise the camera student.  The real robot has no scan and
+    must expose ``[proprio | goal | depth]`` instead.  ``build_deploy_cfg`` sees
+    the training environment and otherwise exports the longer training shape,
+    which can shift the real goal/depth fields by 256 values.
+    """
+    if not isinstance(deploy_cfg, dict):
+        return deploy_cfg
+    if getattr(stage, "task_type", None) != "track" or getattr(
+        stage, "algorithm", None
+    ) != "lbc_loco":
+        return deploy_cfg
+
+    observations = deploy_cfg.get("observations")
+    if not isinstance(observations, dict):
+        return deploy_cfg
+    custom_obs = observations.get("custom_obs")
+    if not isinstance(custom_obs, dict):
+        return deploy_cfg
+
+    proprio_dim = int(getattr(stage, "proprio_dim", 45))
+    scan_dim = int(getattr(stage, "scan_dim", 256))
+    goal_dim = int(getattr(stage, "num_goal_obs", 0))
+    depth_dim = (
+        int(getattr(stage, "depth_height", 180))
+        * int(getattr(stage, "depth_width", 320))
+        * int(getattr(stage, "depth_channels", 1))
+    )
+    train_dim = proprio_dim + scan_dim + goal_dim + depth_dim
+    deploy_dim = proprio_dim + goal_dim + depth_dim
+    scan_end = proprio_dim + scan_dim
+
+    for field in ("scale", "clip"):
+        values = custom_obs.get(field)
+        if isinstance(values, (list, tuple)) and len(values) == train_dim:
+            custom_obs[field] = list(values[:proprio_dim]) + list(values[scan_end:])
+            if len(custom_obs[field]) != deploy_dim:
+                raise RuntimeError(
+                    f"Track-LBC deploy {field} dim mismatch after removing scan: "
+                    f"expected {deploy_dim}, got {len(custom_obs[field])}"
+                )
+    return deploy_cfg
 
 
 class Config:
@@ -263,18 +319,14 @@ class Config:
     设置 ``Config.CURRENT`` 为某个 StageConfig 子类，然后通过
     ``Config.CURRENT.lr``、``Config.CURRENT.num_mini_batches`` 等读取超参数。
 
-    Training and evaluation both use the explicitly selected ``CURRENT`` stage.
-    Platform evaluation TOML describes the environment, not the checkpoint
-    architecture, so it must not silently switch a Track LBC model back to the
-    77-D standard LBC actor.
+    Auto stage inference (based on TOML env_conf.task_name):
+        task_name = "Unitree-Go2-Velocity"        + mode=standard -> LocomotionConfig
+        task_name = "Unitree-Go2-Velocity-Camera" + mode=standard -> LBCLocoConfig
     """
 
-    # Explicit stage selector for both training and evaluation.
-    # 训练和评估均显式使用该阶段，避免环境名称误改模型结构。
-    # Distill the frozen Track teacher into the depth-camera student.  The LBC
-    # optimizer contains only vision_encoder parameters; teacher weights remain
-    # immutable throughout this stage.
-    CURRENT = TrackLBCLocoConfig
+    # Default stage; can be overridden by TOML env_conf.task_name during eval.
+    # 默认阶段；eval 时可由 TOML env_conf.task_name 覆盖。
+    CURRENT = TrackNavConfig
 
     @staticmethod
     def load_conf(logger):
@@ -320,23 +372,92 @@ class Config:
             logger.error(error_msg)
             raise Exception(error_msg)
 
+        teacher_obs_conf = usr_conf.get("teacher_observation", {})
+        if "near_scan_mask_cols" in teacher_obs_conf:
+            near_cols = int(teacher_obs_conf["near_scan_mask_cols"])
+            if not 0 <= near_cols <= 16:
+                raise ValueError(
+                    f"teacher_observation.near_scan_mask_cols must be in [0, 16], got {near_cols}."
+                )
+            stage.height_scan_near_mask_cols = near_cols
+
+        # Camera/depth overrides belong only to the visual student stage.  The
+        # platform evaluation task must match the selected model's observation
+        # contract; a privileged Track Teacher remains on the non-camera task.
+        # Source: https://tencentarena.com/docs/p-competition-legged_robot_competition_26/27.0.21/guidebook/dev-guide/environment/
+        if is_eval and getattr(stage, "algorithm", "ppo") == "lbc_loco":
+            _apply_eval_depth_camera_override(usr_conf, logger)
+            _persist_eval_depth_camera_override(usr_conf_file, usr_conf, logger)
+
         # train_test 显存不足，将 num_envs 降为 1
         # reduce num_envs to 1 for train_test due to GPU memory
         if os.environ.get("KAIWU_TRAIN_TEST"):
             usr_conf["env"]["num_envs"] = 1
             logger.info("KAIWU_TRAIN_TEST detected, set num_envs to 1")
 
+        # Eval-time stage override: infer stage from task_name and terrain mode.
+        # 评估时按 task_name + terrain mode 推断 stage，覆盖 conf.py 顶部的 CURRENT，
+        # 从而同一份代码可在平台上自动识别 loco / lbc_loco 两条评估路径。
         if is_eval:
-            task_name = usr_conf.get("env_conf", {}).get("task_name", "")
-            mode = usr_conf.get("terrain", {}).get("mode", "")
-            logger.info(
-                f"[eval] Keep explicit stage '{stage.name}' for task "
-                f"'{task_name}' (terrain.mode='{mode}')"
-            )
+            inferred = _infer_stage_from_task_name(usr_conf, logger)
+            if inferred is not None and inferred is not stage:
+                logger.info(
+                    f"[eval] Override Config.CURRENT: {stage.name} -> {inferred.name} "
+                    f"(inferred from TOML task_name)"
+                )
+                Config.CURRENT = inferred
+                stage = inferred
+                task_type = stage.task_type
 
         logger.info(f"Stage: {stage.name}, task_type: {task_type}, model: {stage.model_class}")
 
         return usr_conf, usr_conf_file, is_eval, stage
+
+
+def _apply_eval_depth_camera_override(usr_conf, logger):
+    """Force eval to use the calibrated depth-camera task and mount pose."""
+    if not isinstance(usr_conf, dict):
+        return
+
+    usr_conf.setdefault("env_conf", {})["task_name"] = "Unitree-Go2-Velocity-Camera"
+    if getattr(Config.CURRENT, "task_type", "standard") == "track":
+        usr_conf.setdefault("terrain", {})["mode"] = "track"
+    usr_conf.setdefault("camera", {})["depth_camera"] = {
+        "offset_pos": [0.380194, 0.021823, 0.056631],
+        "offset_rot": [0.983481, 0.016478, 0.166088, -0.070055],
+        "convention": "world",
+    }
+
+    if logger is not None:
+        logger.info(
+            "[eval] Applied depth camera override: "
+            "task_name=Unitree-Go2-Velocity-Camera, "
+            f"terrain.mode={usr_conf.get('terrain', {}).get('mode', 'standard')}, "
+            "offset_pos=[0.380194, 0.021823, 0.056631], "
+            "offset_rot=[0.983481, 0.016478, 0.166088, -0.070055], "
+            "convention=world"
+        )
+
+
+def _persist_eval_depth_camera_override(conf_file, usr_conf, logger):
+    """Write the eval camera override back for platform env workers."""
+    if not isinstance(conf_file, str) or not conf_file.endswith("eval_env_conf.toml"):
+        return
+    if not isinstance(usr_conf, dict):
+        return
+    if not hasattr(toml, "dump"):
+        if logger is not None:
+            logger.warning("[eval] TOML dump unavailable; skip persisting depth camera override")
+        return
+
+    try:
+        with open(conf_file, "w", encoding="utf-8") as f:
+            toml.dump(usr_conf, f)
+        if logger is not None:
+            logger.info(f"[eval] Persisted depth camera override to {conf_file}")
+    except Exception as e:
+        if logger is not None:
+            logger.warning(f"[eval] Failed to persist depth camera override to {conf_file}: {e}")
 
 
 def _infer_stage_from_task_name(usr_conf, logger):
@@ -368,6 +489,12 @@ def _infer_stage_from_task_name(usr_conf, logger):
         )
         return None
 
+    # Some platform eval configs omit terrain.mode even for Track-Camera submissions.
+    # If this code package is explicitly set to TrackLBCLocoConfig, keep goal_dim=3
+    # instead of silently falling back to standard LBCLocoConfig(goal_dim=0).
+    current = Config.CURRENT
+    if has_camera and getattr(current, "task_type", "standard") == "track":
+        return TrackLBCLocoConfig
     return LBCLocoConfig if has_camera else LocomotionConfig
 
 

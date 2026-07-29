@@ -1,404 +1,502 @@
 # =============================================================================
 # Track Nav Pure RL
-# 这份配置是当前 PPO Track 导航训练主配置。
-# 策略直接输出 12 个关节动作；速度命令只作为“向前走/跑”的锚点。
-# 找目标、避墙、穿迷宫、完成赛道，主要靠下面的 reward 学出来。
+#
+# The policy controls all joint actions directly.  The velocity command is only
+# a locomotion anchor: "walk forward in the head/body direction".  Goal seeking,
+# wall avoidance, exploration, and maze solving are learned from reward.
 # =============================================================================
 
-[env] # 环境基础设置：控制并行环境数量和单回合时长。
-num_envs = 4096 # 并行训练环境数量；平台训练上限为 4096，提高到上限以增大每轮采样规模。
-episode_length_s = 120.0 # 单个 episode 最长 120 秒；超时会结束本回合。
+[env]
+num_envs = 4096  # 并行环境数；老师 PPO 拉满采样量，显存不够再降到 3072/2048。
+episode_length_s = 120.0  # 单回合最长秒数；Track 完整赛道需要留足时间，超时会结束。
 
-[env_conf] # 运行时通用配置。
-seed = 0 # 随机种子；固定后方便复现实验趋势。
+[env_conf]
+seed = 0  # 随机种子；固定后方便比较不同参数的趋势。
 
-[terrain] # 地形总配置。
-mode = "track" # 使用 Track 赛道模式，不是 standard 单地形模式。
-num_rows = 10 # 训练地形难度行数；10 行通常对应 0-9 难度。
-num_cols = 10 # 每个难度/地形列数量；影响并行环境分布。
-difficulty_range = [0.0, 1.0] # 地形难度覆盖完整范围；0 最简单，1 最难。
-curriculum = false # 关闭官方地形课程；不让环境自动从简单逐步升难。
-max_init_terrain_level = 0 # 初始地形等级；关闭课程时主要作为兼容字段。
+[terrain]
+mode = "track"  # 必须使用赛题 Track 地图，不是 standard/loco 单地形。
+num_rows = 10  # 地形难度行数；和 difficulty_range 共同覆盖 0-9 难度。
+num_cols = 10  # 每个难度的地图列数；影响并行环境分布多样性。
+difficulty_range = [0.0, 1.0]  # 覆盖完整难度；不只在简单地形上过拟合。
+curriculum = false  # 不使用官方逐级课程；改用下面 level_mix 固定混采。
+max_init_terrain_level = 0  # 兼容字段；关闭 curriculum 后主要不依赖它升难。
 
-[terrain.standard] # standard 模式备用配置；当前 track 模式基本不使用。
-sub_terrains = ["pyramid_slope", "pyramid_slope_inv", "pyramid_stairs", "pyramid_stairs_inv", "maze"] # standard 备用地形列表：正反坡、正反楼梯、迷宫。
+[terrain.level_mix]
+enabled = true  # 开启自定义难度混合，避免训练只集中在某个难度。
+levels = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]  # 参与采样的 Track 难度级别。
+weights = [0.055, 0.060, 0.065, 0.075, 0.080, 0.090, 0.105, 0.130, 0.165, 0.175]  # 高难 L8/L9 加权；目标是直接补 0.7 完成率短板。
+pool_size = 200  # 难度池大小；加大后高难采样更稳定，减少 L8/L9 曲线抖动。
 
-[terrain.level_mix] # 自定义难度混合配置，用来控制各难度采样比例。
-enabled = true # 开启难度混合，让训练不是只集中到某几个难度。
-levels = [0, 1,2, 3, 4, 5, 6, 7, 8, 9] # 参与训练的难度；这里跳过 2，保留 0/1/3-9。
-weights = [0.050, 0.060, 0.080, 0.095, 0.115, 0.140, 0.160, 0.150, 0.150] # 每个难度的采样权重；高难度略多但不完全压死低难度。
-pool_size = 600 # 难度池大小；越大采样分布越平滑。
+[terrain.track]
+# Full track: slopes and stairs first, maze only at the final segment.
+track_length = 5  # Track 段数；赛题完整顺序是坡、反坡、楼梯、反楼梯、迷宫。
+sub_terrains = ["pyramid_slope", "pyramid_slope_inv", "pyramid_stairs", "pyramid_stairs_inv", "open_entry_maze"]  # 不改结构，只在完整赛道训练老师。
 
-[terrain.track] # Track 赛道结构配置。
-track_length = 5 # 赛道串联 5 段地形。
-sub_terrains = ["pyramid_slope", "pyramid_slope_inv", "pyramid_stairs", "pyramid_stairs_inv", "open_entry_maze"] # Track 固定顺序：上坡、下坡、上楼梯、下楼梯、最后迷宫。
+[domain_rand]
+enable_domain_rand = true  # 开启动力学域随机，减少仿真到真机落差。
+randomize_friction = true  # 随机地面摩擦；楼梯/墙边打滑问题会受这个影响。
+friction_range = [0.45, 1.4]  # 摩擦范围；下限太低会训练很难，上限太高会过稳。
+push_robots = false  # K16 基础微调不加推扰，先验证避障奖励本身。
+push_interval_s = 15  # 关闭 push 时不生效；保留与 K16 一致的配置值。
+max_push_vel_xy = 0.0  # 基础阶段禁止外力推扰。
 
-[domain_rand] # 域随机化配置，用来提升泛化能力。
-enable_domain_rand = true # 开启域随机化。
-randomize_friction = true # 随机摩擦系数，避免只适应单一地面。
-friction_range = [0.45, 1.4] # 摩擦范围；低摩擦更滑，高摩擦更稳。
-push_robots = true # 加入低强度随机推扰，增强真机受碰撞、打滑时的恢复能力。
-push_interval_s = 12 # 推扰间隔保持较长，避免扰动盖过赛道学习主信号。
-max_push_vel_xy = 0.2 # 小幅水平推扰，重点训练姿态恢复而不是暴力抗扰。
+[noise]
+add_noise = false  # 先用干净观测确认 K16 避障微调有效；鲁棒化单独进行。
 
-[noise] # 观测噪声配置。
-add_noise = true # 给观测加噪声，提升策略鲁棒性。
+[teacher_observation]
+# 新 Teacher 不再遮掉近场 5 列。墙碰撞/停滞奖励也读取这些格子，策略必须能看到原因。
+# 只改变 scan 内容，不改变 256 维接口和网络结构。
+near_scan_mask_cols = 0
 
-[init_state] # 初始状态配置。
-pos = [0.0, 0.0, 0.35] # 初始机身位置；z=0.35 米，避免出生太低或太高。
+[init_state]
+pos = [0.0, 0.0, 0.35]  # 出生机身高度；过低容易开局蹲，过高容易掉落冲击。
 
-# -----------------------------------------------------------------------------
-# Commands
-# 速度命令只当作步态锚点：让狗知道“应该往前动”，真正导航靠目标/墙奖励。
-# -----------------------------------------------------------------------------
-[commands] # 官方 command manager 的采样设置。
-resampling_time = [2.5, 4.0] # 官方命令重采样间隔；这里每 2.5-4.0 秒换一次。
+# Periodic forward command: keep the gait head-forward, but let RL learn yaw and
+# maze navigation from goal / wall rewards.
+[commands]
+resampling_time = [2.5, 4.0]
 
-[commands.limit] # 官方速度命令限制。
-lin_vel_x = [0.0, 0.35] # 覆盖部署 UWB 的 0-0.30m/s，并留 0.05m/s 泛化余量。
-lin_vel_y = [-0.3, 0.3] # y 横向速度命令限制；保留官方范围。
-ang_vel_z = [-1.5, 1.5] # yaw 角速度命令限制；保留官方转向范围。
+[commands.limit]
+lin_vel_x = [0.0, 0.80]
+lin_vel_y = [-0.0, 0.0]
+ang_vel_z = [-1.2, 1.2]
 
-[commands.ranges] # 实际训练采样的命令范围。
-lin_vel_x = [0.35, 0.35] # 固定给 policy 0.35m/s 前进参照，避免区间随机采到 0.15。
-lin_vel_y = [0.0, 0.0] # 固定不发横移命令，避免学螃蟹步。
-ang_vel_yaw = [0.0, 0.0] # 固定不发原地转向命令，转向主要靠目标/墙奖励学。
+[commands.ranges]
+lin_vel_x = [0.55, 0.80]  # 覆盖部署上限0.55，同时保留 K16 的0.8步态支持域。
+lin_vel_y = [0.0, 0.0]
+ang_vel_yaw = [0.0, 0.0]  # 不让随机 yaw command 与避障方向互相打架。
 
-[navigation] # 规则导航开关。
-enabled = false # 关闭手写导航器；当前要求纯 RL 学 Track。
+[navigation]
+enabled = false
 
-[rl_navigation] # PPO workflow 里的阶段速度锚点配置。
-phase_command_enabled = true # 固定顺序下启用阶段速度与地形识别调度。
-pre_maze_lin_vel_x = [0.35, 0.35] # 全程固定 0.35m/s 前进参照。
-slope_lin_vel_x = [0.35, 0.35] # 坡面同样固定 0.35m/s。
-stairs_lin_vel_x = [0.35, 0.35] # 楼梯同样固定 0.35m/s。
-maze_lin_vel_x = [0.35, 0.35] # 迷宫同样固定 0.35m/s。
-phase_maze_goal_dist_gate = 20.0 # 目标距离小于 20m 时进入末段迷宫逻辑。
-phase_command_resample_steps = 240 # 阶段命令保持 240 个 step 再重采样；越大速度越稳定。
-terrain_phase_speed_enabled = true # 开启地形识别后可给坡/楼梯/平地不同速度锚点。
-suggested_speed_fallback = 0.35 # 无法识别地形阶段时仍使用统一的 0.35m/s 前进参照。
-terrain_row_start = 1 # 扩展横向扫描范围，覆盖更靠近两侧的坡面和台阶边缘。
-terrain_row_end = 15 # 使用 16×16 扫描中的 14 行，提高地形判断覆盖度。
-terrain_front_cols = 14 # 使用前方 14 列，提前识别连续坡、楼梯和离散台阶。
-terrain_step_quantile = 0.75 # 降低分位数，让局部台阶边缘更容易被识别。
-terrain_lateral_std_threshold = 0.22 # 扩大视野后适度放宽横向起伏容忍度。
-terrain_wall_height_threshold = -1.05 # 墙体/深坑过滤阈值；低于它更像墙或不可通行区域。
-terrain_slope_delta_threshold = 0.025 # 提高缓坡检测灵敏度。
-terrain_stair_delta_threshold = 0.075 # 提高低台阶和缓楼梯检测能力。
-terrain_stair_second_diff_threshold = 0.040 # 更敏感地识别阶跃式高度变化。
-terrain_slope_sign_consistency_threshold = 0.48 # 保留坡面连续方向约束，同时容忍扫描噪声。
-eval_command_override = true # 评估时也强制使用稳定速度命令，避免被平台随机命令干扰。
-eval_command = [0.35, 0.0, 0.0] # 评估使用训练泛化上限作为统一前进速度参照。
+[rl_navigation]
+phase_command_enabled = false
+pre_maze_lin_vel_x = [0.55, 0.80]
+maze_lin_vel_x = [0.55, 0.80]
+phase_ang_vel_yaw = [0.0, 0.0]
+phase_command_resample_steps = 96
+
+# Eval adapter for wide platform command ranges such as:
+# lin_vel_x=[0.0,1.7], lin_vel_y=[-1,1], ang_vel_z=[-1.8,1.8].
+# The maze policy should not chase those random commands; it uses goal + scan
+# for navigation and sees this stable forward command as a gait anchor.
+eval_command_override = true
+eval_command = [0.55, 0.0, 0.0]
 
 # -----------------------------------------------------------------------------
-# Locomotion preservation
-# 这些奖励保留基本运动能力，但多数辅助项已经降权，主信号让给评分拟合。
+# Locomotion preservation: keep enough of the old walking objective so the
+# pretrained model does not forget stable gait while learning navigation.
 # -----------------------------------------------------------------------------
-[rewards.track_lin_vel_xy] # 线速度跟随奖励：让实际 vx/vy 靠近命令速度。
-weight = 1.00 # 保证至少达到 0.35m/s，并允许继续加速到 0.65m/s。
-[rewards.track_lin_vel_xy.params] # 线速度跟随参数。
-std = 0.18 # 低于命令或超过 0.65m/s 时使用的速度误差尺度。
-command_name = "base_velocity" # 使用 Isaac Lab 的 base_velocity 命令。
-forward_overspeed_tolerance = 0.30 # 0.35～0.65m/s 内不扣速度跟踪分，只惩罚低速和超过 0.65。
+[rewards.track_lin_vel_xy]
+weight = 1.25
+[rewards.track_lin_vel_xy.params]
+std = 0.22
+command_name = "base_velocity"
 
-[rewards.command_speed_advantage] # 前进速度优势奖励：低于命令惩罚，高于命令小幅奖励。
-weight = 0.975 # 在 0.65 基础上增加 50%，强化超速引导。
-[rewards.command_speed_advantage.params] # 前进速度优势参数。
-command_name = "base_velocity" # 使用 base_velocity 里的 x 速度命令。
-deadband = 0.00 # 速度差没有死区；低一点就会被看见。
-surplus_scale = 0.15 # 提高超速曲线斜率，避免 0.39m/s 附近增益过弱。
-lag_scale = 0.75 # 低于命令速度后的惩罚缩放；越大惩罚越温和。
-max_surplus = 0.30 # cmd=0.35m/s 时，超速奖励认可到实际速度 0.65m/s。
-max_lag = 0.80 # 落后惩罚最多计算 0.8m/s。
-lag_penalty_scale = 1.25 # 低速惩罚倍率；大于 1 表示低速比超速更不划算。
-min_command = 0.10 # 命令速度超过 0.1 才启用此项。
+[rewards.command_speed_advantage]
+weight = 1.80
+[rewards.command_speed_advantage.params]
+command_name = "base_velocity"
+deadband = 0.00
+surplus_scale = 0.35
+lag_scale = 0.75
+max_surplus = 1.00
+max_lag = 0.80
+lag_penalty_scale = 1.25
+min_command = 0.10
 
-[rewards.track_ang_vel_z] # yaw 角速度跟随奖励。
-weight = 0.05 # 权重很低；当前不希望它强行按命令转，因为命令 yaw 固定为 0。
-[rewards.track_ang_vel_z.params] # yaw 速度跟随参数。
-std = 0.35 # yaw 误差容忍度。
-command_name = "base_velocity" # 使用 base_velocity 的 yaw 命令。
+[rewards.track_ang_vel_z]
+weight = 0.05
+[rewards.track_ang_vel_z.params]
+std = 0.35
+command_name = "base_velocity"
 
-[rewards.lin_vel_z] # 竖直速度惩罚。
-weight = -0.45 # 加强竖直速度约束，降低机身弹跳造成的姿态和电量损失。
+[rewards.lin_vel_z]
+weight = -0.35
 
-[rewards.ang_vel_xy] # roll/pitch 角速度惩罚。
-weight = -0.60 # 加强 roll/pitch 角速度约束，减少速度切换时的姿态震荡。
+[rewards.ang_vel_xy]
+weight = -0.35
 
-[rewards.joint_acc] # 关节加速度惩罚。
-weight = -4.0e-7 # 抑制关节快速抽动；权重很小，只做平滑辅助。
+[rewards.joint_acc]
+weight = -4.0e-7
 
-[rewards.energy] # 原始能耗惩罚。
-weight = -1.0e-4 # 增强瞬时机械功率约束，配合官方能耗评分项抑制高耗动作。
+[rewards.energy]
+weight = -7.0e-5
 
-[rewards.energy_score_formula] # 官方能耗评分拟合奖励。
-weight = 3.40 # 增强与官方 exp(-0.01*power) 一致的电量评分信号。
+[rewards.energy_score_formula]
+weight = 2.65
 
-[rewards.joint_torques] # 关节力矩惩罚。
-weight = -4.0e-5 # 加强力矩正则，减少无效发力并保护电量。
+[rewards.joint_torques]
+weight = -3.0e-5
 
-[rewards.dof_pos_limits] # 关节软限位惩罚。
-weight = -0.16 # 防止关节接近极限；辅助安全项，权重较低。
+[rewards.dof_pos_limits]
+weight = -0.16
 
-[rewards.correct_base_height] # 机身高度惩罚。
-weight = -0.35 # 加强机身高度稳定，减少俯仰与蹲起波动。
-[rewards.correct_base_height.params] # 机身高度参数。
-target_height = 0.38 # 目标机身高度 0.38m，接近 Go2 标准站姿。
+[rewards.correct_base_height]
+weight = -0.25
+[rewards.correct_base_height.params]
+target_height = 0.38
 
-[rewards.action_rate] # 动作一阶变化惩罚。
-weight = -0.014 # 防止 action 每步突变；轻量平滑。
+[rewards.action_rate]
+weight = -0.014
 
-[rewards.action_smoothness] # 动作二阶变化惩罚。
-weight = -0.020 # 加强二阶动作平滑，降低姿态抖动和额外电耗。
+[rewards.action_smoothness]
+weight = -0.016
 
-[rewards.undesired_contacts] # 非期望身体接触惩罚。
-weight = -0.18 # 大腿/身体等不该碰地时扣分；辅助安全项。
-[rewards.undesired_contacts.params] # 非期望接触参数。
-threshold = 1 # 接触力超过阈值才认为是真接触。
+[rewards.undesired_contacts]
+weight = -0.18
+[rewards.undesired_contacts.params]
+threshold = 1
 
-[rewards.termination] # 异常终止惩罚。
-weight = -100.0 # 摔倒/异常 reset 扣分；保留较强，避免开局死亡。
+[rewards.termination]
+weight = -100.0
 
-[rewards.timeout] # 回合耗尽 120 秒仍未完成的超时惩罚。
-weight = -250.0 # 大幅惩罚超时，推动策略尽快穿越赛道而不是拖到回合结束。
+[rewards.flat_orientation]
+weight = -0.55
 
-[rewards.flat_orientation] # 机身水平姿态惩罚。
-weight = -1.00 # 加强机身水平约束，提高坡面、楼梯和推扰后的恢复稳定性。
+[rewards.pose_score_formula]
+weight = 5.0
 
-[rewards.pose_score_formula] # 官方姿态评分拟合奖励。
-weight = 7.5 # 进一步提高官方姿态公式信号，使姿态成为主要评分目标。
+[rewards.posture_stability]
+weight = -0.55
 
-[rewards.posture_stability] # 姿态变化率惩罚。
-weight = -1.10 # 加强姿态变化率惩罚，减少俯仰/横滚快速摆动。
+[rewards.hip_to_default]
+weight = -0.45
 
-[rewards.hip_to_default] # 四个髋关节回默认角惩罚。
-weight = -0.45 # 控制外八/内八；权重较低，只做轻量腿型约束。
+[rewards.front_hip_to_default]
+weight = -0.55
 
-[rewards.front_hip_to_default] # 前腿髋关节回默认角惩罚。
-weight = -0.55 # 前腿腿型约束稍强；防止前腿过度外八影响姿态/能耗。
+[rewards.joint_position_penalty]
+weight = -0.055
+[rewards.joint_position_penalty.params]
+stand_still_scale = 2.0
+cmd_threshold = 0.10
+ang_cmd_threshold = 0.20
 
-[rewards.joint_position_penalty] # 全关节偏离默认姿态惩罚。
-weight = -0.055 # 轻量姿态正则；避免怪腿型，但不强行限制动作空间。
-[rewards.joint_position_penalty.params] # 关节姿态惩罚参数。
-stand_still_scale = 2.0 # 接近静止时惩罚翻倍，防止原地乱摆。
-cmd_threshold = 0.10 # 线速度命令低于 0.1 时认为接近静止。
-ang_cmd_threshold = 0.20 # 角速度命令低于 0.2 时认为接近静止。
+[rewards.stand_still_motion]
+weight = -0.25
+[rewards.stand_still_motion.params]
+command_name = "base_velocity"
+lin_cmd_threshold = 0.15
+ang_cmd_threshold = 0.20
+vertical_vel_scale = 0.5
+ang_vel_scale = 0.5
+joint_vel_scale = 0.1
 
-[rewards.stand_still_motion] # 静止乱动惩罚。
-weight = -0.25 # 当前命令几乎一直向前，所以这项只是保险。
-[rewards.stand_still_motion.params] # 静止乱动参数。
-command_name = "base_velocity" # 使用 base_velocity 判断是否静止命令。
-lin_cmd_threshold = 0.15 # 线速度命令小于此值才认为静止。
-ang_cmd_threshold = 0.20 # yaw 命令小于此值才认为静止。
-vertical_vel_scale = 0.5 # 竖直速度在此惩罚中的比例。
-ang_vel_scale = 0.5 # 角速度在此惩罚中的比例。
-joint_vel_scale = 0.1 # 关节速度在此惩罚中的比例。
+[rewards.commanded_still_penalty]
+weight = -0.18
+[rewards.commanded_still_penalty.params]
+command_name = "base_velocity"
+cmd_threshold = 0.08
+still_speed_threshold = 0.12
 
-[rewards.commanded_still_penalty] # 有速度命令却不动的惩罚。
-weight = -0.18 # 防止模型为了姿态/省电站着不动；轻量保底。
-[rewards.commanded_still_penalty.params] # 有命令不动惩罚参数。
-command_name = "base_velocity" # 使用 base_velocity 判断是否有速度命令。
-cmd_threshold = 0.08 # 命令速度超过 0.08 才认为应该动。
-still_speed_threshold = 0.12 # 实际速度低于 0.12 认为基本没动。
+[rewards.feet_air_time]
+weight = 0.16  # 恢复 K16 已验证步态，避免微调时改成高抬腿跳步。
+[rewards.feet_air_time.params]
+command_name = "base_velocity"  # 用速度命令判断是否处于需要迈步的状态。
+threshold = 0.18  # 单脚离地时间目标；从 0.16 提高，减少短促抬脚后蹭台阶。
 
-[rewards.feet_air_time] # 脚腾空时间奖励。
-weight = 0.16 # 鼓励迈步/跑步节奏；已降权，避免只学跳。
-[rewards.feet_air_time.params] # 脚腾空奖励参数。
-command_name = "base_velocity" # 有前进命令时才鼓励腾空。
-threshold = 0.18 # 腾空超过 0.18s 后才开始有明显奖励。
+[rewards.feet_slide]
+weight = -0.10
 
-[rewards.feet_slide] # 脚滑惩罚。
-weight = -0.10 # 脚接触地面还横向滑动会扣分；轻量防打滑。
+[rewards.feet_stumble]
+weight = -0.04  # 脚撞障碍/台阶侧面惩罚；减轻一点，避免把台阶边缘当墙后不敢跨。
 
-[rewards.feet_stumble] # 绊脚惩罚。
-weight = -0.04 # 脚撞台阶/墙会扣分；权重很低，避免太保守。
+[rewards.dof_vel]
+weight = -1.2e-4
 
-[rewards.dof_vel] # 关节速度惩罚。
-weight = -1.6e-4 # 加强关节速度约束，减少高频摆腿带来的电量损失。
+[rewards.base_lateral_vel]
+weight = -0.16
 
-[rewards.base_lateral_vel] # 侧向速度误差惩罚。
-weight = -0.16 # 当前 vy 命令为 0，所以主要惩罚侧滑/螃蟹步。
+[rewards.air_time_variance_penalty]
+weight = -0.25
 
-[rewards.air_time_variance_penalty] # 四只脚腾空时间方差惩罚。
-weight = -0.25 # 鼓励步态节奏对称；已降权，避免过分限制跑跳。
+[rewards.feet_clearance]
+weight = 0.08
+[rewards.feet_clearance.params]
+command_name = "base_velocity"  # 只在有行走命令时计算抬脚目标。
+target_height = 0.10
+std = 0.06
+terrain_height_scale = 0.60
+max_terrain_extra_height = 0.10
+speed_height_scale = 0.01
+body_y_start = 5  # 16x16 height scan 横向裁剪起点；只看身体附近，降低墙误判。
+body_y_end = 11  # 16x16 height scan 横向裁剪终点；范围太宽会把墙/边界混进来。
+near_x_start = 2
+near_x_end = 10
+delta_quantile = 0.85  # 用高度差分位数估计台阶；越高越关注突出的台阶边缘。
 
-[rewards.feet_clearance] # 摆动脚清障奖励。
-weight = 0.08 # 鼓励抬脚过坡/楼梯；已降权，避免抬太高浪费电。
-[rewards.feet_clearance.params] # 摆动脚清障参数。
-command_name = "base_velocity" # 有速度命令时才启用清障奖励。
-target_height = 0.10 # 基础目标抬脚高度 0.10m。
-std = 0.06 # 抬脚高度误差容忍度。
-terrain_height_scale = 0.60 # 前方地形越高，目标脚高按此比例增加。
-max_terrain_extra_height = 0.10 # 地形带来的额外抬脚高度最多 0.10m。
-speed_height_scale = 0.01 # 速度越快，目标脚高略微增加。
-body_y_start = 3 # 扩大横向扫描区域，覆盖脚落点两侧的台阶边缘。
-body_y_end = 13 # 使用中间 10 行判断坡面、楼梯和台阶高度。
-near_x_start = 1 # 从更近处开始观察脚前地形。
-near_x_end = 14 # 扩展到前方 13 列，提前为楼梯和坡面抬脚。
-delta_quantile = 0.75 # 提高对局部台阶突变的敏感度。
+[rewards.feet_swing_forward]
+weight = 0.025
+[rewards.feet_swing_forward.params]
+command_name = "base_velocity"  # 关联前进命令，避免原地乱摆腿。
+target_forward = 0.11
+std = 0.08
+min_command = 0.10  # 速度命令低于此值时不鼓励大摆腿。
 
-[rewards.feet_swing_forward] # 摆动脚向前奖励。
-weight = 0.025 # 防止只抬脚不向前迈；权重很低。
-[rewards.feet_swing_forward.params] # 摆动脚向前参数。
-command_name = "base_velocity" # 有前进命令时才启用。
-target_forward = 0.11 # 期望摆动脚相对机身向前够 0.11m。
-std = 0.08 # 脚前伸误差容忍度。
-min_command = 0.10 # 命令速度超过 0.1 才启用。
 
-[rewards.score_guidance] # 综合评分引导奖励。
-weight = 0.70 # 提高姿态/电量联合评分引导的一致性。
-[rewards.score_guidance.params] # 综合评分引导参数。
-command_name = "base_velocity" # 使用 base_velocity 判断速度跟随。
-min_command = 0.08 # 低速 UWB 命令也参与评分引导，仅停车附近关闭。
-tracking_std = 0.35 # 速度跟随误差容忍度。
-posture_std = 0.25 # 姿态误差容忍度。
-power_scale = 100.0 # 等价于官方 exp(-0.01*power) 的能耗衰减尺度。
-posture_weight = 0.60 # 联合引导略偏姿态，同时保留足够电量权重。
-forward_overspeed_tolerance = 0.30 # 综合评分同样允许实际速度提高到 0.65m/s。
+[rewards.stair_climb_drive]
+weight = 0.0  # 基础避障微调不同时改写 K16 的楼梯动作。
+[rewards.stair_climb_drive.params]
+step_delta_threshold = 0.055  # 前方相邻高度差超过此值才像台阶/坡，不是平地。
+delta_quantile = 0.80  # 用高度差分位数抗噪；越高越关注突出的台阶边。
+uniformity_threshold = 0.18  # 台阶通常横向较均匀；太高会把墙也算进去。
+wall_score_threshold = 0.42  # 前方厚墙分数超过此值时压掉奖励，避免冲墙。
+obstacle_threshold = -0.70  # 墙/深坑判定高度阈值，沿用墙体奖励语义。
+temperature = 0.035  # gate 平滑温度；越小越像硬阈值。
+body_y_start = 4  # 横向 scan 起点；比抬脚奖励略宽，看台阶宽度。
+body_y_end = 12  # 横向 scan 终点。
+near_x_start = 1  # 前方 scan 起点；看近处台阶边。
+near_x_end = 9  # 前方 scan 终点；避免太远墙体参与。
+target_forward_speed = 0.35  # 台阶上希望至少有的身体前进速度。
+target_up_speed = 0.08  # 台阶上希望有一点上升速度，避免只原地蹭。
+up_weight = 0.35  # 上升速度在奖励里的占比；太大容易跳。
+[rewards.score_guidance]
+weight = 0.55
+[rewards.score_guidance.params]
+command_name = "base_velocity"
+min_command = 0.15
+tracking_std = 0.35
+posture_std = 0.25
+power_scale = 45.0
+posture_weight = 0.55
 
 # -----------------------------------------------------------------------------
-# Pure RL navigation objective
-# 这些奖励负责 Track 目标推进、完成、避墙、避免卡住。
+# Pure RL navigation objective.
+# 主目标：完成完整 track；辅助目标：头朝前走、朝目标推进。
+# 墙体相关奖励只在最后 maze 区域且扫描到连续墙时启用，避免把楼梯当墙绕开。
 # -----------------------------------------------------------------------------
-[rewards.forward_heading_velocity] # 朝自身前方移动奖励。
-weight = 0.30 # 进一步降低纯前进速度奖励，避免压过姿态和电量评分。
-[rewards.forward_heading_velocity.params] # 朝前移动参数。
-target_speed = 0.65 # 前进奖励持续增长到 0.65m/s，不再在 0.35 附近饱和。
-max_reward = 1.0 # 此项单步奖励上限。
+[rewards.forward_heading_velocity]
+weight = 0.42  # 保留 K16 的前进步态引导，局部避障交给 obstacle_detour。
+[rewards.forward_heading_velocity.params]
+target_speed = 0.58
+max_reward = 1.0
 
-[rewards.backward_penalty] # 后退惩罚。
-weight = -1.5 # 防止朝目标反方向倒退。
-[rewards.backward_penalty.params] # 后退惩罚参数。
-deadband = 0.03 # 小于 0.03m/s 的轻微后退不计入。
+[rewards.backward_penalty]
+weight = -1.5
+[rewards.backward_penalty.params]
+deadband = 0.03
 
-[rewards.goal_heading_alignment] # 朝向目标奖励。
-weight = 0.7 # 鼓励机身朝目标方向；权重中低，避免原地转头。
-[rewards.goal_heading_alignment.params] # 朝向目标参数。
-std = 0.75 # 目标方向误差容忍度；越小越要求正对目标。
+[rewards.goal_heading_alignment]
+weight = 0.7
+[rewards.goal_heading_alignment.params]
+std = 0.75
+relieve_when_blocked = true  # 前墙挡住最终目标时，允许先横向绕行，不强迫继续正对目标。
+blocker_obstacle_threshold = -0.62
+blocker_temperature = 0.16
+blocker_front_cols = 6
 
-[rewards.goal_velocity_projection] # 朝目标方向的速度投影奖励。
-weight = 1.20 # 朝目标方向的速度持续得到奖励，直到 0.65m/s。
-[rewards.goal_velocity_projection.params] # 目标速度投影参数。
-max_speed = 0.65 # 朝目标速度投影持续奖励到 0.65m/s。
+[rewards.goal_velocity_projection]
+weight = 2.20
+[rewards.goal_velocity_projection.params]
+max_speed = 0.80
+relieve_when_blocked = true
+blocker_obstacle_threshold = -0.62
+blocker_temperature = 0.16
+blocker_front_cols = 6
 
-[rewards.goal_backtrack_penalty] # 远离目标惩罚。
-weight = -2.0 # 距离目标越来越远会扣分。
-[rewards.goal_backtrack_penalty.params] # 远离目标惩罚参数。
-deadband = 0.02 # 距离变化小于 0.02m 不算明显后退。
+[rewards.forward_overspeed_penalty]
+weight = 0.0  # K16 支持0.8m/s，不再把它的正常速度当成超速。
+[rewards.forward_overspeed_penalty.params]
+speed_limit = 0.85
+scale = 0.10
 
-[rewards.approach_goal] # 接近目标 dense 奖励。
-weight = 13.0 # 每步距离目标更近都会给奖励；导航主信号之一。
+[rewards.goal_backtrack_penalty]
+weight = -2.0
+[rewards.goal_backtrack_penalty.params]
+deadband = 0.02
+relieve_when_blocked = true  # 绕柱瞬间远离最终目标不再被重复惩罚。
+blocker_obstacle_threshold = -0.62
+blocker_temperature = 0.16
+blocker_front_cols = 6
 
-[rewards.goal_distance] # 目标距离奖励。
-weight = 0.55 # 离目标越近越好；辅助 dense 信号。
-[rewards.goal_distance.params] # 目标距离奖励参数。
-scale = 8.0 # 距离奖励衰减尺度；越大越平缓。
+[rewards.approach_goal]
+weight = 13.0
+[rewards.approach_goal.params]
+relieve_when_blocked = true
+blocker_obstacle_threshold = -0.62
+blocker_temperature = 0.16
+blocker_front_cols = 6
 
-[rewards.reach_goal] # 到达目标稀疏奖励。
-weight = 38.0 # 进入目标半径时给一次较大稀疏奖励。
-[rewards.reach_goal.params] # 到达目标参数。
-threshold = 0.6 # 距离目标 0.6m 内算到达。
+[rewards.goal_distance]
+weight = 0.55
+[rewards.goal_distance.params]
+scale = 8.0
 
-[rewards.task_complete] # 完成任务奖励。
-weight = 190.0 # 完成 Track 的大奖励；防止只刷中间 dense 奖励不冲终点。
-[rewards.task_complete.params] # 完成任务参数。
-threshold = 0.6 # 与 reach_goal 一致，0.6m 内判定完成。
+[rewards.reach_goal]
+weight = 38.0
+[rewards.reach_goal.params]
+threshold = 0.6
 
-[rewards.navigation_time] # 时间惩罚。
-weight = -0.040 # 持续施加更强时间压力，显著鼓励尽快完成赛道。
+[rewards.task_complete]
+weight = 190.0
+[rewards.task_complete.params]
+threshold = 0.6
 
-[rewards.maze_context_gate] # 迷宫上下文门控奖励。
-weight = 0.0 # 当前关闭，只保留参数给其他 maze 奖励复用。
-[rewards.maze_context_gate.params] # 迷宫门控参数。
-goal_dist_gate = 20.0 # 迷宫按官方约束固定最后，仅在终点附近启用迷宫上下文。
-obstacle_threshold = -0.70 # 高度扫描低于此阈值时更像墙/障碍。
-temperature = 0.18 # 门控软化温度；越小越接近硬判断。
-front_cols = 12 # 观察前方 12 列高度扫描。
+[rewards.navigation_time]
+weight = -0.007
 
-[rewards.wall_collision] # 撞墙惩罚。
-weight = -9.0 # 适度降低撞墙总权重，仍保留静止基础惩罚和随速度递增机制。
-[rewards.wall_collision.params] # 撞墙惩罚参数。
-obstacle_threshold = -0.70 # 墙体高度阈值。
-front_cols = 6 # 扩大近场检测列数，更早识别即将撞墙。
-body_y_start = 3 # 横向检测区域起始。
-body_y_end = 13 # 横向检测区域结束。
-wall_score_threshold = 0.45 # 墙体分数超过 0.45 才认为危险明显。
-temperature = 0.18 # 墙体判断软化温度。
-touch_penalty = 0.25 # 即使 0 速度贴墙也保留明确基础惩罚。
-slow_speed = 0.0 # 从静止开始随前进速度连续增加惩罚。
-impact_speed = 0.35 # 在当前最大训练速度处达到完整冲击惩罚。
-impact_penalty = 2.40 # 高速撞墙惩罚显著高于静止贴墙。
-maze_goal_dist_gate = 20.0 # 仅在末段迷宫附近启用，避免把坡面和台阶误判为墙。
-maze_gate_obstacle_threshold = -0.70 # 迷宫门控使用的障碍阈值。
+[rewards.maze_context_gate]
+weight = 0.0
+[rewards.maze_context_gate.params]
+obstacle_threshold = -0.70
+temperature = 0.18
+front_cols = 12
 
-[rewards.wall_stall_penalty] # 贴墙卡住惩罚。
-weight = -1.0 # 面前有墙且速度很慢时扣分，防止卡角落。
-[rewards.wall_stall_penalty.params] # 卡墙惩罚参数。
-obstacle_threshold = -0.70 # 墙体高度阈值。
-front_cols = 7 # 看前方 7 列判断是否被墙挡住。
-body_y_start = 3 # 横向检测区域起始。
-body_y_end = 13 # 横向检测区域结束。
-wall_score_threshold = 0.25 # 墙体分数超过 0.25 认为前方受阻。
-temperature = 0.18 # 墙体判断软化温度。
-still_speed = 0.12 # 实际速度低于 0.12 认为卡住。
-goal_dist_threshold = 0.8 # 离目标 0.8m 内不强扣，避免终点附近误伤。
-maze_goal_dist_gate = 20.0 # 仅在末段迷宫附近启用。
-maze_gate_obstacle_threshold = -0.70 # 迷宫门控障碍阈值。
+[rewards.wall_collision]
+weight = -8.0
+[rewards.wall_collision.params]
+obstacle_threshold = -0.70
+front_cols = 4
+body_y_start = 3
+body_y_end = 13
+wall_score_threshold = 0.45
+temperature = 0.18
+touch_penalty = 0.12
+slow_speed = 0.15
+impact_speed = 0.55
+impact_penalty = 1.60
+maze_gate_obstacle_threshold = -0.70
 
-[rewards.wall_proximity] # 靠墙过近惩罚。
-weight = -0.50 # 增强靠墙惩罚，在接触前主动留出安全距离。
-[rewards.wall_proximity.params] # 靠墙惩罚参数。
-obstacle_threshold = -0.55 # 更宽松的墙体阈值，用于提前感知靠墙。
-front_cols = 14 # 扩大远场列数，更早感知墙体和狭窄通道。
-body_y_start = 2 # 横向检测区域起始。
-body_y_end = 14 # 横向检测区域结束。
-wall_score_threshold = 0.12 # 墙体分数超过 0.12 就开始轻扣。
-temperature = 0.18 # 墙体判断软化温度。
-maze_goal_dist_gate = 20.0 # 仅在末段迷宫附近启用。
-maze_gate_obstacle_threshold = -0.70 # 迷宫门控障碍阈值。
+[rewards.wall_stall_penalty]
+weight = -1.0
+[rewards.wall_stall_penalty.params]
+obstacle_threshold = -0.70
+front_cols = 7
+body_y_start = 3
+body_y_end = 13
+wall_score_threshold = 0.25
+temperature = 0.18
+still_speed = 0.12
+goal_dist_threshold = 0.8
+maze_gate_obstacle_threshold = -0.70
 
-[rewards.wall_clearance] # 墙体可用空间惩罚。
-weight = -0.60 # 前方可用空间不足时惩罚，静止状态同样生效。
-[rewards.wall_clearance.params]
-obstacle_threshold = -0.48 # 比碰撞阈值更早把近墙区域视为占用空间。
-front_cols = 14 # 使用宽前向视野评估可用空间比例。
-body_y_start = 1 # 覆盖左侧近墙区域。
-body_y_end = 15 # 覆盖右侧近墙区域。
-min_open_fraction = 0.82 # 可用空间低于 82% 时开始产生惩罚。
-temperature = 0.16 # 软化墙体/开放空间边界，保持梯度连续。
-maze_goal_dist_gate = 20.0 # 仅在末段迷宫附近评估墙体可用空间。
-maze_gate_obstacle_threshold = -0.70 # 只有扫描确实存在障碍时才打开门控。
+[rewards.wall_proximity]
+weight = -0.28
+[rewards.wall_proximity.params]
+obstacle_threshold = -0.55
+front_cols = 10
+body_y_start = 2
+body_y_end = 14
+wall_score_threshold = 0.12
+temperature = 0.18
+maze_gate_obstacle_threshold = -0.70
 
-[rewards.open_space] # 前方开阔奖励。
-weight = 0.04 # 前方更空旷时小奖励；权重很低，只做导航偏好。
-[rewards.open_space.params] # 开阔空间参数。
-obstacle_threshold = -0.35 # 比墙体阈值更保守，用于判断通道开阔程度。
-front_cols = 10 # 看前方 10 列。
-body_y_start = 1 # 横向检测区域起始。
-body_y_end = 15 # 横向检测区域结束。
-maze_goal_dist_gate = 20.0 # 仅在末段迷宫附近启用。
-maze_gate_obstacle_threshold = -0.70 # 迷宫门控障碍阈值。
+[rewards.open_space]
+weight = 0.04
+[rewards.open_space.params]
+obstacle_threshold = -0.35
+front_cols = 10
+body_y_start = 1
+body_y_end = 15
 
-[rewards.corridor_centering] # 走廊居中惩罚。
-weight = -0.14 # 偏离通道中心会轻扣；避免贴墙，但不强制死走中线。
-[rewards.corridor_centering.params] # 走廊居中参数。
-obstacle_threshold = -0.55 # 判断墙/障碍的高度阈值。
-front_cols = 10 # 看前方 10 列。
-wall_score_threshold = 0.12 # 墙体分数阈值。
-temperature = 0.18 # 墙体判断软化温度。
-center_band_half_width = 1 # 中心安全带半宽；越大越宽松。
-maze_goal_dist_gate = 20.0 # 仅在末段迷宫附近启用。
-maze_gate_obstacle_threshold = -0.70 # 迷宫门控障碍阈值。
+# 视频中的核心失败是正对柱/墙后停住。该项只提供奖励梯度，不写 command/action：
+# 前方被挡时先奖励任意一侧起转；左右出现净空差后奖励朝更空的一侧继续转。
+[rewards.obstacle_detour]
+weight = 0.8  # 不超过主目标推进奖励，只在前方确实受阻时提供起转梯度。
+[rewards.obstacle_detour.params]
+obstacle_threshold = -0.62
+temperature = 0.16
+front_cols = 6
+side_width = 6
+wall_score_threshold = 0.22
+target_yaw_rate = 0.45
+symmetric_margin = 0.05
+forward_speed_limit = 0.55
+forward_penalty_scale = 0.45
 
-[rewards.directed_exploration] # 有方向的探索奖励。
-weight = 0.015 # 鼓励探索新位置；权重极低，避免绕路刷探索。
-[rewards.directed_exploration.params] # 探索参数。
-radius = 0.55 # 位置间隔超过 0.55m 才算新的探索点。
-memory_size = 96 # 记忆最近 96 个探索点，避免重复刷。
-goal_heading_std = 1.0 # 探索方向和目标方向的容忍度。
+[rewards.corridor_centering]
+weight = -0.14
+[rewards.corridor_centering.params]
+obstacle_threshold = -0.55
+front_cols = 10
+wall_score_threshold = 0.12
+temperature = 0.18
+center_band_half_width = 1
+maze_gate_obstacle_threshold = -0.70
 
-[rewards.stuck_penalty] # 卡住惩罚。
-weight = -1.4 # 有前进命令但实际速度很低时扣分。
-[rewards.stuck_penalty.params] # 卡住惩罚参数。
-min_command = 0.05 # 命令速度超过 0.05 才认为应该动。
-still_speed = 0.13 # 实际速度低于 0.13 认为卡住或不动。
+[rewards.directed_exploration]
+weight = 0.03  # 略高于 K16，但避免通过绕路刷探索分。
+[rewards.directed_exploration.params]
+radius = 0.55
+memory_size = 96
+goal_heading_std = 1.0
+blocked_detour_bonus = 0.65  # 被墙挡住时，绕行探索也能获得有限新颖性奖励。
+
+[rewards.stuck_penalty]
+weight = -1.4
+[rewards.stuck_penalty.params]
+min_command = 0.05
+still_speed = 0.13
+
+# Dormant asymmetric Sim-to-Real implementation.  It is intentionally disabled
+# for the K16 obstacle fine-tune and must not be enabled without measured data.
+[track_sim2real]
+# K16 clean obstacle fine-tune: keep this code path available, but do not mix
+# uncalibrated scan/UWB/action failures into the baseline experiment.
+enabled = false
+clean_updates = 0
+ramp_updates = 1  # 休眠配置不使用渐进课程。
+plateau_strength = 0.0
+plateau_updates = 0
+tail_ramp_updates = 1
+max_strength = 0.0
+
+# Height scanner: jitter, stale frames, sparse dropout, contiguous blind regions,
+# and edge crops. This targets stair/wall confusion without changing obs layout.
+height_scan_noise_std = 0.045  # 高度扫描高斯噪声，单位近似米；楼梯/墙混淆的核心扰动。
+height_scan_stale_probability = 0.080  # 高度扫描使用上一帧的概率；模拟感知延迟/刷新慢。
+height_scan_dropout_probability = 0.120  # 单个扫描点随机丢失概率；模拟稀疏坏点。
+height_scan_block_probability = 0.35  # 连续块状区域丢失概率；模拟遮挡/深度局部失效。
+height_scan_block_height = [2, 6]  # 块状遮挡高度范围，按 16x16 scan cell 计。
+height_scan_block_width = [3, 8]  # 块状遮挡宽度范围；墙边和楼梯边缘会更难。
+height_scan_edge_crop_probability = 0.25  # 裁掉 scan 边缘的概率；模拟视野边缘不可用。
+height_scan_edge_crop_max_cells = 4  # 边缘最多裁掉多少格；太大可能完全看不到侧墙。
+
+# Goal/proprioception and execution timing.
+uwb_bearing_bias_rad = 0.16  # UWB/track 方位角 episode 常量偏差；真机方向偏就靠它抗。
+uwb_distance_scale_error = 0.16  # UWB 距离比例误差；模拟距离整体偏大/偏小。
+uwb_stale_probability = 0.030  # UWB goal 使用旧值的概率；模拟发送频率/链路延迟。
+uwb_dropout_probability = 0.012  # UWB goal 短时丢包概率；丢包时保持上一帧。
+proprio_delay_probability = 0.25  # 本体感觉延迟概率；模拟 IMU/关节状态滞后。
+actuator_strength_scale = 0.45  # 动作执行扰动总强度；太高会先毁步态。
+action_delay_probability = 0.35  # 关节命令延迟概率；真机电机总线/控制周期差距。
+action_delay_history_steps = 4  # 最大动作历史帧数；50Hz 下 4 帧约 80ms。
+action_delay_max_steps_by_group = [3, 2, 4]  # hip/thigh/calf 分组最大延迟帧数。
+response_alpha_max_by_group = [0.12, 0.10, 0.18]  # 动作响应低通滞后；calf 稍大。
+
+# Dormant training-only UWB command replica.  Real timing/error data is required
+# before this block may be enabled.
+[track_uwb_command]
+# The official docs do not specify real UWB timing/error distributions and the
+# robot source is not yet available.  Keep Teacher navigation driven by clean
+# goal+scan; calibrate this controller only after real logs/source are audited.
+enabled = false
+control_dt = 0.020  # 控制周期，50Hz；用于把 slew rate 转成每步最大变化量。
+blend_start_update = 0
+blend_ramp_updates = 1
+max_blend = 0.0
+noise_start_update = 0
+noise_ramp_updates = 1
+max_noise = 0.0
+anchor_vx_range = [0.35, 0.55]  # 非 UWB 部分的前进速度锚点范围。
+anchor_wz_range = [-0.45, 0.45]  # 非 UWB 部分的 yaw 命令范围，保留探索转向。
+fixed_anchor_probability = 0.0
+fixed_anchor_command = [0.55, 0.00, 0.00]
+max_vx = 0.55  # 锁在老师命令支持域；真机配置 1.0 不代表策略应接收 1.0。
+max_vy = 0.00  # 横向速度仍为 0；保持和你说的 UWB 用法一致，不引入横移。
+max_wz = 0.40  # 与真机 VisionLoco UWB 控制器一致。
+yaw_kp = 0.80  # 与真机方位误差比例一致。
+stop_distance = 0.35  # 与已同步真机运行配置一致。
+slow_distance = 1.05  # 真机在该距离内线性减速。
+turn_in_place_angle = 1.0472  # 60° 以上原地转向，覆盖真机日志中的 turn-only 状态。
+turn_vx_scale = 0.00  # 真机大角度转向时 vx=0；老师必须学会该状态下保持稳定。
+update_interval_steps = [8, 14]  # 50Hz 策略下约 3.6-6.25Hz，复刻 UWB 包保持。
+cmd_slew_rate = [0.30, 0.30, 1.00]  # 与部署端 50Hz 速度变化限制一致。
+goal_bearing_noise_rad = 0.08  # 先用可学习的中等方位噪声，避免规则控制器长期饱和。
+goal_distance_noise_m = 0.10  # 与蒸馏阶段的 UWB 距离噪声同量级。
+goal_distance_scale_noise = 0.08  # 覆盖尺度误差但不让目标距离失真过强。
+command_noise_std = [0.03, 0.00, 0.05]  # 小幅执行命令噪声；主要差距由保持和 slew 表达。
+command_dropout_probability = 0.015  # 短时保持旧命令，频率低于原强扰动设置。
+command_dropout_steps = [1, 5]  # 每次命令丢包保持旧值多少帧。
+direct_anchor_until_blend = 0.05  # blend 很小时直接使用 anchor，避免初期 slew 从 0 慢慢爬。
