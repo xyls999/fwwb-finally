@@ -1,0 +1,38 @@
+Test date: 2026-08-13
+Robot: unitree@192.168.123.18
+ONNX SHA256: 30edae86f9aa5eec333286e06d0e68186a0f1acb3c5ca5356006448538d0eae4
+
+previous-1
+  Release: 78e39a25c53fdbe9786d1c136837b607a1fd4a6b08b51d8716c7cf15ee7e311c
+  PowerShell syntax: PASS
+  Local manifest and ONNX validation: PASS
+  Top-level CMD argument forwarding: PASS
+  Robot clean compile and install: PASS
+
+current
+  Release: f4f194a03e6219983d42954fb1b6ef386f8371a9f738c0829911bcf8070a3701
+  PowerShell syntax: PASS
+  Local manifest and ONNX validation: PASS
+  Top-level CMD argument forwarding: PASS
+  Robot clean compile, install and startup: PASS
+  Final robot state: one go2_loco_ctrl process, Passive
+
+current-fast
+  Release: eb5f9e8e1ef09c18022876727efad51294f66dac88ca8e5f4a67bc6fbcd4386d
+  PowerShell syntax: PASS
+  Local manifest and ONNX validation: PASS
+  Top-level CMD argument forwarding: PASS
+  Robot clean compile, contract validation and install: PASS
+
+The final active robot release after all tests is current:
+f4f194a03e6219983d42954fb1b6ef386f8371a9f738c0829911bcf8070a3701
+
+current-faster
+  Release: 1d80fa7f7be83a02853690a97be5755039a66c86a6e4847fbc91c393dd4a6545
+  PowerShell syntax: PASS
+  Local manifest and ONNX validation: PASS
+  Top-level CMD argument forwarding: PASS
+  Command range: 0.35..0.75 m/s
+  Distance, heading, maze and deployment depth slowdown: disabled
+  Robot clean compile, contract validation, install and startup: PASS
+  Final tested controller PID: 6144, Passive

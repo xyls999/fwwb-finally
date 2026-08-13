@@ -1,0 +1,5 @@
+name: fwwb-sync
+channels:
+  - defaults
+dependencies:
+  - python=3.11

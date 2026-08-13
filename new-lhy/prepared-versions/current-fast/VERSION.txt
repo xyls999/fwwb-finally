@@ -1,0 +1,4 @@
+Version: current-fast
+Source: current simulation-aligned 181984 deployment
+Behavior: max_vx 0.55 m/s at all goal distances; no maze 0.22 m/s limit; no post-ONNX action shaping.
+One click: deploy-and-start.cmd

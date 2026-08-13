@@ -1,0 +1,84 @@
+# Platform-compatible PPO track fine-tune from semifinal checkpoint 49680.
+# Actor input: [proprio(45) | height_scan(256) | goal(3)] = 304.
+
+[env]
+num_envs = 32
+episode_length_s = 120.0
+
+[env_conf]
+task_name = "Unitree-Go2-Velocity"
+seed = 0
+
+[terrain]
+mode = "track"
+num_rows = 10
+num_cols = 10
+difficulty_range = [0.0, 1.0]
+curriculum = false
+max_init_terrain_level = 0
+
+[terrain.track]
+track_length = 5
+sub_terrains = ["pyramid_slope", "pyramid_slope_inv", "pyramid_stairs", "pyramid_stairs_inv", "open_entry_maze"]
+
+[terrain.level_mix]
+enabled = true
+levels = [0, 1, 3, 4, 5, 6, 7, 8, 9]
+weights = [0.050, 0.060, 0.080, 0.095, 0.115, 0.140, 0.160, 0.150, 0.150]
+pool_size = 200
+
+[domain_rand]
+enable_domain_rand = true
+randomize_friction = true
+friction_range = [0.45, 1.4]
+push_robots = false
+push_interval_s = 15
+max_push_vel_xy = 0.5
+
+[noise]
+add_noise = true
+
+[init_state]
+pos = [0.0, 0.0, 0.35]
+
+[commands]
+resampling_time = [2.5, 4.0]
+
+[commands.limit]
+lin_vel_x = [0.0, 0.8]
+lin_vel_y = [-0.3, 0.3]
+ang_vel_z = [-1.5, 1.5]
+
+[commands.ranges]
+lin_vel_x = [0.8, 0.8]
+lin_vel_y = [0.0, 0.0]
+ang_vel_yaw = [0.0, 0.0]
+
+[rl_navigation]
+phase_command_enabled = true
+pre_maze_lin_vel_x = [0.8, 0.8]
+slope_lin_vel_x = [0.8, 0.8]
+stairs_lin_vel_x = [0.66, 0.66]
+maze_lin_vel_x = [0.8, 0.8]
+phase_maze_goal_dist_gate = 20.0
+phase_command_resample_steps = 240
+terrain_phase_speed_enabled = true
+eval_command_override = true
+eval_command = [0.8, 0.0, 0.0]
+
+[rewards.termination]
+weight = -50.0
+
+[rewards.track_lin_vel_xy]
+weight = 0.08
+[rewards.track_lin_vel_xy.params]
+std = 0.30
+command_name = "base_velocity"
+
+[rewards.approach_goal]
+weight = 0.35
+
+[rewards.reach_goal]
+weight = 4.0
+[rewards.reach_goal.params]
+threshold = 0.6

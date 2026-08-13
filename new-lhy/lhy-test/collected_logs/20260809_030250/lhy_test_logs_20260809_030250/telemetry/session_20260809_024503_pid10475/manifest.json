@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "session_id": "session_20260809_024503_pid10475",
+  "start_unix_ms": 1786214703757,
+  "pid": 10475,
+  "model_label": "track_lbc_distill_20260809",
+  "model_sha256": "1df76e80109c18396a16e93c0bba05a87ca3dbf4d47abd92c4ad15367f88ad39",
+  "command_source": "uwb",
+  "control_hz": 50,
+  "telemetry_hz": 25,
+  "depth_preview_hz": 1,
+  "depth_preview_height": 45,
+  "depth_preview_width": 80,
+  "max_session_mb": 512,
+  "depth_encoding": "normalized_depth_over_5m_u8_zero_invalid",
+  "joint_ids_map": [3,0,9,6,4,1,10,7,5,2,11,8],
+  "files": ["telemetry.csv", "events.csv", "uwb_packets.csv", "depth_index.csv", "depth_preview_u8.bin"]
+}

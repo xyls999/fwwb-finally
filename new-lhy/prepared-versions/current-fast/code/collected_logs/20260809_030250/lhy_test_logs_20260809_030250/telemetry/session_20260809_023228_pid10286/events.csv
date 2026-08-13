@@ -1,0 +1,3 @@
+schema_version,unix_ms,t_ms,frame,severity,event,operation,detail
+2,1786213948785,0,0,INFO,OPERATION_CHANGE,INACTIVE,NONE -> INACTIVE; controller initialized; VisionLoco has not been entered
+2,1786213948785,0,0,INFO,CONTROLLER_START,INACTIVE,VisionLoco model and subscribers initialized

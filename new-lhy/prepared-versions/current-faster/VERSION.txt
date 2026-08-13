@@ -1,0 +1,4 @@
+Version: current-faster
+Source: current-fast 181984 deployment
+Behavior: forward command 0.35..0.75 m/s; distance, heading and maze slowdown disabled; goal/UWB/safety stopping retained; this exceeds the 0.55 m/s training range.
+One click: deploy-and-start.cmd

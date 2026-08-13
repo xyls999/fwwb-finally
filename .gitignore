@@ -1,0 +1,7 @@
+.tools/
+.miniconda3/
+.conda-envs/
+.browser-use/
+__pycache__/
+*.pyc
+ckpt

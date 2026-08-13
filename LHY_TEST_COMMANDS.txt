@@ -1,0 +1,36 @@
+LHY-TEST local validation, deployment and startup
+================================================
+
+1. Validate local code/config/model only. Does not connect to the robot:
+
+   E:\fwwb\deploy-lhy-test.cmd -ValidateOnly
+
+2. Deploy the exact local whitelist, compile on the robot, verify, then start:
+
+   E:\fwwb\deploy-lhy-test.cmd
+
+3. Deploy and compile but do not start the controller:
+
+   E:\fwwb\deploy-lhy-test.cmd -NoStart
+
+4. Start only when the robot release exactly matches the current local release:
+
+   E:\fwwb\start-lhy-test.cmd
+
+Current required contract
+-------------------------
+
+- Robot: unitree@192.168.123.18
+- Local Ethernet source: 192.168.123.108
+- Model: loco_lbc_181984
+- ONNX SHA256: 30edae86f9aa5eec333286e06d0e68186a0f1acb3c5ca5356006448538d0eae4
+- Forward speed contract: max_vx=0.55 m/s
+- Near-goal/maze contract: distance<20m uses max_vx=0.22 m/s
+- Stop mapping: LT+Y -> Passive
+- Stair recovery / extra leg lifting / forward posture rules: removed
+- Initial pose mismatch: hold current FSM state; never auto-enter FixStand
+- Runtime invalid depth: reuse the last valid frame; never auto-enter FixStand
+
+start-lhy-test.cmd never uploads files and never restores a backup. If the
+installed robot release differs from the current local release, it exits with
+an error and tells you to run deploy-lhy-test.cmd first.

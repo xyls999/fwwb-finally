@@ -1,0 +1,4 @@
+Version: current
+Source: simulation-aligned 181984 deployment
+Behavior: max_vx 0.55 m/s; within 20 m uses maze_max_vx 0.22 m/s; no post-ONNX action shaping.
+One click: deploy-and-start.cmd

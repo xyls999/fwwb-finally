@@ -1,0 +1,680 @@
+[param] config_file=/home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/config/config.yaml exists=1
+[param] FSM node=1 enabled_states=1
+ --- Unitree Robotics --- 
+     Go2 Loco Controller 
+[2026-08-09 02:33:12] [info] Waiting for connection to robot...
+[2026-08-09 02:33:12] [info] Connected to robot.
+[2026-08-09 02:33:12] [info] Initializing State_Passive ...
+[2026-08-09 02:33:12] [info] Initializing State_FixStand ...
+[2026-08-09 02:33:12] [info] Initializing State_VisionLoco ...
+[2026-08-09 02:33:12] [info] Policy directory: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809
+[2026-08-09 02:33:13] [info] [VisionLoco] 就绪：step_dt=0.020s scale=0.250 source=uwb goal=[0.00,0.00,10.00,0.00] depth=realsense logging=true
+[2026-08-09 02:33:13] [info] [VisionLoco] depth watchdog: max_age=0.250s initial_timeout=2.000s; runtime stale -> FixStand
+[2026-08-09 02:33:13] [info] [VisionLoco] initial UWB gate: 3 consecutive valid callbacks; warning_after=2.000s (warning only)
+[2026-08-09 02:33:13] [info] [VisionLoco] 193386 command contract: max_vx=0.55 maze_vx=0.22 max_wz=0.40 stop=0.20/0.50 slow=1.20 yaw_ema=0.22
+[2026-08-09 02:33:13] [info] [VisionLoco] action safety: raw_limit=+/-6.00 raw_delta/frame=0.80 physical_target_limits=enabled
+[2026-08-09 02:33:13] [info] [VisionLoco] entry/wall safety: pose_gate=true max_err=0.45rad hard_err=1.00rad max_tilt=0.20 hard_tilt=0.35 depth_escape=false warn_scale>=0.30 warn_wz=0.10 pivot_wz=0.22 flip=2.0s timeout=4.5s release=0.30s
+[2026-08-09 02:33:13] [info] [VisionLoco] stair recovery: enabled=false block=0.60s vx<0.045 evidence_track>0.16rad emergency_track>0.40rad+tau>20.0Nm hard>0.85rad retract=0.40s retry=0.14m/s x1
+[2026-08-09 02:33:13] [info] [VisionLoco] telemetry session: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_023313_pid10475
+[2026-08-09 02:33:13] [info] FSM: Start Passive
+Press [L2 + A] to enter FixStand mode.
+And then press [Start] to start controlling the robot.
+[2026-08-09 02:41:32] [info] FSM: Change state from Passive to FixStand
+[2026-08-09 02:41:35] [info] FSM: Change state from FixStand to VisionLoco
+[2026-08-09 02:41:35] [warning] [VisionLoco] UWB 外部控制：SwitchSet ret=0 enabled=true tracking=false，vx 硬上限 0.55m/s。
+[2026-08-09 02:41:35] [warning] [VisionLoco] waiting for initial depth: age=infs seq=0 frame=0 raw_valid=0.000 restarts=0 waited=0.000s; holding default stand
+[2026-08-09 02:41:35] [info] [depth] RealSense 424x240@30fps scale=0.00100 intrinsics=[215.3,215.3,211.9,119.3] FOV=89.1x58.3deg
+[2026-08-09 02:41:35] [info] [VisionLoco] depth recovered: age=0.015s seq=1 restart_attempts=0; resuming from zero command
+[2026-08-09 02:41:35] [warning] [VisionLoco] waiting for initial UWB: seq=2697 streak=2/3 received=1 received_age=0.011s last_valid_age=0.011s error=0 enabled=1; holding default stand
+[2026-08-09 02:41:35] [warning] [VisionLoco] waiting for stand pose: max_err=0.260rad joint=11 tilt=0.013 stable=0.02/0.30s
+[2026-08-09 02:41:36] [info] [VisionLoco] policy start pose ready: max_err=0.260rad tilt=0.014; starting recurrent policy
+[2026-08-09 02:41:36] [info] [VisionLoco] initial UWB debounce passed: 3/3 fresh callbacks; starting policy from zero command
+[2026-08-09 02:41:36] [info] [VisionLoco] source=uwb theory=[0.192,0.000,0.020] exec=[0.192,0.000,0.020] uwb_ok=true goal=[0.11,0.65,2.05,-2.94] clr=[0.00,0.00,0.00] infer=7.53ms loop=8.50ms miss=0
+[2026-08-09 02:41:37] [info] [VisionLoco] source=uwb theory=[0.199,-0.000,-0.069] exec=[0.199,-0.000,-0.069] uwb_ok=true goal=[-0.09,0.64,1.76,-2.92] clr=[0.00,0.00,0.00] infer=2.99ms loop=3.76ms miss=0
+[2026-08-09 02:41:38] [info] [VisionLoco] source=uwb theory=[0.112,0.000,0.030] exec=[0.112,0.000,0.030] uwb_ok=true goal=[0.10,0.74,1.05,-2.46] clr=[0.00,0.00,0.00] infer=2.98ms loop=3.70ms miss=0
+[2026-08-09 02:41:38] [info] FSM: Change state from VisionLoco to Passive
+[2026-08-09 02:41:39] [info] [VisionLoco] telemetry saved: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_023313_pid10475
+[2026-08-09 02:42:30] [info] FSM: Change state from Passive to FixStand
+[2026-08-09 02:42:33] [info] FSM: Change state from FixStand to VisionLoco
+[2026-08-09 02:42:33] [info] [VisionLoco] telemetry session: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_024233_pid10475
+[2026-08-09 02:42:33] [warning] [VisionLoco] UWB 外部控制：SwitchSet ret=0 enabled=true tracking=false，vx 硬上限 0.55m/s。
+[2026-08-09 02:42:33] [warning] [VisionLoco] waiting for initial depth: age=infs seq=0 frame=0 raw_valid=0.000 restarts=0 waited=0.000s; holding default stand
+[2026-08-09 02:42:33] [info] [depth] RealSense 424x240@30fps scale=0.00100 intrinsics=[215.3,215.3,211.9,119.3] FOV=89.1x58.3deg
+[2026-08-09 02:42:34] [info] [VisionLoco] depth recovered: age=0.007s seq=1 restart_attempts=0; resuming from zero command
+[2026-08-09 02:42:34] [warning] [VisionLoco] waiting for initial UWB: seq=0 streak=0/3 received=0 received_age=-1.000s last_valid_age=-1.000s error=255 enabled=0; holding default stand
+[2026-08-09 02:42:35] [warning] [VisionLoco] waiting for stand pose: max_err=0.261rad joint=11 tilt=0.021 stable=0.02/0.30s
+[2026-08-09 02:42:35] [info] [VisionLoco] policy start pose ready: max_err=0.261rad tilt=0.021; starting recurrent policy
+[2026-08-09 02:42:35] [info] [VisionLoco] initial UWB debounce passed: 3/3 fresh callbacks; starting policy from zero command
+[2026-08-09 02:42:35] [info] [VisionLoco] source=uwb theory=[0.121,0.000,0.071] exec=[0.121,0.000,0.071] uwb_ok=true goal=[0.41,0.93,2.56,-2.74] clr=[0.00,0.00,0.00] infer=3.66ms loop=4.66ms miss=0
+[2026-08-09 02:42:36] [info] [VisionLoco] source=uwb theory=[0.131,0.000,0.290] exec=[0.131,0.000,0.290] uwb_ok=true goal=[0.36,0.91,2.36,-2.73] clr=[0.00,0.00,0.00] infer=3.16ms loop=3.93ms miss=0
+[2026-08-09 02:42:37] [info] [VisionLoco] source=uwb theory=[0.170,-0.000,0.028] exec=[0.170,-0.000,0.028] uwb_ok=true goal=[-0.00,0.91,1.58,-2.74] clr=[0.00,0.00,0.00] infer=3.00ms loop=3.77ms miss=0
+[2026-08-09 02:42:38] [info] [VisionLoco] source=uwb theory=[0.078,0.000,0.052] exec=[0.078,0.000,0.052] uwb_ok=true goal=[0.17,0.98,1.15,-2.74] clr=[0.00,0.00,0.00] infer=3.30ms loop=4.06ms miss=0
+[2026-08-09 02:42:39] [info] [VisionLoco] source=uwb theory=[0.028,0.000,0.268] exec=[0.028,0.000,0.268] uwb_ok=true goal=[0.33,1.08,0.86,-2.71] clr=[0.00,0.00,0.00] infer=3.17ms loop=3.94ms miss=0
+[2026-08-09 02:42:40] [info] [VisionLoco] source=uwb theory=[0.005,-0.000,-0.399] exec=[0.005,-0.000,-0.399] uwb_ok=true goal=[-0.90,1.22,1.02,-2.27] clr=[0.00,0.00,0.00] infer=3.06ms loop=3.83ms miss=0
+[2026-08-09 02:42:41] [info] FSM: Change state from VisionLoco to Passive
+[2026-08-09 02:42:41] [info] [VisionLoco] telemetry saved: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_024233_pid10475
+[2026-08-09 02:43:39] [info] FSM: Change state from Passive to FixStand
+[2026-08-09 02:43:42] [info] FSM: Change state from FixStand to VisionLoco
+[2026-08-09 02:43:42] [info] [VisionLoco] telemetry session: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_024342_pid10475
+[2026-08-09 02:43:42] [warning] [VisionLoco] UWB 外部控制：SwitchSet ret=0 enabled=true tracking=false，vx 硬上限 0.55m/s。
+[2026-08-09 02:43:42] [warning] [VisionLoco] waiting for initial depth: age=infs seq=0 frame=0 raw_valid=0.000 restarts=0 waited=0.000s; holding default stand
+[2026-08-09 02:43:42] [info] [depth] RealSense 424x240@30fps scale=0.00100 intrinsics=[215.3,215.3,211.9,119.3] FOV=89.1x58.3deg
+[2026-08-09 02:43:42] [info] [VisionLoco] depth recovered: age=0.000s seq=1 restart_attempts=0; resuming from zero command
+[2026-08-09 02:43:42] [warning] [VisionLoco] waiting for initial UWB: seq=3274 streak=2/3 received=1 received_age=0.101s last_valid_age=0.101s error=0 enabled=1; holding default stand
+[2026-08-09 02:43:42] [warning] [VisionLoco] waiting for stand pose: max_err=0.265rad joint=11 tilt=0.008 stable=0.02/0.30s
+[2026-08-09 02:43:42] [info] [VisionLoco] policy start pose ready: max_err=0.265rad tilt=0.008; starting recurrent policy
+[2026-08-09 02:43:42] [info] [VisionLoco] initial UWB debounce passed: 3/3 fresh callbacks; starting policy from zero command
+[2026-08-09 02:43:42] [info] [VisionLoco] source=uwb theory=[0.090,0.000,0.088] exec=[0.090,0.000,0.088] uwb_ok=true goal=[0.53,0.87,2.60,1.38] clr=[0.00,0.00,0.00] infer=4.33ms loop=5.31ms miss=0
+[2026-08-09 02:43:43] [info] [VisionLoco] source=uwb theory=[0.199,0.000,0.087] exec=[0.199,0.000,0.087] uwb_ok=true goal=[0.09,0.81,2.40,1.28] clr=[0.00,0.00,0.00] infer=3.24ms loop=4.03ms miss=0
+[2026-08-09 02:43:44] [info] [VisionLoco] source=uwb theory=[0.177,0.000,0.134] exec=[0.177,0.000,0.134] uwb_ok=true goal=[0.18,0.87,2.51,0.72] clr=[0.00,0.00,0.00] infer=3.01ms loop=3.76ms miss=0
+[2026-08-09 02:43:45] [info] [VisionLoco] source=uwb theory=[0.211,0.000,0.051] exec=[0.211,0.000,0.051] uwb_ok=true goal=[0.04,0.88,3.01,0.36] clr=[0.00,0.00,0.00] infer=3.25ms loop=3.98ms miss=0
+[2026-08-09 02:43:46] [info] [VisionLoco] source=uwb theory=[0.201,0.000,0.056] exec=[0.201,0.000,0.056] uwb_ok=true goal=[0.08,0.92,3.33,0.11] clr=[0.00,0.00,0.00] infer=3.19ms loop=3.94ms miss=0
+[2026-08-09 02:43:47] [info] [VisionLoco] source=uwb theory=[0.217,-0.000,0.000] exec=[0.217,0.000,0.000] uwb_ok=true goal=[-0.01,0.95,3.38,0.46] clr=[0.00,0.00,0.00] infer=3.02ms loop=3.75ms miss=0
+[2026-08-09 02:43:48] [info] [VisionLoco] source=uwb theory=[0.206,-0.000,-0.000] exec=[0.206,0.000,-0.000] uwb_ok=true goal=[-0.06,0.97,3.22,0.36] clr=[0.00,0.00,0.00] infer=3.01ms loop=3.75ms miss=0
+[2026-08-09 02:43:49] [info] [VisionLoco] source=uwb theory=[0.156,-0.000,-0.220] exec=[0.156,0.000,-0.220] uwb_ok=true goal=[-0.26,0.95,2.94,0.19] clr=[0.00,0.00,0.00] infer=3.22ms loop=3.97ms miss=0
+[2026-08-09 02:43:50] [info] [VisionLoco] source=uwb theory=[0.218,-0.000,-0.000] exec=[0.218,0.000,-0.000] uwb_ok=true goal=[-0.01,0.97,2.90,0.33] clr=[0.00,0.00,0.00] infer=3.04ms loop=3.79ms miss=0
+[2026-08-09 02:43:51] [info] [VisionLoco] source=uwb theory=[0.070,0.000,0.400] exec=[0.070,0.000,0.400] uwb_ok=true goal=[0.61,0.83,3.24,0.46] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.89ms miss=0
+[2026-08-09 02:43:52] [info] [VisionLoco] source=uwb theory=[0.212,0.000,0.004] exec=[0.212,0.000,0.004] uwb_ok=true goal=[0.03,0.80,3.09,0.45] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.86ms miss=0
+[2026-08-09 02:43:53] [info] [VisionLoco] source=uwb theory=[0.197,0.000,0.012] exec=[0.197,0.000,0.012] uwb_ok=true goal=[0.09,0.88,2.81,0.41] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.89ms miss=0
+[2026-08-09 02:43:54] [info] [VisionLoco] source=uwb theory=[0.163,0.000,0.184] exec=[0.163,0.000,0.184] uwb_ok=true goal=[0.23,0.87,2.95,0.43] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.90ms miss=0
+[2026-08-09 02:43:55] [info] [VisionLoco] source=uwb theory=[0.162,0.000,0.205] exec=[0.162,0.000,0.205] uwb_ok=true goal=[0.24,0.86,3.26,0.42] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.93ms miss=0
+[2026-08-09 02:43:56] [info] [VisionLoco] source=uwb theory=[0.169,0.000,0.189] exec=[0.169,0.000,0.189] uwb_ok=true goal=[0.21,0.86,3.22,0.65] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.89ms miss=0
+[2026-08-09 02:43:57] [info] [VisionLoco] source=uwb theory=[0.157,0.000,0.202] exec=[0.157,0.000,0.202] uwb_ok=true goal=[0.26,0.89,3.32,0.76] clr=[0.00,0.00,0.00] infer=3.29ms loop=4.08ms miss=0
+[2026-08-09 02:43:58] [info] [VisionLoco] source=uwb theory=[0.054,0.000,0.379] exec=[0.054,0.000,0.379] uwb_ok=true goal=[0.68,0.82,3.67,0.83] clr=[0.00,0.00,0.00] infer=3.27ms loop=4.09ms miss=0
+[2026-08-09 02:43:59] [info] [VisionLoco] source=uwb theory=[0.098,0.000,0.399] exec=[0.098,0.000,0.399] uwb_ok=true goal=[0.50,0.75,3.26,1.29] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.87ms miss=0
+[2026-08-09 02:44:00] [info] [VisionLoco] source=uwb theory=[0.206,-0.000,0.001] exec=[0.206,0.000,0.001] uwb_ok=true goal=[-0.06,0.78,3.11,1.06] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.86ms miss=0
+[2026-08-09 02:44:01] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.400] exec=[0.033,0.000,-0.400] uwb_ok=true goal=[-0.79,0.74,2.73,0.31] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.89ms miss=0
+[2026-08-09 02:44:02] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.400] exec=[0.033,0.000,-0.400] uwb_ok=true goal=[-0.79,0.60,2.31,0.45] clr=[0.00,0.00,0.00] infer=3.28ms loop=4.07ms miss=0
+[2026-08-09 02:44:03] [info] [VisionLoco] source=uwb theory=[0.113,-0.000,-0.360] exec=[0.113,0.000,-0.360] uwb_ok=true goal=[-0.44,0.60,1.61,-0.02] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.88ms miss=0
+[2026-08-09 02:44:04] [info] [VisionLoco] source=uwb theory=[0.029,-0.000,-0.400] exec=[0.029,0.000,-0.400] uwb_ok=true goal=[-0.90,0.62,1.34,-0.91] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.93ms miss=0
+[2026-08-09 02:44:05] [info] [VisionLoco] source=uwb theory=[0.030,-0.000,-0.400] exec=[0.030,-0.000,-0.400] uwb_ok=true goal=[-1.11,0.59,1.35,-1.47] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.86ms miss=0
+[2026-08-09 02:44:06] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.400] exec=[0.033,-0.000,-0.400] uwb_ok=true goal=[-2.04,0.56,1.96,-2.12] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.86ms miss=0
+[2026-08-09 02:44:07] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.400] exec=[0.033,0.000,-0.400] uwb_ok=true goal=[-2.26,0.58,2.67,-0.70] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.86ms miss=0
+[2026-08-09 02:44:08] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.400] exec=[0.033,0.000,-0.400] uwb_ok=true goal=[-2.59,0.51,4.19,-0.48] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.90ms miss=0
+[2026-08-09 02:44:09] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.400] exec=[0.033,0.000,-0.400] uwb_ok=true goal=[-2.68,0.42,5.16,-0.65] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.87ms miss=0
+[2026-08-09 02:44:10] [info] FSM: Change state from VisionLoco to Passive
+[2026-08-09 02:44:10] [info] [VisionLoco] telemetry saved: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_024342_pid10475
+[2026-08-09 02:45:00] [info] FSM: Change state from Passive to FixStand
+[2026-08-09 02:45:03] [info] FSM: Change state from FixStand to VisionLoco
+[2026-08-09 02:45:03] [info] [VisionLoco] telemetry session: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_024503_pid10475
+[2026-08-09 02:45:03] [warning] [VisionLoco] UWB 外部控制：SwitchSet ret=0 enabled=true tracking=false，vx 硬上限 0.55m/s。
+[2026-08-09 02:45:03] [warning] [VisionLoco] waiting for initial depth: age=infs seq=0 frame=0 raw_valid=0.000 restarts=0 waited=0.000s; holding default stand
+[2026-08-09 02:45:04] [info] [depth] RealSense 424x240@30fps scale=0.00100 intrinsics=[215.3,215.3,211.9,119.3] FOV=89.1x58.3deg
+[2026-08-09 02:45:04] [info] [VisionLoco] depth recovered: age=0.004s seq=1 restart_attempts=0; resuming from zero command
+[2026-08-09 02:45:04] [warning] [VisionLoco] waiting for stand pose: max_err=0.302rad joint=11 tilt=0.144 stable=0.02/0.30s
+[2026-08-09 02:45:04] [info] [VisionLoco] policy start pose ready: max_err=0.345rad tilt=0.167; starting recurrent policy
+[2026-08-09 02:45:04] [info] [VisionLoco] initial UWB debounce passed: 3/3 fresh callbacks; starting policy from zero command
+[2026-08-09 02:45:04] [info] [VisionLoco] source=uwb theory=[0.187,-0.000,-0.024] exec=[0.187,0.000,-0.024] uwb_ok=true goal=[-0.14,1.01,3.43,1.78] clr=[0.00,0.00,0.00] infer=3.91ms loop=5.03ms miss=0
+[2026-08-09 02:45:05] [info] [VisionLoco] source=uwb theory=[0.143,0.000,0.222] exec=[0.143,0.000,0.222] uwb_ok=true goal=[0.32,1.12,3.26,1.95] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.88ms miss=0
+[2026-08-09 02:45:06] [info] [VisionLoco] source=uwb theory=[0.132,0.000,0.289] exec=[0.132,0.000,0.289] uwb_ok=true goal=[0.36,1.06,3.22,1.94] clr=[0.00,0.00,0.00] infer=3.27ms loop=4.08ms miss=0
+[2026-08-09 02:45:07] [info] [VisionLoco] source=uwb theory=[0.069,0.000,0.400] exec=[0.069,0.000,0.400] uwb_ok=true goal=[0.62,0.85,3.12,2.30] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.92ms miss=0
+[2026-08-09 02:45:08] [info] [VisionLoco] source=uwb theory=[0.071,0.000,0.400] exec=[0.071,0.000,0.400] uwb_ok=true goal=[0.61,0.73,2.98,2.32] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.89ms miss=0
+[2026-08-09 02:45:09] [info] [VisionLoco] source=uwb theory=[0.173,0.000,0.163] exec=[0.173,0.000,0.163] uwb_ok=true goal=[0.19,0.77,3.07,2.40] clr=[0.00,0.00,0.00] infer=3.07ms loop=3.80ms miss=0
+[2026-08-09 02:45:10] [info] [VisionLoco] source=uwb theory=[0.145,0.000,0.227] exec=[0.145,0.000,0.227] uwb_ok=true goal=[0.31,0.79,2.99,2.42] clr=[0.00,0.00,0.00] infer=3.07ms loop=3.83ms miss=0
+[2026-08-09 02:45:11] [info] [VisionLoco] source=uwb theory=[0.175,0.000,0.150] exec=[0.175,0.000,0.150] uwb_ok=true goal=[0.19,0.81,2.87,2.64] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.80ms miss=0
+[2026-08-09 02:45:12] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.82ms miss=0
+[2026-08-09 02:45:13] [info] [VisionLoco] source=uwb theory=[0.178,0.000,0.142] exec=[0.178,0.000,0.142] uwb_ok=true goal=[0.17,0.88,2.78,2.49] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.83ms miss=0
+[2026-08-09 02:45:14] [info] [VisionLoco] source=uwb theory=[0.219,-0.000,0.001] exec=[0.219,0.000,0.001] uwb_ok=true goal=[-0.00,0.89,2.46,3.01] clr=[0.00,0.00,0.00] infer=3.20ms loop=3.93ms miss=0
+[2026-08-09 02:45:15] [info] [VisionLoco] source=uwb theory=[0.155,0.000,0.148] exec=[0.155,0.000,0.148] uwb_ok=true goal=[0.27,0.90,2.63,-1.79] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.84ms miss=0
+[2026-08-09 02:45:16] [info] [VisionLoco] source=uwb theory=[0.138,0.000,0.266] exec=[0.138,0.000,0.266] uwb_ok=true goal=[0.33,0.88,2.81,-1.45] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.82ms miss=0
+[2026-08-09 02:45:17] [info] [VisionLoco] source=uwb theory=[0.166,0.000,0.168] exec=[0.166,0.000,0.168] uwb_ok=true goal=[0.22,0.85,2.69,-1.39] clr=[0.00,0.00,0.00] infer=3.56ms loop=4.27ms miss=0
+[2026-08-09 02:45:18] [info] [VisionLoco] source=uwb theory=[0.153,0.000,0.194] exec=[0.153,0.000,0.194] uwb_ok=true goal=[0.27,0.83,2.51,-1.29] clr=[0.00,0.00,0.00] infer=3.46ms loop=4.21ms miss=0
+[2026-08-09 02:45:19] [info] [VisionLoco] source=uwb theory=[0.172,0.000,0.177] exec=[0.172,0.000,0.177] uwb_ok=true goal=[0.20,0.81,2.68,-1.30] clr=[0.00,0.00,0.00] infer=3.49ms loop=4.23ms miss=0
+[2026-08-09 02:45:20] [info] [VisionLoco] source=uwb theory=[0.182,0.000,0.127] exec=[0.182,0.000,0.127] uwb_ok=true goal=[0.16,0.81,2.77,-1.50] clr=[0.00,0.00,0.00] infer=3.07ms loop=3.81ms miss=0
+[2026-08-09 02:45:21] [info] [VisionLoco] source=uwb theory=[0.190,0.000,0.095] exec=[0.190,0.000,0.095] uwb_ok=true goal=[0.12,0.83,2.81,-1.60] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.80ms miss=0
+[2026-08-09 02:45:22] [info] [VisionLoco] source=uwb theory=[0.154,0.000,0.211] exec=[0.154,0.000,0.211] uwb_ok=true goal=[0.27,0.82,2.64,-1.52] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.82ms miss=0
+[2026-08-09 02:45:23] [info] [VisionLoco] source=uwb theory=[0.149,0.000,0.241] exec=[0.149,0.000,0.241] uwb_ok=true goal=[0.29,0.80,2.49,-1.14] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.89ms miss=0
+[2026-08-09 02:45:24] [info] [VisionLoco] source=uwb theory=[0.138,0.000,0.269] exec=[0.138,0.000,0.269] uwb_ok=true goal=[0.34,0.81,2.25,-1.16] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.82ms miss=0
+[2026-08-09 02:45:25] [info] [VisionLoco] source=uwb theory=[0.104,0.000,0.378] exec=[0.104,0.000,0.378] uwb_ok=true goal=[0.47,0.84,1.82,-1.39] clr=[0.00,0.00,0.00] infer=3.05ms loop=3.80ms miss=0
+[2026-08-09 02:45:26] [info] [VisionLoco] source=uwb theory=[0.030,0.000,0.400] exec=[0.030,0.000,0.400] uwb_ok=true goal=[0.79,0.82,1.62,-0.11] clr=[0.00,0.00,0.00] infer=3.29ms loop=4.04ms miss=0
+[2026-08-09 02:45:27] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.16ms loop=3.89ms miss=0
+[2026-08-09 02:45:28] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[1.40,0.58,1.87,1.33] clr=[0.00,0.00,0.00] infer=3.31ms loop=4.10ms miss=0
+[2026-08-09 02:45:29] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[1.36,0.50,1.97,2.13] clr=[0.00,0.00,0.00] infer=3.16ms loop=3.99ms miss=0
+[2026-08-09 02:45:30] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[1.27,0.42,2.13,2.78] clr=[0.00,0.00,0.00] infer=3.16ms loop=3.95ms miss=0
+[2026-08-09 02:45:31] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[0.81,0.40,1.94,2.59] clr=[0.00,0.00,0.00] infer=3.20ms loop=3.95ms miss=0
+[2026-08-09 02:45:32] [info] [VisionLoco] source=uwb theory=[0.041,0.000,0.400] exec=[0.041,0.000,0.400] uwb_ok=true goal=[0.73,0.49,2.16,3.03] clr=[0.00,0.00,0.00] infer=3.29ms loop=4.03ms miss=0
+[2026-08-09 02:45:33] [info] [VisionLoco] source=uwb theory=[0.107,0.000,0.370] exec=[0.107,0.000,0.370] uwb_ok=true goal=[0.46,0.62,2.19,2.97] clr=[0.00,0.00,0.00] infer=3.22ms loop=3.96ms miss=0
+[2026-08-09 02:45:34] [info] [VisionLoco] source=uwb theory=[0.153,0.000,0.220] exec=[0.153,0.000,0.220] uwb_ok=true goal=[0.28,0.72,2.23,2.84] clr=[0.00,0.00,0.00] infer=3.32ms loop=4.08ms miss=0
+[2026-08-09 02:45:35] [info] [VisionLoco] source=uwb theory=[0.186,0.000,0.117] exec=[0.186,0.000,0.117] uwb_ok=true goal=[0.14,0.78,2.28,2.77] clr=[0.00,0.00,0.00] infer=3.18ms loop=3.92ms miss=0
+[2026-08-09 02:45:36] [info] [VisionLoco] source=uwb theory=[0.158,-0.000,-0.201] exec=[0.158,0.000,-0.201] uwb_ok=true goal=[-0.25,0.83,2.37,2.06] clr=[0.00,0.00,0.00] infer=3.21ms loop=3.96ms miss=0
+[2026-08-09 02:45:37] [info] [VisionLoco] source=uwb theory=[0.167,-0.000,-0.166] exec=[0.167,0.000,-0.166] uwb_ok=true goal=[-0.21,0.86,2.25,1.57] clr=[0.00,0.00,0.00] infer=3.19ms loop=3.95ms miss=0
+[2026-08-09 02:45:38] [info] [VisionLoco] source=uwb theory=[0.174,-0.000,-0.147] exec=[0.174,0.000,-0.147] uwb_ok=true goal=[-0.19,0.87,2.18,1.13] clr=[0.00,0.00,0.00] infer=3.18ms loop=3.93ms miss=0
+[2026-08-09 02:45:39] [info] [VisionLoco] source=uwb theory=[0.202,0.000,0.039] exec=[0.202,0.000,0.039] uwb_ok=true goal=[0.07,0.89,2.27,0.32] clr=[0.00,0.00,0.00] infer=3.16ms loop=3.90ms miss=0
+[2026-08-09 02:45:40] [info] [VisionLoco] source=uwb theory=[0.170,0.000,0.162] exec=[0.170,0.000,0.162] uwb_ok=true goal=[0.20,0.88,2.48,0.07] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.90ms miss=0
+[2026-08-09 02:45:41] [info] [VisionLoco] source=uwb theory=[0.205,0.000,0.053] exec=[0.205,0.000,0.053] uwb_ok=true goal=[0.06,0.87,2.63,-0.20] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.91ms miss=0
+[2026-08-09 02:45:42] [info] [VisionLoco] source=uwb theory=[0.191,-0.000,-0.107] exec=[0.191,0.000,-0.107] uwb_ok=true goal=[-0.12,0.89,2.82,-0.39] clr=[0.00,0.00,0.00] infer=3.24ms loop=3.98ms miss=0
+[2026-08-09 02:45:43] [info] [VisionLoco] source=uwb theory=[0.203,-0.000,-0.065] exec=[0.203,0.000,-0.065] uwb_ok=true goal=[-0.07,0.90,2.82,-0.41] clr=[0.00,0.00,0.00] infer=3.33ms loop=4.08ms miss=0
+[2026-08-09 02:45:44] [info] [VisionLoco] source=uwb theory=[0.183,-0.000,-0.117] exec=[0.183,0.000,-0.117] uwb_ok=true goal=[-0.15,0.91,3.05,-0.18] clr=[0.00,0.00,0.00] infer=3.16ms loop=3.91ms miss=0
+[2026-08-09 02:45:45] [info] [VisionLoco] source=uwb theory=[0.155,0.000,0.217] exec=[0.155,0.000,0.217] uwb_ok=true goal=[0.26,0.88,2.97,-0.04] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.86ms miss=0
+[2026-08-09 02:45:46] [info] [VisionLoco] source=uwb theory=[0.174,0.000,0.160] exec=[0.174,0.000,0.160] uwb_ok=true goal=[0.19,0.89,3.02,-0.00] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.88ms miss=0
+[2026-08-09 02:45:47] [info] [VisionLoco] source=uwb theory=[0.150,0.000,0.234] exec=[0.150,0.000,0.234] uwb_ok=true goal=[0.29,0.89,2.60,0.79] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.87ms miss=0
+[2026-08-09 02:45:48] [info] [VisionLoco] source=uwb theory=[0.209,-0.000,0.001] exec=[0.209,0.000,0.001] uwb_ok=true goal=[-0.05,0.88,2.14,1.05] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.88ms miss=0
+[2026-08-09 02:45:49] [info] [VisionLoco] source=uwb theory=[0.164,-0.000,-0.183] exec=[0.164,0.000,-0.183] uwb_ok=true goal=[-0.23,0.90,2.01,1.10] clr=[0.00,0.00,0.00] infer=3.25ms loop=3.99ms miss=0
+[2026-08-09 02:45:50] [info] [VisionLoco] source=uwb theory=[0.141,-0.000,-0.206] exec=[0.141,0.000,-0.206] uwb_ok=true goal=[-0.26,0.92,1.80,1.00] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.87ms miss=0
+[2026-08-09 02:45:51] [info] [VisionLoco] source=uwb theory=[0.128,-0.000,-0.207] exec=[0.128,0.000,-0.207] uwb_ok=true goal=[-0.26,0.93,1.70,0.84] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.87ms miss=0
+[2026-08-09 02:45:52] [info] [VisionLoco] source=uwb theory=[0.137,-0.000,-0.129] exec=[0.137,0.000,-0.129] uwb_ok=true goal=[-0.17,0.94,1.65,0.82] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.88ms miss=0
+[2026-08-09 02:45:53] [info] [VisionLoco] source=uwb theory=[0.156,-0.000,-0.122] exec=[0.156,0.000,-0.122] uwb_ok=true goal=[-0.12,0.94,1.74,0.77] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.88ms miss=0
+[2026-08-09 02:45:54] [info] [VisionLoco] source=uwb theory=[0.185,-0.000,-0.004] exec=[0.185,0.000,-0.004] uwb_ok=true goal=[-0.03,0.94,1.81,0.65] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.87ms miss=0
+[2026-08-09 02:45:55] [info] [VisionLoco] source=uwb theory=[0.181,0.000,0.082] exec=[0.181,0.000,0.082] uwb_ok=true goal=[0.11,0.93,1.90,0.65] clr=[0.00,0.00,0.00] infer=3.19ms loop=3.93ms miss=0
+[2026-08-09 02:45:56] [info] [VisionLoco] source=uwb theory=[0.193,0.000,0.083] exec=[0.193,0.000,0.083] uwb_ok=true goal=[0.11,0.93,2.04,0.82] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.84ms miss=0
+[2026-08-09 02:45:57] [info] [VisionLoco] source=uwb theory=[0.174,0.000,0.143] exec=[0.174,0.000,0.143] uwb_ok=true goal=[0.19,0.91,2.28,0.86] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.88ms miss=0
+[2026-08-09 02:45:58] [info] [VisionLoco] source=uwb theory=[0.142,0.000,0.229] exec=[0.142,0.000,0.229] uwb_ok=true goal=[0.32,0.89,2.52,0.88] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.88ms miss=0
+[2026-08-09 02:45:59] [info] [VisionLoco] source=uwb theory=[0.147,0.000,0.253] exec=[0.147,0.000,0.253] uwb_ok=true goal=[0.30,0.87,2.74,0.82] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.89ms miss=0
+[2026-08-09 02:46:00] [info] [VisionLoco] source=uwb theory=[0.185,0.000,0.124] exec=[0.185,0.000,0.124] uwb_ok=true goal=[0.14,0.84,3.02,0.83] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.92ms miss=0
+[2026-08-09 02:46:01] [info] [VisionLoco] source=uwb theory=[0.181,0.000,0.105] exec=[0.181,0.000,0.105] uwb_ok=true goal=[0.16,0.85,3.10,0.97] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.90ms miss=0
+[2026-08-09 02:46:02] [info] [VisionLoco] source=uwb theory=[0.184,0.000,0.122] exec=[0.184,0.000,0.122] uwb_ok=true goal=[0.15,0.85,3.31,1.30] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.90ms miss=0
+[2026-08-09 02:46:03] [info] [VisionLoco] source=uwb theory=[0.166,0.000,0.179] exec=[0.166,0.000,0.179] uwb_ok=true goal=[0.22,0.84,3.69,1.65] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.91ms miss=0
+[2026-08-09 02:46:04] [info] [VisionLoco] source=uwb theory=[0.199,0.000,0.070] exec=[0.199,0.000,0.070] uwb_ok=true goal=[0.08,0.85,3.64,1.55] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.90ms miss=0
+[2026-08-09 02:46:05] [info] [VisionLoco] source=uwb theory=[0.205,0.000,0.029] exec=[0.205,0.000,0.029] uwb_ok=true goal=[0.06,0.87,3.67,1.27] clr=[0.00,0.00,0.00] infer=3.27ms loop=4.05ms miss=0
+[2026-08-09 02:46:06] [info] [VisionLoco] source=uwb theory=[0.197,0.000,0.084] exec=[0.197,0.000,0.084] uwb_ok=true goal=[0.09,0.87,3.71,1.24] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.88ms miss=0
+[2026-08-09 02:46:07] [info] [VisionLoco] source=uwb theory=[0.198,0.000,0.074] exec=[0.198,0.000,0.074] uwb_ok=true goal=[0.09,0.87,3.64,1.00] clr=[0.00,0.00,0.00] infer=3.03ms loop=3.78ms miss=0
+[2026-08-09 02:46:08] [info] [VisionLoco] source=uwb theory=[0.198,0.000,0.094] exec=[0.198,0.000,0.094] uwb_ok=true goal=[0.09,0.86,3.47,0.89] clr=[0.00,0.00,0.00] infer=3.07ms loop=3.81ms miss=0
+[2026-08-09 02:46:09] [info] [VisionLoco] source=uwb theory=[0.156,-0.000,-0.208] exec=[0.156,0.000,-0.208] uwb_ok=true goal=[-0.26,0.87,3.27,0.75] clr=[0.00,0.00,0.00] infer=3.03ms loop=3.75ms miss=0
+[2026-08-09 02:46:10] [info] [VisionLoco] source=uwb theory=[0.209,0.000,-0.005] exec=[0.209,0.000,-0.005] uwb_ok=true goal=[0.04,0.88,3.03,0.67] clr=[0.00,0.00,0.00] infer=3.06ms loop=3.81ms miss=0
+[2026-08-09 02:46:11] [info] [VisionLoco] source=uwb theory=[0.171,0.000,0.142] exec=[0.171,0.000,0.142] uwb_ok=true goal=[0.20,0.87,2.78,0.75] clr=[0.00,0.00,0.00] infer=3.07ms loop=3.81ms miss=0
+[2026-08-09 02:46:12] [info] [VisionLoco] source=uwb theory=[0.190,0.000,0.089] exec=[0.190,0.000,0.089] uwb_ok=true goal=[0.12,0.87,2.54,0.77] clr=[0.00,0.00,0.00] infer=3.02ms loop=3.76ms miss=0
+[2026-08-09 02:46:13] [info] [VisionLoco] source=uwb theory=[0.168,0.000,0.167] exec=[0.168,0.000,0.167] uwb_ok=true goal=[0.21,0.87,2.36,0.96] clr=[0.00,0.00,0.00] infer=3.02ms loop=3.77ms miss=0
+[2026-08-09 02:46:14] [info] [VisionLoco] source=uwb theory=[0.166,0.000,0.176] exec=[0.166,0.000,0.176] uwb_ok=true goal=[0.22,0.88,2.26,1.00] clr=[0.00,0.00,0.00] infer=3.05ms loop=3.77ms miss=0
+[2026-08-09 02:46:15] [info] [VisionLoco] source=uwb theory=[0.145,0.000,0.225] exec=[0.145,0.000,0.225] uwb_ok=true goal=[0.31,0.90,1.95,1.07] clr=[0.00,0.00,0.00] infer=2.99ms loop=3.73ms miss=0
+[2026-08-09 02:46:16] [info] [VisionLoco] source=uwb theory=[0.099,0.000,0.239] exec=[0.099,0.000,0.239] uwb_ok=true goal=[0.27,0.91,1.37,1.38] clr=[0.00,0.00,0.00] infer=3.04ms loop=3.76ms miss=0
+[2026-08-09 02:46:17] [info] [VisionLoco] source=uwb theory=[0.056,0.000,0.381] exec=[0.056,0.000,0.381] uwb_ok=true goal=[0.48,0.92,1.22,1.45] clr=[0.00,0.00,0.00] infer=3.03ms loop=3.77ms miss=0
+[2026-08-09 02:46:18] [info] [VisionLoco] source=uwb theory=[0.017,0.000,0.400] exec=[0.017,0.000,0.400] uwb_ok=true goal=[0.83,0.88,1.14,1.62] clr=[0.00,0.00,0.00] infer=3.07ms loop=3.83ms miss=0
+[2026-08-09 02:46:19] [info] [VisionLoco] source=uwb theory=[0.029,0.000,0.400] exec=[0.029,0.000,0.400] uwb_ok=true goal=[0.70,0.87,1.20,1.96] clr=[0.00,0.00,0.00] infer=3.28ms loop=4.02ms miss=0
+[2026-08-09 02:46:20] [info] [VisionLoco] source=uwb theory=[0.023,0.000,0.400] exec=[0.023,0.000,0.400] uwb_ok=true goal=[0.75,0.87,1.31,2.06] clr=[0.00,0.00,0.00] infer=3.22ms loop=3.94ms miss=0
+[2026-08-09 02:46:21] [info] [VisionLoco] source=uwb theory=[0.025,0.000,0.400] exec=[0.025,0.000,0.400] uwb_ok=true goal=[0.79,0.76,1.31,2.23] clr=[0.00,0.00,0.00] infer=3.02ms loop=3.75ms miss=0
+[2026-08-09 02:46:22] [info] [VisionLoco] source=uwb theory=[0.025,0.000,0.400] exec=[0.025,0.000,0.400] uwb_ok=true goal=[0.79,0.67,1.23,2.37] clr=[0.00,0.00,0.00] infer=3.05ms loop=3.78ms miss=0
+[2026-08-09 02:46:23] [info] [VisionLoco] source=uwb theory=[0.145,0.000,0.286] exec=[0.145,0.000,0.286] uwb_ok=true goal=[0.31,0.73,2.12,2.22] clr=[0.00,0.00,0.00] infer=3.02ms loop=3.76ms miss=0
+[2026-08-09 02:46:24] [info] [VisionLoco] source=uwb theory=[0.133,-0.000,-0.280] exec=[0.133,0.000,-0.280] uwb_ok=true goal=[-0.35,0.82,2.82,1.90] clr=[0.00,0.00,0.00] infer=3.00ms loop=3.80ms miss=0
+[2026-08-09 02:46:25] [info] [VisionLoco] source=uwb theory=[0.102,-0.000,-0.385] exec=[0.102,0.000,-0.385] uwb_ok=true goal=[-0.48,0.79,2.71,1.66] clr=[0.00,0.00,0.00] infer=3.16ms loop=3.93ms miss=0
+[2026-08-09 02:46:25] [warning] [depth] unhealthy frame: raw valid fraction 0.017020 < 0.02
+[2026-08-09 02:46:26] [info] [VisionLoco] source=uwb theory=[0.212,-0.000,-0.094] exec=[0.212,0.000,-0.094] uwb_ok=true goal=[-0.03,0.81,2.64,1.73] clr=[0.00,0.00,0.00] infer=3.20ms loop=3.96ms miss=0
+[2026-08-09 02:46:27] [info] [VisionLoco] source=uwb theory=[0.203,-0.000,-0.058] exec=[0.203,0.000,-0.058] uwb_ok=true goal=[-0.07,0.85,2.33,1.34] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.92ms miss=0
+[2026-08-09 02:46:28] [info] [VisionLoco] source=uwb theory=[0.139,-0.000,-0.089] exec=[0.139,0.000,-0.089] uwb_ok=true goal=[-0.13,0.91,1.52,1.48] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.91ms miss=0
+[2026-08-09 02:46:29] [info] [VisionLoco] source=uwb theory=[0.109,-0.000,-0.010] exec=[0.109,0.000,-0.010] uwb_ok=true goal=[-0.01,0.94,1.18,1.70] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.89ms miss=0
+[2026-08-09 02:46:30] [info] [VisionLoco] source=uwb theory=[0.091,-0.000,-0.000] exec=[0.091,0.000,-0.000] uwb_ok=true goal=[-0.01,0.97,1.09,1.68] clr=[0.00,0.00,0.00] infer=3.29ms loop=4.06ms miss=0
+[2026-08-09 02:46:31] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.29ms loop=4.06ms miss=0
+[2026-08-09 02:46:32] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.30ms loop=4.06ms miss=0
+[2026-08-09 02:46:33] [info] [VisionLoco] source=uwb theory=[0.069,-0.000,-0.000] exec=[0.069,0.000,-0.000] uwb_ok=true goal=[-0.00,1.05,1.04,1.12] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.92ms miss=0
+[2026-08-09 02:46:34] [info] [VisionLoco] source=uwb theory=[0.060,-0.000,-0.000] exec=[0.060,0.000,-0.000] uwb_ok=true goal=[-0.04,1.05,0.99,1.09] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.89ms miss=0
+[2026-08-09 02:46:35] [info] [VisionLoco] source=uwb theory=[0.071,0.000,0.051] exec=[0.071,0.000,0.051] uwb_ok=true goal=[0.07,1.04,1.10,1.23] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.90ms miss=0
+[2026-08-09 02:46:36] [info] [VisionLoco] source=uwb theory=[0.078,-0.000,0.000] exec=[0.078,0.000,0.000] uwb_ok=true goal=[-0.03,1.03,1.10,1.36] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.91ms miss=0
+[2026-08-09 02:46:37] [info] [VisionLoco] source=uwb theory=[0.076,-0.000,0.000] exec=[0.076,0.000,0.000] uwb_ok=true goal=[-0.00,1.04,1.08,1.29] clr=[0.00,0.00,0.00] infer=3.07ms loop=3.79ms miss=0
+[2026-08-09 02:46:38] [info] [VisionLoco] source=uwb theory=[0.059,0.000,0.099] exec=[0.059,0.000,0.099] uwb_ok=true goal=[0.13,1.03,1.00,1.21] clr=[0.00,0.00,0.00] infer=3.01ms loop=3.79ms miss=0
+[2026-08-09 02:46:39] [info] [VisionLoco] source=uwb theory=[0.021,0.000,0.390] exec=[0.021,0.000,0.390] uwb_ok=true goal=[0.51,1.08,0.90,1.58] clr=[0.00,0.00,0.00] infer=3.01ms loop=3.74ms miss=0
+[2026-08-09 02:46:40] [info] [VisionLoco] source=uwb theory=[0.026,0.000,0.284] exec=[0.026,0.000,0.284] uwb_ok=true goal=[0.36,1.13,0.92,1.53] clr=[0.00,0.00,0.00] infer=3.01ms loop=3.79ms miss=0
+[2026-08-09 02:46:41] [info] [VisionLoco] source=uwb theory=[0.015,0.000,0.349] exec=[0.015,0.000,0.349] uwb_ok=true goal=[0.44,1.18,0.88,1.53] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.85ms miss=0
+[2026-08-09 02:46:42] [info] [VisionLoco] source=uwb theory=[0.011,0.000,0.326] exec=[0.011,0.000,0.326] uwb_ok=true goal=[0.40,1.24,0.89,1.55] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.85ms miss=0
+[2026-08-09 02:46:43] [info] [VisionLoco] source=uwb theory=[0.018,0.000,0.179] exec=[0.018,0.000,0.179] uwb_ok=true goal=[0.22,1.23,0.92,1.63] clr=[0.00,0.00,0.00] infer=3.04ms loop=3.77ms miss=0
+[2026-08-09 02:46:44] [info] [VisionLoco] source=uwb theory=[0.023,0.000,0.365] exec=[0.023,0.000,0.365] uwb_ok=true goal=[0.46,1.15,1.02,1.68] clr=[0.00,0.00,0.00] infer=3.00ms loop=3.74ms miss=0
+[2026-08-09 02:46:45] [info] [VisionLoco] source=uwb theory=[0.023,0.000,0.294] exec=[0.023,0.000,0.294] uwb_ok=true goal=[0.39,1.16,0.95,1.61] clr=[0.00,0.00,0.00] infer=3.04ms loop=3.76ms miss=0
+[2026-08-09 02:46:46] [info] [VisionLoco] source=uwb theory=[0.044,-0.000,0.001] exec=[0.044,0.000,0.001] uwb_ok=true goal=[-0.02,1.16,1.01,1.21] clr=[0.00,0.00,0.00] infer=2.98ms loop=3.70ms miss=0
+[2026-08-09 02:46:47] [info] [VisionLoco] source=uwb theory=[0.049,0.000,0.001] exec=[0.049,0.000,0.001] uwb_ok=true goal=[0.01,1.11,0.95,0.97] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.90ms miss=0
+[2026-08-09 02:46:48] [info] [VisionLoco] source=uwb theory=[0.019,0.000,0.189] exec=[0.019,0.000,0.189] uwb_ok=true goal=[0.24,1.22,0.92,1.04] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.86ms miss=0
+[2026-08-09 02:46:49] [info] [VisionLoco] source=uwb theory=[0.004,-0.000,-0.400] exec=[0.004,0.000,-0.400] uwb_ok=true goal=[-0.53,1.30,0.88,1.01] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.91ms miss=0
+[2026-08-09 02:46:50] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.89ms miss=0
+[2026-08-09 02:46:51] [info] [VisionLoco] source=uwb theory=[0.034,0.000,0.400] exec=[0.034,0.000,0.400] uwb_ok=true goal=[0.54,1.14,1.42,1.09] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.91ms miss=0
+[2026-08-09 02:46:52] [info] [VisionLoco] source=uwb theory=[0.140,0.000,0.111] exec=[0.140,0.000,0.111] uwb_ok=true goal=[0.07,1.08,1.88,0.91] clr=[0.00,0.00,0.00] infer=3.31ms loop=4.06ms miss=0
+[2026-08-09 02:46:53] [info] [VisionLoco] source=uwb theory=[0.110,0.000,0.269] exec=[0.110,0.000,0.269] uwb_ok=true goal=[0.34,1.06,2.04,0.98] clr=[0.00,0.00,0.00] infer=3.26ms loop=4.03ms miss=0
+[2026-08-09 02:46:54] [info] [VisionLoco] source=uwb theory=[0.107,0.000,0.372] exec=[0.107,0.000,0.372] uwb_ok=true goal=[0.46,0.97,2.38,1.02] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.89ms miss=0
+[2026-08-09 02:46:55] [info] [VisionLoco] source=uwb theory=[0.129,0.000,0.297] exec=[0.129,0.000,0.297] uwb_ok=true goal=[0.37,0.90,2.33,0.57] clr=[0.00,0.00,0.00] infer=3.07ms loop=3.84ms miss=0
+[2026-08-09 02:46:56] [info] [VisionLoco] source=uwb theory=[0.141,0.000,0.258] exec=[0.141,0.000,0.258] uwb_ok=true goal=[0.32,0.87,2.30,0.36] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.91ms miss=0
+[2026-08-09 02:46:57] [info] [VisionLoco] source=uwb theory=[0.105,0.000,0.376] exec=[0.105,0.000,0.376] uwb_ok=true goal=[0.47,0.83,2.58,0.12] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.90ms miss=0
+[2026-08-09 02:46:58] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.90ms miss=0
+[2026-08-09 02:46:59] [info] [VisionLoco] source=uwb theory=[0.156,0.000,0.263] exec=[0.156,0.000,0.263] uwb_ok=true goal=[0.26,0.72,4.26,0.03] clr=[0.00,0.00,0.00] infer=3.28ms loop=4.05ms miss=0
+[2026-08-09 02:47:00] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.01ms loop=3.78ms miss=0
+[2026-08-09 02:47:01] [info] [VisionLoco] source=uwb theory=[0.079,0.000,0.400] exec=[0.079,0.000,0.400] uwb_ok=true goal=[0.58,0.75,7.34,-0.24] clr=[0.00,0.00,0.00] infer=2.99ms loop=3.72ms miss=0
+[2026-08-09 02:47:02] [info] [VisionLoco] source=uwb theory=[0.138,0.000,0.248] exec=[0.138,0.000,0.248] uwb_ok=true goal=[0.33,0.80,7.70,-0.49] clr=[0.00,0.00,0.00] infer=3.00ms loop=3.77ms miss=0
+[2026-08-09 02:47:03] [info] [VisionLoco] source=uwb theory=[0.190,-0.000,-0.097] exec=[0.190,0.000,-0.097] uwb_ok=true goal=[-0.12,0.82,7.70,-0.48] clr=[0.00,0.00,0.00] infer=3.26ms loop=3.98ms miss=0
+[2026-08-09 02:47:04] [info] [VisionLoco] source=uwb theory=[0.134,0.000,0.274] exec=[0.134,0.000,0.274] uwb_ok=true goal=[0.35,0.84,7.04,-0.51] clr=[0.00,0.00,0.00] infer=3.00ms loop=3.77ms miss=0
+[2026-08-09 02:47:05] [info] [VisionLoco] source=uwb theory=[0.215,-0.000,0.033] exec=[0.215,0.000,0.033] uwb_ok=true goal=[-0.02,0.84,6.82,-0.51] clr=[0.00,0.00,0.00] infer=3.29ms loop=4.02ms miss=0
+[2026-08-09 02:47:06] [info] [VisionLoco] source=uwb theory=[0.160,0.000,0.197] exec=[0.160,0.000,0.197] uwb_ok=true goal=[0.24,0.85,6.44,-0.52] clr=[0.00,0.00,0.00] infer=3.02ms loop=3.79ms miss=0
+[2026-08-09 02:47:07] [info] [VisionLoco] source=uwb theory=[0.155,0.000,0.212] exec=[0.155,0.000,0.212] uwb_ok=true goal=[0.27,0.82,6.23,-0.52] clr=[0.00,0.00,0.00] infer=2.99ms loop=3.73ms miss=0
+[2026-08-09 02:47:08] [info] [VisionLoco] source=uwb theory=[0.094,0.000,0.397] exec=[0.094,0.000,0.397] uwb_ok=true goal=[0.52,0.75,5.77,-0.51] clr=[0.00,0.00,0.00] infer=3.01ms loop=3.72ms miss=0
+[2026-08-09 02:47:09] [info] [VisionLoco] source=uwb theory=[0.100,0.000,0.387] exec=[0.100,0.000,0.387] uwb_ok=true goal=[0.49,0.75,5.52,-0.52] clr=[0.00,0.00,0.00] infer=2.99ms loop=3.71ms miss=0
+[2026-08-09 02:47:10] [info] [VisionLoco] source=uwb theory=[0.154,0.000,0.214] exec=[0.154,0.000,0.214] uwb_ok=true goal=[0.27,0.78,5.13,-0.53] clr=[0.00,0.00,0.00] infer=2.98ms loop=3.71ms miss=0
+[2026-08-09 02:47:11] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.00ms loop=3.73ms miss=0
+[2026-08-09 02:47:12] [info] [VisionLoco] source=uwb theory=[0.144,0.000,0.251] exec=[0.144,0.000,0.251] uwb_ok=true goal=[0.31,0.75,5.32,-0.53] clr=[0.00,0.00,0.00] infer=2.98ms loop=3.70ms miss=0
+[2026-08-09 02:47:13] [info] [VisionLoco] source=uwb theory=[0.154,0.000,0.219] exec=[0.154,0.000,0.219] uwb_ok=true goal=[0.27,0.79,6.36,-1.26] clr=[0.00,0.00,0.00] infer=2.99ms loop=3.73ms miss=0
+[2026-08-09 02:47:14] [info] [VisionLoco] source=uwb theory=[0.186,0.000,0.112] exec=[0.186,0.000,0.112] uwb_ok=true goal=[0.14,0.81,6.78,-1.63] clr=[0.00,0.00,0.00] infer=2.99ms loop=3.80ms miss=0
+[2026-08-09 02:47:15] [info] [VisionLoco] source=uwb theory=[0.168,0.000,0.170] exec=[0.168,0.000,0.170] uwb_ok=true goal=[0.21,0.89,7.89,-1.90] clr=[0.00,0.00,0.00] infer=2.99ms loop=3.72ms miss=0
+[2026-08-09 02:47:16] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[0.92,0.96,9.81,-2.23] clr=[0.00,0.00,0.00] infer=3.00ms loop=3.73ms miss=0
+[2026-08-09 02:47:17] [info] [VisionLoco] source=uwb theory=[0.145,0.000,0.254] exec=[0.145,0.000,0.254] uwb_ok=true goal=[0.31,1.09,7.87,-2.27] clr=[0.00,0.00,0.00] infer=3.00ms loop=3.74ms miss=0
+[2026-08-09 02:47:18] [info] [VisionLoco] source=uwb theory=[0.119,-0.000,-0.266] exec=[0.119,0.000,-0.266] uwb_ok=true goal=[-0.41,1.22,6.41,-2.27] clr=[0.00,0.00,0.00] infer=3.01ms loop=3.74ms miss=0
+[2026-08-09 02:47:19] [info] [VisionLoco] source=uwb theory=[0.071,-0.000,-0.400] exec=[0.071,0.000,-0.400] uwb_ok=true goal=[-0.61,1.19,5.58,-2.27] clr=[0.00,0.00,0.00] infer=3.02ms loop=3.79ms miss=0
+[2026-08-09 02:47:20] [info] [VisionLoco] source=uwb theory=[0.141,0.000,0.203] exec=[0.141,0.000,0.203] uwb_ok=true goal=[0.32,1.14,4.95,-2.27] clr=[0.00,0.00,0.00] infer=2.99ms loop=3.73ms miss=0
+[2026-08-09 02:47:21] [info] [VisionLoco] source=uwb theory=[0.065,0.000,0.394] exec=[0.065,0.000,0.394] uwb_ok=true goal=[0.63,1.10,6.34,-2.28] clr=[0.00,0.00,0.00] infer=3.04ms loop=3.78ms miss=0
+[2026-08-09 02:47:22] [info] [VisionLoco] source=uwb theory=[0.184,0.000,0.230] exec=[0.184,0.000,0.230] uwb_ok=true goal=[0.15,1.06,4.89,-2.29] clr=[0.00,0.00,0.00] infer=3.00ms loop=3.76ms miss=0
+[2026-08-09 02:47:23] [info] [VisionLoco] source=uwb theory=[0.172,-0.000,-0.149] exec=[0.172,0.000,-0.149] uwb_ok=true goal=[-0.20,1.11,4.03,-2.28] clr=[0.00,0.00,0.00] infer=3.19ms loop=3.91ms miss=0
+[2026-08-09 02:47:24] [info] [VisionLoco] source=uwb theory=[0.177,-0.000,-0.147] exec=[0.177,0.000,-0.147] uwb_ok=true goal=[-0.18,1.05,3.65,-2.28] clr=[0.00,0.00,0.00] infer=2.96ms loop=3.73ms miss=0
+[2026-08-09 02:47:25] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=2.98ms loop=3.75ms miss=0
+[2026-08-09 02:47:26] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.400] exec=[0.033,0.000,-0.400] uwb_ok=true goal=[-0.91,0.93,2.89,-2.28] clr=[0.00,0.00,0.00] infer=2.97ms loop=3.76ms miss=0
+[2026-08-09 02:47:27] [info] [VisionLoco] source=uwb theory=[0.113,-0.000,-0.353] exec=[0.113,0.000,-0.353] uwb_ok=true goal=[-0.44,0.88,2.16,-2.30] clr=[0.00,0.00,0.00] infer=3.49ms loop=4.22ms miss=0
+[2026-08-09 02:47:28] [info] [VisionLoco] source=uwb theory=[0.103,-0.000,-0.224] exec=[0.103,-0.000,-0.224] uwb_ok=true goal=[-0.28,0.90,1.42,-2.35] clr=[0.00,0.00,0.00] infer=3.03ms loop=3.79ms miss=0
+[2026-08-09 02:47:29] [info] [VisionLoco] source=uwb theory=[0.115,-0.000,-0.000] exec=[0.115,-0.000,-0.000] uwb_ok=true goal=[-0.04,0.95,1.29,-2.26] clr=[0.00,0.00,0.00] infer=3.04ms loop=3.78ms miss=0
+[2026-08-09 02:47:30] [info] [VisionLoco] source=uwb theory=[0.050,0.000,0.225] exec=[0.050,0.000,0.225] uwb_ok=true goal=[0.28,1.10,1.17,-2.09] clr=[0.00,0.00,0.00] infer=3.05ms loop=3.78ms miss=0
+[2026-08-09 02:47:31] [info] [VisionLoco] source=uwb theory=[0.061,0.000,0.057] exec=[0.061,0.000,0.057] uwb_ok=true goal=[0.08,1.14,1.21,-2.15] clr=[0.00,0.00,0.00] infer=3.07ms loop=3.78ms miss=0
+[2026-08-09 02:47:32] [info] [VisionLoco] source=uwb theory=[0.031,0.000,0.235] exec=[0.031,0.000,0.235] uwb_ok=true goal=[0.30,1.18,1.09,-1.84] clr=[0.00,0.00,0.00] infer=3.06ms loop=3.79ms miss=0
+[2026-08-09 02:47:33] [info] [VisionLoco] source=uwb theory=[0.010,0.000,0.396] exec=[0.010,0.000,0.396] uwb_ok=true goal=[0.96,1.15,1.19,-2.53] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.98ms miss=0
+[2026-08-09 02:47:34] [info] [VisionLoco] source=uwb theory=[0.012,0.000,0.400] exec=[0.012,0.000,0.400] uwb_ok=true goal=[0.97,1.03,1.08,-1.99] clr=[0.00,0.00,0.00] infer=3.16ms loop=3.97ms miss=0
+[2026-08-09 02:47:35] [info] [VisionLoco] source=uwb theory=[0.047,0.000,0.400] exec=[0.047,0.000,0.400] uwb_ok=true goal=[0.52,0.94,1.22,-0.60] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.95ms miss=0
+[2026-08-09 02:47:36] [info] [VisionLoco] source=uwb theory=[0.070,0.000,0.364] exec=[0.070,0.000,0.364] uwb_ok=true goal=[0.44,0.95,1.40,-0.75] clr=[0.00,0.00,0.00] infer=3.20ms loop=3.96ms miss=0
+[2026-08-09 02:47:37] [info] [VisionLoco] source=uwb theory=[0.075,0.000,0.310] exec=[0.075,0.000,0.310] uwb_ok=true goal=[0.39,0.96,1.39,-1.07] clr=[0.00,0.00,0.00] infer=3.88ms loop=4.64ms miss=0
+[2026-08-09 02:47:38] [info] [VisionLoco] source=uwb theory=[0.106,0.000,0.096] exec=[0.106,0.000,0.096] uwb_ok=true goal=[0.12,0.99,1.36,-1.09] clr=[0.00,0.00,0.00] infer=3.82ms loop=4.58ms miss=0
+[2026-08-09 02:47:39] [info] [VisionLoco] source=uwb theory=[0.092,0.000,0.000] exec=[0.092,0.000,0.000] uwb_ok=true goal=[0.01,1.03,1.21,-1.57] clr=[0.00,0.00,0.00] infer=3.66ms loop=4.48ms miss=0
+[2026-08-09 02:47:40] [info] [VisionLoco] source=uwb theory=[0.034,0.000,0.251] exec=[0.034,0.000,0.251] uwb_ok=true goal=[0.32,1.12,1.01,-2.15] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.89ms miss=0
+[2026-08-09 02:47:41] [info] [VisionLoco] source=uwb theory=[0.004,0.000,0.395] exec=[0.004,0.000,0.395] uwb_ok=true goal=[2.70,1.24,1.03,-2.32] clr=[0.00,0.00,0.00] infer=3.35ms loop=4.10ms miss=0
+[2026-08-09 02:47:42] [info] [VisionLoco] source=uwb theory=[0.008,-0.000,-0.282] exec=[0.008,0.000,-0.282] uwb_ok=true goal=[-0.56,1.32,1.15,-1.85] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.94ms miss=0
+[2026-08-09 02:47:43] [info] [VisionLoco] source=uwb theory=[0.034,0.000,0.005] exec=[0.034,0.000,0.005] uwb_ok=true goal=[0.03,1.35,1.68,-1.46] clr=[0.00,0.00,0.00] infer=3.39ms loop=4.16ms miss=0
+[2026-08-09 02:47:44] [info] [VisionLoco] source=uwb theory=[0.094,-0.000,-0.239] exec=[0.094,0.000,-0.239] uwb_ok=true goal=[-0.30,1.25,2.64,-1.27] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.88ms miss=0
+[2026-08-09 02:47:45] [info] [VisionLoco] source=uwb theory=[0.091,-0.000,-0.400] exec=[0.091,0.000,-0.400] uwb_ok=true goal=[-0.53,1.16,3.46,-1.71] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.90ms miss=0
+[2026-08-09 02:47:46] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.400] exec=[0.033,0.000,-0.400] uwb_ok=true goal=[-0.96,1.00,3.92,-2.35] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.90ms miss=0
+[2026-08-09 02:47:47] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.400] exec=[0.033,0.000,-0.400] uwb_ok=true goal=[-0.78,0.92,3.62,-2.39] clr=[0.00,0.00,0.00] infer=3.30ms loop=4.15ms miss=0
+[2026-08-09 02:47:48] [info] [VisionLoco] source=uwb theory=[0.071,-0.000,-0.400] exec=[0.071,0.000,-0.400] uwb_ok=true goal=[-0.61,0.90,3.08,-2.54] clr=[0.00,0.00,0.00] infer=3.30ms loop=4.12ms miss=0
+[2026-08-09 02:47:49] [info] [VisionLoco] source=uwb theory=[0.097,-0.000,-0.397] exec=[0.097,0.000,-0.397] uwb_ok=true goal=[-0.50,0.91,2.79,-2.18] clr=[0.00,0.00,0.00] infer=3.35ms loop=4.13ms miss=0
+[2026-08-09 02:47:50] [info] [VisionLoco] source=uwb theory=[0.095,-0.000,-0.394] exec=[0.095,0.000,-0.394] uwb_ok=true goal=[-0.51,0.92,2.44,-2.22] clr=[0.00,0.00,0.00] infer=3.39ms loop=4.17ms miss=0
+[2026-08-09 02:47:51] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.400] exec=[0.033,0.000,-0.400] uwb_ok=true goal=[-0.83,0.93,2.30,-1.72] clr=[0.00,0.00,0.00] infer=3.30ms loop=4.09ms miss=0
+[2026-08-09 02:47:52] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.400] exec=[0.033,0.000,-0.400] uwb_ok=true goal=[-0.96,0.88,2.54,-1.89] clr=[0.00,0.00,0.00] infer=3.36ms loop=4.16ms miss=0
+[2026-08-09 02:47:53] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.400] exec=[0.033,-0.000,-0.400] uwb_ok=true goal=[-0.96,0.75,2.43,-2.60] clr=[0.00,0.00,0.00] infer=3.18ms loop=3.96ms miss=0
+[2026-08-09 02:47:54] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.400] exec=[0.033,-0.000,-0.400] uwb_ok=true goal=[-1.56,0.67,2.25,-2.55] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.92ms miss=0
+[2026-08-09 02:47:55] [info] FSM: Change state from VisionLoco to Passive
+[2026-08-09 02:47:56] [info] [VisionLoco] telemetry saved: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_024503_pid10475
+[2026-08-09 02:48:44] [info] FSM: Change state from Passive to FixStand
+[2026-08-09 02:48:50] [info] FSM: Change state from FixStand to VisionLoco
+[2026-08-09 02:48:50] [info] [VisionLoco] telemetry session: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_024850_pid10475
+[2026-08-09 02:48:50] [warning] [VisionLoco] UWB 外部控制：SwitchSet ret=0 enabled=true tracking=false，vx 硬上限 0.55m/s。
+[2026-08-09 02:48:50] [warning] [VisionLoco] waiting for initial depth: age=infs seq=0 frame=0 raw_valid=0.000 restarts=0 waited=0.000s; holding default stand
+[2026-08-09 02:48:50] [info] [depth] RealSense 424x240@30fps scale=0.00100 intrinsics=[215.3,215.3,211.9,119.3] FOV=89.1x58.3deg
+[2026-08-09 02:48:50] [info] [VisionLoco] depth recovered: age=0.004s seq=1 restart_attempts=0; resuming from zero command
+[2026-08-09 02:48:50] [warning] [VisionLoco] waiting for initial UWB: seq=4779 streak=1/3 received=1 received_age=0.067s last_valid_age=0.067s error=0 enabled=1; holding default stand
+[2026-08-09 02:48:50] [warning] [VisionLoco] waiting for stand pose: max_err=0.270rad joint=10 tilt=0.025 stable=0.02/0.30s
+[2026-08-09 02:48:51] [info] [VisionLoco] policy start pose ready: max_err=0.270rad tilt=0.025; starting recurrent policy
+[2026-08-09 02:48:51] [info] [VisionLoco] initial UWB debounce passed: 3/3 fresh callbacks; starting policy from zero command
+[2026-08-09 02:48:51] [info] [VisionLoco] source=uwb theory=[0.041,-0.000,-0.088] exec=[0.041,0.000,-0.088] uwb_ok=true goal=[-0.73,0.55,8.44,0.62] clr=[0.00,0.00,0.00] infer=3.53ms loop=4.58ms miss=0
+[2026-08-09 02:48:52] [info] [VisionLoco] source=uwb theory=[0.175,-0.000,-0.152] exec=[0.175,0.000,-0.152] uwb_ok=true goal=[-0.18,0.67,8.92,-1.16] clr=[0.00,0.00,0.00] infer=3.16ms loop=3.94ms miss=0
+[2026-08-09 02:48:53] [info] [VisionLoco] source=uwb theory=[0.083,0.000,0.390] exec=[0.083,0.000,0.390] uwb_ok=true goal=[0.56,0.76,8.01,-1.61] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.91ms miss=0
+[2026-08-09 02:48:54] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.26ms loop=4.04ms miss=0
+[2026-08-09 02:48:55] [info] [VisionLoco] source=uwb theory=[0.217,0.000,-0.002] exec=[0.217,0.000,-0.002] uwb_ok=true goal=[0.01,0.85,7.13,-1.64] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.87ms miss=0
+[2026-08-09 02:48:56] [info] [VisionLoco] source=uwb theory=[0.156,0.000,0.205] exec=[0.156,0.000,0.205] uwb_ok=true goal=[0.26,0.84,6.79,-1.62] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.86ms miss=0
+[2026-08-09 02:48:57] [info] [VisionLoco] source=uwb theory=[0.219,-0.000,0.043] exec=[0.219,0.000,0.043] uwb_ok=true goal=[-0.01,0.87,6.50,-1.62] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.89ms miss=0
+[2026-08-09 02:48:58] [info] [VisionLoco] source=uwb theory=[0.205,0.000,0.060] exec=[0.205,0.000,0.060] uwb_ok=true goal=[0.06,0.89,6.19,-1.65] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.91ms miss=0
+[2026-08-09 02:48:59] [info] [VisionLoco] source=uwb theory=[0.199,0.000,0.058] exec=[0.199,0.000,0.058] uwb_ok=true goal=[0.09,0.91,5.87,-1.64] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.90ms miss=0
+[2026-08-09 02:49:00] [info] [VisionLoco] source=uwb theory=[0.214,0.000,0.001] exec=[0.214,0.000,0.001] uwb_ok=true goal=[0.02,0.91,5.66,-1.63] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.90ms miss=0
+[2026-08-09 02:49:01] [info] [VisionLoco] source=uwb theory=[0.176,0.000,0.144] exec=[0.176,0.000,0.144] uwb_ok=true goal=[0.18,0.90,5.31,-1.65] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.89ms miss=0
+[2026-08-09 02:49:02] [info] [VisionLoco] source=uwb theory=[0.220,0.000,-0.027] exec=[0.220,0.000,-0.027] uwb_ok=true goal=[0.00,0.91,4.89,-1.66] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.89ms miss=0
+[2026-08-09 02:49:03] [info] [VisionLoco] source=uwb theory=[0.211,0.000,-0.000] exec=[0.211,0.000,-0.000] uwb_ok=true goal=[0.04,0.91,4.52,-1.66] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.90ms miss=0
+[2026-08-09 02:49:04] [info] [VisionLoco] source=uwb theory=[0.196,0.000,0.092] exec=[0.196,0.000,0.092] uwb_ok=true goal=[0.10,0.89,4.18,-1.66] clr=[0.00,0.00,0.00] infer=3.25ms loop=4.03ms miss=0
+[2026-08-09 02:49:05] [info] [VisionLoco] source=uwb theory=[0.199,0.000,0.072] exec=[0.199,0.000,0.072] uwb_ok=true goal=[0.09,0.87,3.95,-1.66] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.88ms miss=0
+[2026-08-09 02:49:06] [info] [VisionLoco] source=uwb theory=[0.196,0.000,0.075] exec=[0.196,0.000,0.075] uwb_ok=true goal=[0.10,0.87,3.63,-1.66] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.90ms miss=0
+[2026-08-09 02:49:07] [info] [VisionLoco] source=uwb theory=[0.191,0.000,0.091] exec=[0.191,0.000,0.091] uwb_ok=true goal=[0.12,0.86,3.42,-1.67] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.88ms miss=0
+[2026-08-09 02:49:08] [info] [VisionLoco] source=uwb theory=[0.215,-0.000,0.001] exec=[0.215,0.000,0.001] uwb_ok=true goal=[-0.02,0.86,3.28,-1.66] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.90ms miss=0
+[2026-08-09 02:49:09] [info] [VisionLoco] source=uwb theory=[0.190,-0.000,-0.107] exec=[0.190,0.000,-0.107] uwb_ok=true goal=[-0.12,0.89,2.82,-1.67] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.89ms miss=0
+[2026-08-09 02:49:10] [info] [VisionLoco] source=uwb theory=[0.083,0.000,0.390] exec=[0.083,0.000,0.390] uwb_ok=true goal=[0.56,0.89,2.67,-1.65] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.89ms miss=0
+[2026-08-09 02:49:11] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[0.81,0.82,2.62,-1.59] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.89ms miss=0
+[2026-08-09 02:49:12] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[1.25,0.64,2.56,-1.55] clr=[0.00,0.00,0.00] infer=3.26ms loop=4.05ms miss=0
+[2026-08-09 02:49:13] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[1.34,0.55,2.65,-1.55] clr=[0.00,0.00,0.00] infer=3.27ms loop=4.04ms miss=0
+[2026-08-09 02:49:14] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[1.31,0.40,2.74,-1.53] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.90ms miss=0
+[2026-08-09 02:49:15] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[1.43,0.32,2.87,-1.52] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.90ms miss=0
+[2026-08-09 02:49:16] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[1.61,0.34,2.96,-1.52] clr=[0.00,0.00,0.00] infer=3.26ms loop=4.04ms miss=0
+[2026-08-09 02:49:16] [info] FSM: Change state from VisionLoco to Passive
+[2026-08-09 02:49:17] [info] [VisionLoco] telemetry saved: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_024850_pid10475
+[2026-08-09 02:49:50] [info] FSM: Change state from Passive to FixStand
+[2026-08-09 02:49:50] [info] FSM: Change state from FixStand to Passive
+[2026-08-09 02:49:57] [info] FSM: Change state from Passive to FixStand
+[2026-08-09 02:49:59] [info] FSM: Change state from FixStand to VisionLoco
+[2026-08-09 02:49:59] [info] [VisionLoco] telemetry session: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_024959_pid10475
+[2026-08-09 02:49:59] [warning] [VisionLoco] UWB 外部控制：SwitchSet ret=0 enabled=true tracking=false，vx 硬上限 0.55m/s。
+[2026-08-09 02:49:59] [warning] [VisionLoco] waiting for initial depth: age=infs seq=0 frame=0 raw_valid=0.000 restarts=0 waited=0.000s; holding default stand
+[2026-08-09 02:50:00] [info] [depth] RealSense 424x240@30fps scale=0.00100 intrinsics=[215.3,215.3,211.9,119.3] FOV=89.1x58.3deg
+[2026-08-09 02:50:00] [info] [VisionLoco] depth recovered: age=0.001s seq=1 restart_attempts=0; resuming from zero command
+[2026-08-09 02:50:00] [warning] [VisionLoco] waiting for initial UWB: seq=5100 streak=2/3 received=1 received_age=0.153s last_valid_age=0.153s error=0 enabled=1; holding default stand
+[2026-08-09 02:50:00] [warning] [VisionLoco] waiting for stand pose: max_err=0.260rad joint=10 tilt=0.025 stable=0.02/0.30s
+[2026-08-09 02:50:00] [info] [VisionLoco] policy start pose ready: max_err=0.260rad tilt=0.025; starting recurrent policy
+[2026-08-09 02:50:00] [info] [VisionLoco] initial UWB debounce passed: 3/3 fresh callbacks; starting policy from zero command
+[2026-08-09 02:50:00] [info] [VisionLoco] source=uwb theory=[0.157,-0.000,-0.045] exec=[0.157,0.000,-0.045] uwb_ok=true goal=[-0.26,0.97,5.04,0.88] clr=[0.00,0.00,0.00] infer=3.47ms loop=4.42ms miss=0
+[2026-08-09 02:50:01] [info] [VisionLoco] source=uwb theory=[0.166,0.000,0.156] exec=[0.166,0.000,0.156] uwb_ok=true goal=[0.22,0.96,4.75,0.88] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.91ms miss=0
+[2026-08-09 02:50:02] [info] [VisionLoco] source=uwb theory=[0.128,0.000,0.305] exec=[0.128,0.000,0.305] uwb_ok=true goal=[0.38,0.88,4.33,0.88] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.92ms miss=0
+[2026-08-09 02:50:03] [info] [VisionLoco] source=uwb theory=[0.128,0.000,0.353] exec=[0.128,0.000,0.353] uwb_ok=true goal=[0.38,0.82,3.99,0.88] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.92ms miss=0
+[2026-08-09 02:50:04] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.89ms miss=0
+[2026-08-09 02:50:05] [info] [VisionLoco] source=uwb theory=[0.168,-0.000,-0.167] exec=[0.168,0.000,-0.167] uwb_ok=true goal=[-0.21,0.90,2.35,0.77] clr=[0.00,0.00,0.00] infer=3.31ms loop=4.07ms miss=0
+[2026-08-09 02:50:06] [info] [VisionLoco] source=uwb theory=[0.149,-0.000,-0.124] exec=[0.149,0.000,-0.124] uwb_ok=true goal=[-0.18,0.91,1.72,0.13] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.91ms miss=0
+[2026-08-09 02:50:07] [info] [VisionLoco] source=uwb theory=[0.141,-0.000,-0.094] exec=[0.141,0.000,-0.094] uwb_ok=true goal=[-0.11,0.92,1.53,0.24] clr=[0.00,0.00,0.00] infer=3.16ms loop=3.93ms miss=0
+[2026-08-09 02:50:08] [info] [VisionLoco] source=uwb theory=[0.115,-0.000,-0.000] exec=[0.115,0.000,-0.000] uwb_ok=true goal=[-0.04,0.95,1.27,0.24] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.90ms miss=0
+[2026-08-09 02:50:09] [info] [VisionLoco] source=uwb theory=[0.054,0.000,0.244] exec=[0.054,0.000,0.244] uwb_ok=true goal=[0.31,1.00,1.06,0.33] clr=[0.00,0.00,0.00] infer=3.26ms loop=4.03ms miss=0
+[2026-08-09 02:50:10] [info] [VisionLoco] source=uwb theory=[0.005,0.000,0.353] exec=[0.005,0.000,0.353] uwb_ok=true goal=[2.00,1.13,0.86,0.37] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.90ms miss=0
+[2026-08-09 02:50:11] [info] [VisionLoco] source=uwb theory=[0.005,0.000,0.400] exec=[0.005,0.000,0.400] uwb_ok=true goal=[3.05,1.19,0.97,0.44] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.87ms miss=0
+[2026-08-09 02:50:12] [info] [VisionLoco] source=uwb theory=[0.025,0.000,0.400] exec=[0.025,0.000,0.400] uwb_ok=true goal=[2.70,1.07,1.99,0.47] clr=[0.00,0.00,0.00] infer=3.27ms loop=4.03ms miss=0
+[2026-08-09 02:50:13] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[2.71,0.94,2.51,0.50] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.88ms miss=0
+[2026-08-09 02:50:14] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[2.53,0.75,3.36,0.69] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.88ms miss=0
+[2026-08-09 02:50:15] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[2.13,0.61,3.70,0.79] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.87ms miss=0
+[2026-08-09 02:50:16] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[1.73,0.55,3.70,0.83] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.87ms miss=0
+[2026-08-09 02:50:17] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[1.31,0.50,3.59,0.65] clr=[0.00,0.00,0.00] infer=3.29ms loop=4.05ms miss=0
+[2026-08-09 02:50:18] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[0.86,0.38,3.26,-0.12] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.87ms miss=0
+[2026-08-09 02:50:19] [info] [VisionLoco] source=uwb theory=[0.051,0.000,0.400] exec=[0.051,0.000,0.400] uwb_ok=true goal=[0.69,0.46,2.66,-0.16] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.89ms miss=0
+[2026-08-09 02:50:20] [info] [VisionLoco] source=uwb theory=[0.150,0.000,0.256] exec=[0.150,0.000,0.256] uwb_ok=true goal=[0.29,0.63,1.90,-0.19] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.91ms miss=0
+[2026-08-09 02:50:21] [info] [VisionLoco] source=uwb theory=[0.126,0.000,0.250] exec=[0.126,0.000,0.250] uwb_ok=true goal=[0.32,0.72,1.45,-0.17] clr=[0.00,0.00,0.00] infer=3.28ms loop=4.05ms miss=0
+[2026-08-09 02:50:22] [info] [VisionLoco] source=uwb theory=[0.074,0.000,0.297] exec=[0.074,0.000,0.297] uwb_ok=true goal=[0.34,0.82,1.08,-0.21] clr=[0.00,0.00,0.00] infer=3.29ms loop=4.05ms miss=0
+[2026-08-09 02:50:23] [info] [VisionLoco] source=uwb theory=[0.044,0.000,0.258] exec=[0.044,0.000,0.258] uwb_ok=true goal=[0.28,0.95,0.84,-0.22] clr=[0.00,0.00,0.00] infer=3.31ms loop=4.09ms miss=0
+[2026-08-09 02:50:24] [info] [VisionLoco] source=uwb theory=[0.006,0.000,0.385] exec=[0.006,0.000,0.385] uwb_ok=true goal=[3.05,1.07,0.77,-0.21] clr=[0.00,0.00,0.00] infer=3.26ms loop=4.06ms miss=0
+[2026-08-09 02:50:25] [info] [VisionLoco] source=uwb theory=[0.005,0.000,0.400] exec=[0.005,0.000,0.400] uwb_ok=true goal=[3.05,1.16,0.88,-0.16] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.90ms miss=0
+[2026-08-09 02:50:26] [info] [VisionLoco] source=uwb theory=[0.014,0.000,0.400] exec=[0.014,0.000,0.400] uwb_ok=true goal=[2.88,1.11,1.41,0.07] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.87ms miss=0
+[2026-08-09 02:50:27] [info] [VisionLoco] source=uwb theory=[0.028,0.000,0.400] exec=[0.028,0.000,0.400] uwb_ok=true goal=[2.77,0.96,1.84,0.08] clr=[0.00,0.00,0.00] infer=3.03ms loop=3.74ms miss=0
+[2026-08-09 02:50:28] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[2.65,0.83,2.28,0.29] clr=[0.00,0.00,0.00] infer=3.02ms loop=3.74ms miss=0
+[2026-08-09 02:50:29] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[2.43,0.72,2.05,0.89] clr=[0.00,0.00,0.00] infer=3.02ms loop=3.76ms miss=0
+[2026-08-09 02:50:30] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[2.22,0.70,1.60,1.45] clr=[0.00,0.00,0.00] infer=3.20ms loop=3.92ms miss=0
+[2026-08-09 02:50:31] [info] [VisionLoco] source=uwb theory=[0.025,0.000,0.400] exec=[0.025,0.000,0.400] uwb_ok=true goal=[2.38,0.67,1.22,2.07] clr=[0.00,0.00,0.00] infer=3.05ms loop=3.79ms miss=0
+[2026-08-09 02:50:32] [info] [VisionLoco] source=uwb theory=[0.021,0.000,0.400] exec=[0.021,0.000,0.400] uwb_ok=true goal=[2.41,0.82,1.22,3.02] clr=[0.00,0.00,0.00] infer=3.21ms loop=3.95ms miss=0
+[2026-08-09 02:50:33] [info] [VisionLoco] source=uwb theory=[0.016,0.000,0.400] exec=[0.016,0.000,0.400] uwb_ok=true goal=[2.16,0.96,1.19,-2.08] clr=[0.00,0.00,0.00] infer=3.04ms loop=3.76ms miss=0
+[2026-08-09 02:50:34] [info] [VisionLoco] source=uwb theory=[0.013,0.000,0.400] exec=[0.013,0.000,0.400] uwb_ok=true goal=[2.99,1.02,1.12,-1.57] clr=[0.00,0.00,0.00] infer=3.19ms loop=3.91ms miss=0
+[2026-08-09 02:50:35] [info] [VisionLoco] source=uwb theory=[0.012,0.000,0.400] exec=[0.012,0.000,0.400] uwb_ok=true goal=[2.33,1.04,1.10,-0.71] clr=[0.00,0.00,0.00] infer=3.01ms loop=3.73ms miss=0
+[2026-08-09 02:50:36] [info] [VisionLoco] source=uwb theory=[0.020,0.000,0.400] exec=[0.020,0.000,0.400] uwb_ok=true goal=[1.93,0.92,1.32,-0.56] clr=[0.00,0.00,0.00] infer=3.05ms loop=3.77ms miss=0
+[2026-08-09 02:50:37] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[1.18,0.83,2.00,0.92] clr=[0.00,0.00,0.00] infer=3.29ms loop=4.04ms miss=0
+[2026-08-09 02:50:38] [info] [VisionLoco] source=uwb theory=[0.075,0.000,0.400] exec=[0.075,0.000,0.400] uwb_ok=true goal=[0.59,0.73,4.65,0.84] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.86ms miss=0
+[2026-08-09 02:50:39] [info] [VisionLoco] source=uwb theory=[0.208,0.000,0.055] exec=[0.208,0.000,0.055] uwb_ok=true goal=[0.05,0.75,7.32,1.20] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.92ms miss=0
+[2026-08-09 02:50:40] [info] [VisionLoco] source=uwb theory=[0.202,-0.000,-0.128] exec=[0.202,0.000,-0.128] uwb_ok=true goal=[-0.08,0.84,10.35,1.57] clr=[0.00,0.00,0.00] infer=3.63ms loop=4.43ms miss=0
+[2026-08-09 02:50:41] [info] [VisionLoco] source=uwb theory=[0.079,0.000,0.380] exec=[0.079,0.000,0.380] uwb_ok=true goal=[0.58,0.83,13.11,1.89] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.89ms miss=0
+[2026-08-09 02:50:42] [info] [VisionLoco] source=uwb theory=[0.154,-0.000,-0.143] exec=[0.154,0.000,-0.143] uwb_ok=true goal=[-0.26,0.83,16.23,2.03] clr=[0.00,0.00,0.00] infer=3.24ms loop=4.00ms miss=0
+[2026-08-09 02:50:43] [info] [VisionLoco] source=uwb theory=[0.156,0.000,0.196] exec=[0.156,0.000,0.196] uwb_ok=true goal=[0.22,0.87,18.75,1.26] clr=[0.00,0.00,0.00] infer=3.26ms loop=4.04ms miss=0
+[2026-08-09 02:50:44] [info] [VisionLoco] source=uwb theory=[0.167,-0.000,-0.159] exec=[0.167,0.000,-0.159] uwb_ok=true goal=[-0.17,0.91,21.63,0.97] clr=[0.00,0.00,0.00] infer=3.65ms loop=4.43ms miss=0
+[2026-08-09 02:50:45] [info] [VisionLoco] source=uwb theory=[0.140,0.000,0.215] exec=[0.140,0.000,0.215] uwb_ok=true goal=[0.24,0.95,24.93,-0.16] clr=[0.00,0.00,0.00] infer=3.27ms loop=4.04ms miss=0
+[2026-08-09 02:50:46] [info] [VisionLoco] source=uwb theory=[0.210,-0.000,0.007] exec=[0.210,0.000,0.007] uwb_ok=true goal=[-0.02,0.93,27.54,-0.59] clr=[0.00,0.00,0.00] infer=3.31ms loop=4.06ms miss=0
+[2026-08-09 02:50:47] [info] [VisionLoco] source=uwb theory=[0.206,-0.000,-0.078] exec=[0.206,0.000,-0.078] uwb_ok=true goal=[-0.03,0.96,31.38,-0.72] clr=[0.00,0.00,0.00] infer=3.19ms loop=3.93ms miss=0
+[2026-08-09 02:50:48] [info] [VisionLoco] source=uwb theory=[0.098,0.000,0.399] exec=[0.098,0.000,0.399] uwb_ok=true goal=[0.46,0.92,33.50,-0.74] clr=[0.00,0.00,0.00] infer=3.19ms loop=3.96ms miss=0
+[2026-08-09 02:50:49] [info] [VisionLoco] source=uwb theory=[0.083,-0.000,-0.394] exec=[0.083,0.000,-0.394] uwb_ok=true goal=[-0.49,0.90,33.11,-0.78] clr=[0.00,0.00,0.00] infer=3.20ms loop=3.98ms miss=0
+[2026-08-09 02:50:50] [info] [VisionLoco] source=uwb theory=[0.208,-0.000,-0.050] exec=[0.208,0.000,-0.050] uwb_ok=true goal=[-0.03,0.92,32.64,-0.77] clr=[0.00,0.00,0.00] infer=3.31ms loop=4.08ms miss=0
+[2026-08-09 02:50:51] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.21ms loop=3.94ms miss=0
+[2026-08-09 02:50:52] [info] [VisionLoco] source=uwb theory=[0.199,0.000,0.070] exec=[0.199,0.000,0.070] uwb_ok=true goal=[0.04,0.89,31.44,-0.99] clr=[0.00,0.00,0.00] infer=3.53ms loop=4.24ms miss=0
+[2026-08-09 02:50:53] [info] [VisionLoco] source=uwb theory=[0.200,-0.000,-0.157] exec=[0.200,0.000,-0.157] uwb_ok=true goal=[-0.04,0.92,30.92,-1.48] clr=[0.00,0.00,0.00] infer=3.63ms loop=4.37ms miss=0
+[2026-08-09 02:50:54] [info] [VisionLoco] source=uwb theory=[0.111,0.000,0.366] exec=[0.111,0.000,0.366] uwb_ok=true goal=[0.25,0.87,30.28,-1.49] clr=[0.00,0.00,0.00] infer=3.62ms loop=4.36ms miss=0
+[2026-08-09 02:50:55] [info] [VisionLoco] source=uwb theory=[0.073,-0.000,-0.388] exec=[0.073,0.000,-0.388] uwb_ok=true goal=[-0.36,0.87,29.60,-1.50] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.86ms miss=0
+[2026-08-09 02:50:56] [info] [VisionLoco] source=uwb theory=[0.129,0.000,0.285] exec=[0.129,0.000,0.285] uwb_ok=true goal=[0.21,0.87,29.12,-1.49] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.84ms miss=0
+[2026-08-09 02:50:57] [info] [VisionLoco] source=uwb theory=[0.151,0.000,0.227] exec=[0.151,0.000,0.227] uwb_ok=true goal=[0.15,0.82,28.65,-1.49] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.80ms miss=0
+[2026-08-09 02:50:58] [info] [VisionLoco] source=uwb theory=[0.048,-0.000,-0.400] exec=[0.048,0.000,-0.400] uwb_ok=true goal=[-0.46,0.83,28.11,-1.49] clr=[0.00,0.00,0.00] infer=3.22ms loop=3.97ms miss=0
+[2026-08-09 02:50:59] [info] [VisionLoco] source=uwb theory=[0.100,0.000,0.233] exec=[0.100,0.000,0.233] uwb_ok=true goal=[0.31,0.86,27.30,-1.48] clr=[0.00,0.00,0.00] infer=3.20ms loop=3.95ms miss=0
+[2026-08-09 02:51:00] [info] [VisionLoco] source=uwb theory=[0.199,-0.000,0.052] exec=[0.199,0.000,0.052] uwb_ok=true goal=[-0.05,0.83,26.50,-1.50] clr=[0.00,0.00,0.00] infer=3.35ms loop=4.09ms miss=0
+[2026-08-09 02:51:01] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.21ms loop=3.97ms miss=0
+[2026-08-09 02:51:02] [info] [VisionLoco] source=uwb theory=[0.118,0.000,0.315] exec=[0.118,0.000,0.315] uwb_ok=true goal=[0.27,0.85,25.02,-1.50] clr=[0.00,0.00,0.00] infer=3.32ms loop=4.07ms miss=0
+[2026-08-09 02:51:03] [info] [VisionLoco] source=uwb theory=[0.151,-0.000,-0.238] exec=[0.151,0.000,-0.238] uwb_ok=true goal=[-0.19,0.89,24.38,-1.50] clr=[0.00,0.00,0.00] infer=3.29ms loop=4.08ms miss=0
+[2026-08-09 02:51:04] [info] [VisionLoco] source=uwb theory=[0.151,0.000,0.197] exec=[0.151,0.000,0.197] uwb_ok=true goal=[0.20,0.90,23.41,-1.50] clr=[0.00,0.00,0.00] infer=3.19ms loop=4.01ms miss=0
+[2026-08-09 02:51:05] [info] [VisionLoco] source=uwb theory=[0.185,-0.000,-0.125] exec=[0.185,0.000,-0.125] uwb_ok=true goal=[-0.11,0.95,22.95,-1.50] clr=[0.00,0.00,0.00] infer=3.19ms loop=3.92ms miss=0
+[2026-08-09 02:51:06] [info] [VisionLoco] source=uwb theory=[0.134,0.000,0.283] exec=[0.134,0.000,0.283] uwb_ok=true goal=[0.29,0.95,22.39,-1.50] clr=[0.00,0.00,0.00] infer=3.21ms loop=3.96ms miss=0
+[2026-08-09 02:51:07] [info] [VisionLoco] source=uwb theory=[0.164,-0.000,-0.179] exec=[0.164,0.000,-0.179] uwb_ok=true goal=[-0.18,0.96,22.17,-1.50] clr=[0.00,0.00,0.00] infer=3.20ms loop=3.93ms miss=0
+[2026-08-09 02:51:08] [info] [VisionLoco] source=uwb theory=[0.201,0.000,0.062] exec=[0.201,0.000,0.062] uwb_ok=true goal=[0.06,0.96,21.45,-1.50] clr=[0.00,0.00,0.00] infer=3.21ms loop=3.96ms miss=0
+[2026-08-09 02:51:09] [info] [VisionLoco] source=uwb theory=[0.214,0.000,0.002] exec=[0.214,0.000,0.002] uwb_ok=true goal=[0.02,0.91,21.12,-1.50] clr=[0.00,0.00,0.00] infer=3.19ms loop=3.93ms miss=0
+[2026-08-09 02:51:10] [info] [VisionLoco] source=uwb theory=[0.211,-0.000,0.000] exec=[0.211,0.000,0.000] uwb_ok=true goal=[-0.03,0.97,20.73,-1.50] clr=[0.00,0.00,0.00] infer=3.23ms loop=3.96ms miss=0
+[2026-08-09 02:51:11] [info] [VisionLoco] source=uwb theory=[0.211,0.000,-0.000] exec=[0.211,0.000,-0.000] uwb_ok=true goal=[0.03,0.99,20.52,-1.50] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.84ms miss=0
+[2026-08-09 02:51:12] [info] [VisionLoco] source=uwb theory=[0.159,0.000,0.199] exec=[0.159,0.000,0.199] uwb_ok=true goal=[0.23,0.99,20.36,-1.50] clr=[0.00,0.00,0.00] infer=3.27ms loop=4.00ms miss=0
+[2026-08-09 02:51:13] [info] [VisionLoco] source=uwb theory=[0.201,-0.000,-0.068] exec=[0.201,0.000,-0.068] uwb_ok=true goal=[-0.07,0.98,19.84,-1.51] clr=[0.00,0.00,0.00] infer=3.07ms loop=3.85ms miss=0
+[2026-08-09 02:51:14] [info] [VisionLoco] source=uwb theory=[0.185,0.000,0.132] exec=[0.185,0.000,0.132] uwb_ok=true goal=[0.13,0.97,19.31,-1.50] clr=[0.00,0.00,0.00] infer=3.32ms loop=4.06ms miss=0
+[2026-08-09 02:51:15] [info] [VisionLoco] source=uwb theory=[0.198,-0.000,-0.097] exec=[0.198,0.000,-0.097] uwb_ok=true goal=[-0.09,0.99,19.02,-1.51] clr=[0.00,0.00,0.00] infer=3.03ms loop=3.75ms miss=0
+[2026-08-09 02:51:16] [info] [VisionLoco] source=uwb theory=[0.172,0.000,0.157] exec=[0.172,0.000,0.157] uwb_ok=true goal=[0.19,0.97,18.76,-1.51] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.80ms miss=0
+[2026-08-09 02:51:17] [info] [VisionLoco] source=uwb theory=[0.219,0.000,0.000] exec=[0.219,0.000,0.000] uwb_ok=true goal=[0.00,1.00,18.44,-1.50] clr=[0.00,0.00,0.00] infer=3.21ms loop=3.94ms miss=0
+[2026-08-09 02:51:18] [info] [VisionLoco] source=uwb theory=[0.166,0.000,0.172] exec=[0.166,0.000,0.172] uwb_ok=true goal=[0.22,1.01,18.18,-1.51] clr=[0.00,0.00,0.00] infer=3.24ms loop=3.95ms miss=0
+[2026-08-09 02:51:19] [info] [VisionLoco] source=uwb theory=[0.218,-0.000,-0.000] exec=[0.218,0.000,-0.000] uwb_ok=true goal=[-0.01,1.03,17.85,-1.50] clr=[0.00,0.00,0.00] infer=3.02ms loop=3.74ms miss=0
+[2026-08-09 02:51:20] [info] [VisionLoco] source=uwb theory=[0.180,-0.000,-0.052] exec=[0.180,0.000,-0.052] uwb_ok=true goal=[-0.17,1.02,17.59,-1.50] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.83ms miss=0
+[2026-08-09 02:51:21] [info] [VisionLoco] source=uwb theory=[0.176,0.000,0.091] exec=[0.176,0.000,0.091] uwb_ok=true goal=[0.18,1.01,17.32,-1.50] clr=[0.00,0.00,0.00] infer=2.98ms loop=3.70ms miss=0
+[2026-08-09 02:51:22] [info] [VisionLoco] source=uwb theory=[0.206,0.000,0.000] exec=[0.206,0.000,0.000] uwb_ok=true goal=[0.06,1.01,17.16,-1.50] clr=[0.00,0.00,0.00] infer=3.18ms loop=3.95ms miss=0
+[2026-08-09 02:51:23] [info] [VisionLoco] source=uwb theory=[0.214,0.000,0.000] exec=[0.214,0.000,0.000] uwb_ok=true goal=[0.02,1.01,16.88,-1.49] clr=[0.00,0.00,0.00] infer=3.07ms loop=3.83ms miss=0
+[2026-08-09 02:51:24] [info] [VisionLoco] source=uwb theory=[0.202,0.000,0.060] exec=[0.202,0.000,0.060] uwb_ok=true goal=[0.07,1.01,16.65,-1.50] clr=[0.00,0.00,0.00] infer=3.25ms loop=4.01ms miss=0
+[2026-08-09 02:51:25] [info] [VisionLoco] source=uwb theory=[0.191,-0.000,-0.094] exec=[0.191,0.000,-0.094] uwb_ok=true goal=[-0.12,1.02,16.19,-1.49] clr=[0.00,0.00,0.00] infer=3.25ms loop=4.01ms miss=0
+[2026-08-09 02:51:26] [info] [VisionLoco] source=uwb theory=[0.185,0.000,0.115] exec=[0.185,0.000,0.115] uwb_ok=true goal=[0.14,1.00,15.96,-1.49] clr=[0.00,0.00,0.00] infer=3.24ms loop=3.99ms miss=0
+[2026-08-09 02:51:27] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.88ms miss=0
+[2026-08-09 02:51:28] [info] [VisionLoco] source=uwb theory=[0.186,0.000,0.089] exec=[0.186,0.000,0.089] uwb_ok=true goal=[0.14,0.99,15.26,-1.51] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.92ms miss=0
+[2026-08-09 02:51:29] [info] [VisionLoco] source=uwb theory=[0.213,-0.000,-0.028] exec=[0.213,0.000,-0.028] uwb_ok=true goal=[-0.03,1.01,15.03,-1.51] clr=[0.00,0.00,0.00] infer=3.24ms loop=3.98ms miss=0
+[2026-08-09 02:51:30] [info] [VisionLoco] source=uwb theory=[0.186,0.000,0.106] exec=[0.186,0.000,0.106] uwb_ok=true goal=[0.14,1.01,14.80,-1.51] clr=[0.00,0.00,0.00] infer=3.27ms loop=4.03ms miss=0
+[2026-08-09 02:51:31] [info] [VisionLoco] source=uwb theory=[0.188,0.000,0.100] exec=[0.188,0.000,0.100] uwb_ok=true goal=[0.13,0.99,14.51,-1.51] clr=[0.00,0.00,0.00] infer=3.29ms loop=4.05ms miss=0
+[2026-08-09 02:51:32] [info] [VisionLoco] source=uwb theory=[0.194,0.000,0.086] exec=[0.194,0.000,0.086] uwb_ok=true goal=[0.11,0.99,14.26,-1.51] clr=[0.00,0.00,0.00] infer=3.16ms loop=3.90ms miss=0
+[2026-08-09 02:51:33] [info] [VisionLoco] source=uwb theory=[0.213,-0.000,0.000] exec=[0.213,0.000,0.000] uwb_ok=true goal=[-0.03,0.99,13.95,-1.51] clr=[0.00,0.00,0.00] infer=3.27ms loop=4.03ms miss=0
+[2026-08-09 02:51:34] [info] [VisionLoco] source=uwb theory=[0.187,0.000,0.057] exec=[0.187,0.000,0.057] uwb_ok=true goal=[0.14,0.99,13.60,-1.52] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.87ms miss=0
+[2026-08-09 02:51:35] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.85ms miss=0
+[2026-08-09 02:51:36] [info] [VisionLoco] source=uwb theory=[0.175,0.000,0.209] exec=[0.175,0.000,0.209] uwb_ok=true goal=[0.18,0.90,13.07,-1.52] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.92ms miss=0
+[2026-08-09 02:51:37] [info] [VisionLoco] source=uwb theory=[0.206,-0.000,-0.028] exec=[0.206,0.000,-0.028] uwb_ok=true goal=[-0.06,0.94,12.73,-1.52] clr=[0.00,0.00,0.00] infer=3.07ms loop=3.84ms miss=0
+[2026-08-09 02:51:38] [info] [VisionLoco] source=uwb theory=[0.072,0.000,0.382] exec=[0.072,0.000,0.382] uwb_ok=true goal=[0.61,0.91,12.43,-1.52] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.88ms miss=0
+[2026-08-09 02:51:39] [info] [VisionLoco] source=uwb theory=[0.205,0.000,0.048] exec=[0.205,0.000,0.048] uwb_ok=true goal=[0.06,0.89,12.17,-1.52] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.90ms miss=0
+[2026-08-09 02:51:40] [info] [VisionLoco] source=uwb theory=[0.150,0.000,0.253] exec=[0.150,0.000,0.253] uwb_ok=true goal=[0.29,0.88,11.38,-1.53] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.90ms miss=0
+[2026-08-09 02:51:41] [info] [VisionLoco] source=uwb theory=[0.191,-0.000,-0.086] exec=[0.191,0.000,-0.086] uwb_ok=true goal=[-0.12,0.92,10.79,-1.53] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.91ms miss=0
+[2026-08-09 02:51:42] [info] [VisionLoco] source=uwb theory=[0.157,0.000,0.201] exec=[0.157,0.000,0.201] uwb_ok=true goal=[0.26,0.92,10.42,-1.53] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.92ms miss=0
+[2026-08-09 02:51:43] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.93ms miss=0
+[2026-08-09 02:51:44] [info] [VisionLoco] source=uwb theory=[0.208,0.000,0.000] exec=[0.208,0.000,0.000] uwb_ok=true goal=[0.05,0.98,9.77,-1.53] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.92ms miss=0
+[2026-08-09 02:51:45] [info] [VisionLoco] source=uwb theory=[0.217,0.000,0.000] exec=[0.217,0.000,0.000] uwb_ok=true goal=[0.01,0.97,9.39,-1.53] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.92ms miss=0
+[2026-08-09 02:51:46] [info] [VisionLoco] source=uwb theory=[0.155,0.000,0.190] exec=[0.155,0.000,0.190] uwb_ok=true goal=[0.26,0.94,9.12,-1.53] clr=[0.00,0.00,0.00] infer=3.26ms loop=4.02ms miss=0
+[2026-08-09 02:51:47] [info] [VisionLoco] source=uwb theory=[0.199,0.000,0.071] exec=[0.199,0.000,0.071] uwb_ok=true goal=[0.09,0.93,8.91,-1.53] clr=[0.00,0.00,0.00] infer=3.28ms loop=4.05ms miss=0
+[2026-08-09 02:51:48] [info] [VisionLoco] source=uwb theory=[0.217,-0.000,0.000] exec=[0.217,0.000,0.000] uwb_ok=true goal=[-0.01,0.96,8.57,-1.53] clr=[0.00,0.00,0.00] infer=3.28ms loop=4.04ms miss=0
+[2026-08-09 02:51:49] [info] [VisionLoco] source=uwb theory=[0.208,0.000,0.000] exec=[0.208,0.000,0.000] uwb_ok=true goal=[0.05,0.97,8.17,-1.53] clr=[0.00,0.00,0.00] infer=3.28ms loop=4.06ms miss=0
+[2026-08-09 02:51:50] [info] [VisionLoco] source=uwb theory=[0.159,0.000,0.187] exec=[0.159,0.000,0.187] uwb_ok=true goal=[0.25,0.95,7.91,-1.53] clr=[0.00,0.00,0.00] infer=3.27ms loop=4.04ms miss=0
+[2026-08-09 02:51:51] [info] [VisionLoco] source=uwb theory=[0.204,0.000,0.071] exec=[0.204,0.000,0.071] uwb_ok=true goal=[0.07,0.94,7.67,-1.53] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.92ms miss=0
+[2026-08-09 02:51:52] [info] [VisionLoco] source=uwb theory=[0.217,0.000,0.000] exec=[0.217,0.000,0.000] uwb_ok=true goal=[0.01,0.96,7.33,-1.54] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.90ms miss=0
+[2026-08-09 02:51:53] [info] [VisionLoco] source=uwb theory=[0.176,0.000,0.110] exec=[0.176,0.000,0.110] uwb_ok=true goal=[0.18,0.95,7.10,-1.53] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.92ms miss=0
+[2026-08-09 02:51:54] [info] [VisionLoco] source=uwb theory=[0.173,0.000,0.154] exec=[0.173,0.000,0.154] uwb_ok=true goal=[0.19,0.92,6.86,-1.54] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.93ms miss=0
+[2026-08-09 02:51:55] [info] [VisionLoco] source=uwb theory=[0.219,0.000,-0.011] exec=[0.219,0.000,-0.011] uwb_ok=true goal=[0.00,0.96,6.49,-1.54] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.93ms miss=0
+[2026-08-09 02:51:56] [info] [VisionLoco] source=uwb theory=[0.199,-0.000,-0.056] exec=[0.199,0.000,-0.056] uwb_ok=true goal=[-0.09,0.97,6.09,-1.54] clr=[0.00,0.00,0.00] infer=3.28ms loop=4.05ms miss=0
+[2026-08-09 02:51:57] [info] [VisionLoco] source=uwb theory=[0.183,0.000,0.047] exec=[0.183,0.000,0.047] uwb_ok=true goal=[0.15,0.93,5.80,-1.54] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.91ms miss=0
+[2026-08-09 02:51:58] [info] [VisionLoco] source=uwb theory=[0.149,0.000,0.233] exec=[0.149,0.000,0.233] uwb_ok=true goal=[0.29,0.92,5.60,-1.55] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.85ms miss=0
+[2026-08-09 02:51:59] [info] [VisionLoco] source=uwb theory=[0.219,0.000,0.000] exec=[0.219,0.000,0.000] uwb_ok=true goal=[0.01,0.95,5.17,-1.55] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.87ms miss=0
+[2026-08-09 02:52:00] [info] [VisionLoco] source=uwb theory=[0.218,0.000,0.001] exec=[0.218,0.000,0.001] uwb_ok=true goal=[0.01,0.95,4.95,-1.55] clr=[0.00,0.00,0.00] infer=3.02ms loop=3.76ms miss=0
+[2026-08-09 02:52:01] [info] [VisionLoco] source=uwb theory=[0.200,0.000,0.062] exec=[0.200,0.000,0.062] uwb_ok=true goal=[0.08,0.95,4.63,-1.55] clr=[0.00,0.00,0.00] infer=3.00ms loop=3.75ms miss=0
+[2026-08-09 02:52:02] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.22ms loop=3.94ms miss=0
+[2026-08-09 02:52:03] [info] [VisionLoco] source=uwb theory=[0.210,0.000,0.010] exec=[0.210,0.000,0.010] uwb_ok=true goal=[0.04,0.92,3.92,-1.55] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.86ms miss=0
+[2026-08-09 02:52:04] [info] [VisionLoco] source=uwb theory=[0.210,0.000,0.000] exec=[0.210,0.000,0.000] uwb_ok=true goal=[0.04,0.93,3.57,-1.56] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.91ms miss=0
+[2026-08-09 02:52:05] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.18ms loop=3.96ms miss=0
+[2026-08-09 02:52:06] [info] [VisionLoco] source=uwb theory=[0.167,0.000,0.172] exec=[0.167,0.000,0.172] uwb_ok=true goal=[0.22,0.89,2.92,-1.56] clr=[0.00,0.00,0.00] infer=3.30ms loop=4.06ms miss=0
+[2026-08-09 02:52:07] [info] [VisionLoco] source=uwb theory=[0.203,0.000,0.063] exec=[0.203,0.000,0.063] uwb_ok=true goal=[0.07,0.87,2.57,-1.56] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.90ms miss=0
+[2026-08-09 02:52:08] [info] [VisionLoco] source=uwb theory=[0.210,-0.000,0.000] exec=[0.210,0.000,0.000] uwb_ok=true goal=[-0.04,0.88,2.25,-1.56] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.85ms miss=0
+[2026-08-09 02:52:09] [info] [VisionLoco] source=uwb theory=[0.184,0.000,0.117] exec=[0.184,0.000,0.117] uwb_ok=true goal=[0.15,0.87,1.97,-1.56] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.87ms miss=0
+[2026-08-09 02:52:10] [info] [VisionLoco] source=uwb theory=[0.127,0.000,0.247] exec=[0.127,0.000,0.247] uwb_ok=true goal=[0.32,0.83,1.63,-1.56] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.89ms miss=0
+[2026-08-09 02:52:11] [info] [VisionLoco] source=uwb theory=[0.124,0.000,0.111] exec=[0.124,0.000,0.111] uwb_ok=true goal=[0.12,0.83,1.26,-1.56] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.87ms miss=0
+[2026-08-09 02:52:12] [info] [VisionLoco] source=uwb theory=[0.079,0.000,0.185] exec=[0.079,0.000,0.185] uwb_ok=true goal=[0.23,0.84,1.03,-1.56] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.90ms miss=0
+[2026-08-09 02:52:13] [info] [VisionLoco] source=uwb theory=[0.023,0.000,0.350] exec=[0.023,0.000,0.350] uwb_ok=true goal=[0.44,0.92,0.66,-1.57] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.89ms miss=0
+[2026-08-09 02:52:14] [info] [VisionLoco] source=uwb theory=[0.004,0.000,0.400] exec=[0.004,0.000,0.400] uwb_ok=true goal=[2.14,1.07,0.67,-1.56] clr=[0.00,0.00,0.00] infer=3.32ms loop=4.15ms miss=0
+[2026-08-09 02:52:15] [info] [VisionLoco] source=uwb theory=[0.010,0.000,0.400] exec=[0.010,0.000,0.400] uwb_ok=true goal=[2.81,1.06,1.02,-1.55] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.91ms miss=0
+[2026-08-09 02:52:16] [info] [VisionLoco] source=uwb theory=[0.021,0.000,0.400] exec=[0.021,0.000,0.400] uwb_ok=true goal=[2.75,0.94,1.42,-1.55] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.90ms miss=0
+[2026-08-09 02:52:17] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[2.71,0.77,1.96,-1.55] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.91ms miss=0
+[2026-08-09 02:52:18] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[2.61,0.64,2.34,-1.47] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.91ms miss=0
+[2026-08-09 02:52:19] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.87ms miss=0
+[2026-08-09 02:52:20] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[2.47,0.35,3.14,-1.27] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.89ms miss=0
+[2026-08-09 02:52:21] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[2.10,0.39,3.36,-1.20] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.92ms miss=0
+[2026-08-09 02:52:22] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[1.53,0.49,3.25,-1.30] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.93ms miss=0
+[2026-08-09 02:52:23] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[1.31,0.41,2.96,-1.46] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.88ms miss=0
+[2026-08-09 02:52:24] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.400] exec=[0.033,0.000,0.400] uwb_ok=true goal=[0.93,0.36,2.60,-1.60] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.94ms miss=0
+[2026-08-09 02:52:25] [info] [VisionLoco] source=uwb theory=[0.133,0.000,0.300] exec=[0.133,0.000,0.300] uwb_ok=true goal=[0.35,0.52,2.34,-1.48] clr=[0.00,0.00,0.00] infer=3.27ms loop=4.12ms miss=0
+[2026-08-09 02:52:26] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.87ms miss=0
+[2026-08-09 02:52:27] [info] [VisionLoco] source=uwb theory=[0.177,-0.000,-0.143] exec=[0.177,0.000,-0.143] uwb_ok=true goal=[-0.18,0.72,3.59,-1.14] clr=[0.00,0.00,0.00] infer=3.29ms loop=4.07ms miss=0
+[2026-08-09 02:52:28] [info] [VisionLoco] source=uwb theory=[0.155,0.000,0.212] exec=[0.155,0.000,0.212] uwb_ok=true goal=[0.27,0.77,4.63,-1.19] clr=[0.00,0.00,0.00] infer=3.07ms loop=3.84ms miss=0
+[2026-08-09 02:52:29] [info] [VisionLoco] source=uwb theory=[0.207,0.000,-0.000] exec=[0.207,0.000,-0.000] uwb_ok=true goal=[0.05,0.85,5.39,-2.28] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.89ms miss=0
+[2026-08-09 02:52:30] [info] [VisionLoco] source=uwb theory=[0.148,0.000,0.204] exec=[0.148,0.000,0.204] uwb_ok=true goal=[0.30,0.86,5.67,-2.91] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.86ms miss=0
+[2026-08-09 02:52:31] [info] [VisionLoco] source=uwb theory=[0.189,0.000,0.211] exec=[0.189,0.000,0.211] uwb_ok=true goal=[0.13,0.82,5.80,-3.13] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.86ms miss=0
+[2026-08-09 02:52:32] [info] [VisionLoco] source=uwb theory=[0.192,0.000,0.087] exec=[0.192,0.000,0.087] uwb_ok=true goal=[0.11,0.85,5.57,3.09] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.87ms miss=0
+[2026-08-09 02:52:33] [info] [VisionLoco] source=uwb theory=[0.174,0.000,0.126] exec=[0.174,0.000,0.126] uwb_ok=true goal=[0.19,0.84,5.21,-3.14] clr=[0.00,0.00,0.00] infer=3.28ms loop=4.07ms miss=0
+[2026-08-09 02:52:34] [info] [VisionLoco] source=uwb theory=[0.168,0.000,0.170] exec=[0.168,0.000,0.170] uwb_ok=true goal=[0.21,0.85,5.01,-3.13] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.87ms miss=0
+[2026-08-09 02:52:35] [info] [VisionLoco] source=uwb theory=[0.159,0.000,0.198] exec=[0.159,0.000,0.198] uwb_ok=true goal=[0.25,0.85,4.66,-3.13] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.88ms miss=0
+[2026-08-09 02:52:36] [info] [VisionLoco] source=uwb theory=[0.190,0.000,0.100] exec=[0.190,0.000,0.100] uwb_ok=true goal=[0.12,0.85,4.38,-3.12] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.88ms miss=0
+[2026-08-09 02:52:37] [info] [VisionLoco] source=uwb theory=[0.189,-0.000,-0.062] exec=[0.189,0.000,-0.062] uwb_ok=true goal=[-0.13,0.90,4.04,-3.12] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.85ms miss=0
+[2026-08-09 02:52:38] [info] [VisionLoco] source=uwb theory=[0.219,-0.000,-0.042] exec=[0.219,0.000,-0.042] uwb_ok=true goal=[-0.01,0.95,3.51,-3.10] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.88ms miss=0
+[2026-08-09 02:52:39] [info] [VisionLoco] source=uwb theory=[0.185,0.000,0.082] exec=[0.185,0.000,0.082] uwb_ok=true goal=[0.14,1.00,3.34,-3.11] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.93ms miss=0
+[2026-08-09 02:52:40] [info] [VisionLoco] source=uwb theory=[0.111,-0.000,-0.355] exec=[0.111,0.000,-0.355] uwb_ok=true goal=[-0.45,1.03,2.81,-3.09] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.87ms miss=0
+[2026-08-09 02:52:41] [info] [VisionLoco] source=uwb theory=[0.181,-0.000,-0.133] exec=[0.181,0.000,-0.133] uwb_ok=true goal=[-0.16,0.97,2.33,-3.09] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.89ms miss=0
+[2026-08-09 02:52:42] [info] [VisionLoco] source=uwb theory=[0.139,0.000,-0.000] exec=[0.139,0.000,-0.000] uwb_ok=true goal=[0.04,0.97,1.54,-3.00] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.87ms miss=0
+[2026-08-09 02:52:43] [info] [VisionLoco] source=uwb theory=[0.127,0.000,0.079] exec=[0.127,0.000,0.079] uwb_ok=true goal=[0.11,1.00,1.57,-2.36] clr=[0.00,0.00,0.00] infer=3.31ms loop=4.06ms miss=0
+[2026-08-09 02:52:44] [info] [VisionLoco] source=uwb theory=[0.143,0.000,0.201] exec=[0.143,0.000,0.201] uwb_ok=true goal=[0.32,0.97,2.21,-1.52] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.86ms miss=0
+[2026-08-09 02:52:45] [info] [VisionLoco] source=uwb theory=[0.142,0.000,0.259] exec=[0.142,0.000,0.259] uwb_ok=true goal=[0.32,0.95,2.53,-1.52] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.87ms miss=0
+[2026-08-09 02:52:46] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.91ms miss=0
+[2026-08-09 02:52:47] [info] [VisionLoco] source=uwb theory=[0.199,0.000,0.072] exec=[0.199,0.000,0.072] uwb_ok=true goal=[0.09,0.87,3.08,-2.45] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.92ms miss=0
+[2026-08-09 02:52:48] [info] [VisionLoco] source=uwb theory=[0.154,0.000,0.218] exec=[0.154,0.000,0.218] uwb_ok=true goal=[0.27,0.85,4.21,-1.35] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.88ms miss=0
+[2026-08-09 02:52:49] [info] [VisionLoco] source=uwb theory=[0.102,0.000,0.386] exec=[0.102,0.000,0.386] uwb_ok=true goal=[0.48,0.81,5.16,-0.78] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.90ms miss=0
+[2026-08-09 02:52:50] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.90ms miss=0
+[2026-08-09 02:52:51] [info] [VisionLoco] source=uwb theory=[0.130,0.000,0.319] exec=[0.130,0.000,0.319] uwb_ok=true goal=[0.37,0.75,4.57,-2.40] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.89ms miss=0
+[2026-08-09 02:52:52] [info] [VisionLoco] source=uwb theory=[0.202,0.000,0.060] exec=[0.202,0.000,0.060] uwb_ok=true goal=[0.07,0.79,4.17,-2.49] clr=[0.00,0.00,0.00] infer=3.14ms loop=3.93ms miss=0
+[2026-08-09 02:52:53] [info] [VisionLoco] source=uwb theory=[0.148,-0.000,-0.254] exec=[0.148,0.000,-0.254] uwb_ok=true goal=[-0.30,0.86,3.66,-2.85] clr=[0.00,0.00,0.00] infer=3.08ms loop=3.87ms miss=0
+[2026-08-09 02:52:54] [warning] [depth] unhealthy frame: raw valid fraction 0.000757 < 0.02
+[2026-08-09 02:52:54] [critical] [VisionLoco] runtime depth stale: age=0.270s seq=5226 frame=5228 raw_valid=0.005 restarts=0; requesting FixStand
+[2026-08-09 02:52:54] [info] FSM: Change state from VisionLoco to FixStand
+[2026-08-09 02:52:55] [info] [VisionLoco] telemetry saved: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_024959_pid10475
+[2026-08-09 02:53:02] [info] FSM: Change state from FixStand to VisionLoco
+[2026-08-09 02:53:02] [info] [VisionLoco] telemetry session: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_025302_pid10475
+[2026-08-09 02:53:02] [warning] [VisionLoco] UWB 外部控制：SwitchSet ret=0 enabled=true tracking=false，vx 硬上限 0.55m/s。
+[2026-08-09 02:53:02] [warning] [VisionLoco] waiting for initial depth: age=infs seq=0 frame=0 raw_valid=0.000 restarts=0 waited=0.000s; holding default stand
+[2026-08-09 02:53:02] [info] [depth] RealSense 424x240@30fps scale=0.00100 intrinsics=[215.3,215.3,211.9,119.3] FOV=89.1x58.3deg
+[2026-08-09 02:53:02] [warning] [depth] unhealthy frame: raw valid fraction 0.013571 < 0.02
+[2026-08-09 02:53:02] [info] [VisionLoco] depth recovered: age=0.013s seq=1 restart_attempts=0; resuming from zero command
+[2026-08-09 02:53:02] [warning] [VisionLoco] waiting for initial UWB: seq=5935 streak=1/3 received=1 received_age=0.063s last_valid_age=0.063s error=0 enabled=1; holding default stand
+[2026-08-09 02:53:03] [warning] [VisionLoco] waiting for stand pose: max_err=0.302rad joint=11 tilt=0.037 stable=0.02/0.30s
+[2026-08-09 02:53:03] [info] [VisionLoco] policy start pose ready: max_err=0.302rad tilt=0.037; starting recurrent policy
+[2026-08-09 02:53:03] [info] [VisionLoco] initial UWB debounce passed: 3/3 fresh callbacks; starting policy from zero command
+[2026-08-09 02:53:03] [info] [VisionLoco] source=uwb theory=[0.031,-0.000,-0.088] exec=[0.031,0.000,-0.088] uwb_ok=true goal=[-1.13,1.07,2.40,0.76] clr=[0.00,0.00,0.00] infer=3.80ms loop=4.80ms miss=0
+[2026-08-09 02:53:04] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.400] exec=[0.033,0.000,-0.400] uwb_ok=true goal=[-1.04,1.04,2.90,0.71] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.90ms miss=0
+[2026-08-09 02:53:05] [info] [VisionLoco] source=uwb theory=[0.083,-0.000,-0.400] exec=[0.083,0.000,-0.400] uwb_ok=true goal=[-0.56,1.12,2.89,0.77] clr=[0.00,0.00,0.00] infer=3.26ms loop=4.02ms miss=0
+[2026-08-09 02:53:06] [info] [VisionLoco] source=uwb theory=[0.023,0.000,0.400] exec=[0.023,0.000,0.400] uwb_ok=true goal=[1.85,1.24,2.76,1.39] clr=[0.00,0.00,0.00] infer=3.30ms loop=4.05ms miss=0
+[2026-08-09 02:53:07] [info] [VisionLoco] source=uwb theory=[0.012,-0.000,-0.397] exec=[0.012,0.000,-0.397] uwb_ok=true goal=[-1.41,1.37,2.83,2.13] clr=[0.00,0.00,0.00] infer=3.12ms loop=3.92ms miss=0
+[2026-08-09 02:53:08] [info] [VisionLoco] source=uwb theory=[0.015,-0.000,-0.400] exec=[0.015,0.000,-0.400] uwb_ok=true goal=[-2.27,1.35,3.01,2.33] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.89ms miss=0
+[2026-08-09 02:53:09] [info] [VisionLoco] source=uwb theory=[0.021,-0.000,-0.400] exec=[0.021,0.000,-0.400] uwb_ok=true goal=[-1.39,1.31,3.34,2.61] clr=[0.00,0.00,0.00] infer=3.26ms loop=4.02ms miss=0
+[2026-08-09 02:53:10] [info] [VisionLoco] source=uwb theory=[0.024,-0.000,-0.400] exec=[0.024,0.000,-0.400] uwb_ok=true goal=[-2.07,1.30,3.45,2.50] clr=[0.00,0.00,0.00] infer=3.27ms loop=4.03ms miss=0
+[2026-08-09 02:53:11] [info] [VisionLoco] source=uwb theory=[0.025,-0.000,-0.400] exec=[0.025,0.000,-0.400] uwb_ok=true goal=[-2.43,1.30,3.51,2.53] clr=[0.00,0.00,0.00] infer=3.25ms loop=4.02ms miss=0
+[2026-08-09 02:53:12] [info] [VisionLoco] source=uwb theory=[0.025,0.000,0.381] exec=[0.025,0.000,0.381] uwb_ok=true goal=[3.05,1.30,3.53,2.52] clr=[0.00,0.00,0.00] infer=3.27ms loop=4.02ms miss=0
+[2026-08-09 02:53:13] [info] [VisionLoco] source=uwb theory=[0.024,-0.000,0.224] exec=[0.024,0.000,0.224] uwb_ok=true goal=[-2.36,1.30,3.47,2.56] clr=[0.00,0.00,0.00] infer=3.27ms loop=4.03ms miss=0
+[2026-08-09 02:53:14] [info] [VisionLoco] source=uwb theory=[0.024,-0.000,-0.400] exec=[0.024,0.000,-0.400] uwb_ok=true goal=[-2.24,1.29,3.39,2.46] clr=[0.00,0.00,0.00] infer=3.27ms loop=4.03ms miss=0
+[2026-08-09 02:53:15] [info] FSM: Change state from VisionLoco to Passive
+[2026-08-09 02:53:15] [info] [VisionLoco] telemetry saved: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_025302_pid10475
+[2026-08-09 02:53:31] [info] FSM: Change state from Passive to FixStand
+[2026-08-09 02:53:33] [info] FSM: Change state from FixStand to VisionLoco
+[2026-08-09 02:53:33] [info] [VisionLoco] telemetry session: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_025333_pid10475
+[2026-08-09 02:53:33] [warning] [VisionLoco] UWB 外部控制：SwitchSet ret=0 enabled=true tracking=false，vx 硬上限 0.55m/s。
+[2026-08-09 02:53:33] [warning] [VisionLoco] waiting for initial depth: age=infs seq=0 frame=0 raw_valid=0.000 restarts=0 waited=0.000s; holding default stand
+[2026-08-09 02:53:33] [info] [depth] RealSense 424x240@30fps scale=0.00100 intrinsics=[215.3,215.3,211.9,119.3] FOV=89.1x58.3deg
+[2026-08-09 02:53:34] [info] [VisionLoco] depth recovered: age=0.014s seq=1 restart_attempts=0; resuming from zero command
+[2026-08-09 02:53:34] [warning] [VisionLoco] waiting for initial UWB: seq=6078 streak=2/3 received=1 received_age=0.079s last_valid_age=0.079s error=0 enabled=1; holding default stand
+[2026-08-09 02:53:34] [warning] [VisionLoco] waiting for stand pose: max_err=0.277rad joint=11 tilt=0.034 stable=0.02/0.30s
+[2026-08-09 02:53:34] [info] [VisionLoco] policy start pose ready: max_err=0.277rad tilt=0.034; starting recurrent policy
+[2026-08-09 02:53:34] [info] [VisionLoco] initial UWB debounce passed: 3/3 fresh callbacks; starting policy from zero command
+[2026-08-09 02:53:34] [info] [VisionLoco] source=uwb theory=[0.163,-0.000,-0.041] exec=[0.163,0.000,-0.041] uwb_ok=true goal=[-0.23,0.96,4.24,1.63] clr=[0.00,0.00,0.00] infer=3.50ms loop=4.43ms miss=0
+[2026-08-09 02:53:35] [info] [VisionLoco] source=uwb theory=[0.169,-0.000,-0.166] exec=[0.169,0.000,-0.166] uwb_ok=true goal=[-0.21,0.97,4.02,1.63] clr=[0.00,0.00,0.00] infer=3.27ms loop=4.05ms miss=0
+[2026-08-09 02:53:36] [info] [VisionLoco] source=uwb theory=[0.207,-0.000,-0.001] exec=[0.207,0.000,-0.001] uwb_ok=true goal=[-0.05,1.03,3.82,1.63] clr=[0.00,0.00,0.00] infer=3.29ms loop=4.05ms miss=0
+[2026-08-09 02:53:36] [warning] [depth] unhealthy frame: raw valid fraction 0.009631 < 0.02
+[2026-08-09 02:53:36] [critical] [VisionLoco] runtime depth stale: age=0.269s seq=77 frame=78 raw_valid=0.002 restarts=0; requesting FixStand
+[2026-08-09 02:53:36] [info] FSM: Change state from VisionLoco to FixStand
+[2026-08-09 02:53:37] [info] [VisionLoco] telemetry saved: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_025333_pid10475
+[2026-08-09 02:53:40] [info] FSM: Change state from FixStand to Passive
+[2026-08-09 02:53:54] [info] FSM: Change state from Passive to FixStand
+[2026-08-09 02:53:54] [info] FSM: Change state from FixStand to VisionLoco
+[2026-08-09 02:53:54] [info] [VisionLoco] telemetry session: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_025354_pid10475
+[2026-08-09 02:53:54] [warning] [VisionLoco] UWB 外部控制：SwitchSet ret=0 enabled=true tracking=false，vx 硬上限 0.55m/s。
+[2026-08-09 02:53:54] [warning] [VisionLoco] waiting for initial depth: age=infs seq=0 frame=0 raw_valid=0.000 restarts=0 waited=0.000s; holding default stand
+[2026-08-09 02:53:55] [info] [depth] RealSense 424x240@30fps scale=0.00100 intrinsics=[215.3,215.3,211.9,119.3] FOV=89.1x58.3deg
+[2026-08-09 02:53:55] [info] [VisionLoco] depth recovered: age=0.007s seq=1 restart_attempts=0; resuming from zero command
+[2026-08-09 02:53:55] [warning] [VisionLoco] waiting for initial UWB: seq=6168 streak=2/3 received=1 received_age=0.027s last_valid_age=0.027s error=0 enabled=1; holding default stand
+[2026-08-09 02:53:55] [warning] [VisionLoco] waiting for stand pose: max_err=0.418rad joint=7 tilt=0.267 stable=0.00/0.30s
+[2026-08-09 02:53:56] [info] FSM: Change state from VisionLoco to Passive
+[2026-08-09 02:53:56] [info] [VisionLoco] telemetry saved: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_025354_pid10475
+[2026-08-09 02:53:58] [info] FSM: Change state from Passive to FixStand
+[2026-08-09 02:54:01] [info] FSM: Change state from FixStand to VisionLoco
+[2026-08-09 02:54:01] [info] [VisionLoco] telemetry session: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_025401_pid10475
+[2026-08-09 02:54:01] [warning] [VisionLoco] UWB 外部控制：SwitchSet ret=0 enabled=true tracking=false，vx 硬上限 0.55m/s。
+[2026-08-09 02:54:01] [warning] [VisionLoco] waiting for initial depth: age=infs seq=0 frame=0 raw_valid=0.000 restarts=0 waited=0.000s; holding default stand
+[2026-08-09 02:54:01] [info] [depth] RealSense 424x240@30fps scale=0.00100 intrinsics=[215.3,215.3,211.9,119.3] FOV=89.1x58.3deg
+[2026-08-09 02:54:01] [info] [VisionLoco] depth recovered: age=0.001s seq=1 restart_attempts=0; resuming from zero command
+[2026-08-09 02:54:01] [warning] [VisionLoco] waiting for stand pose: max_err=0.265rad joint=11 tilt=0.028 stable=0.02/0.30s
+[2026-08-09 02:54:01] [info] [VisionLoco] policy start pose ready: max_err=0.266rad tilt=0.029; starting recurrent policy
+[2026-08-09 02:54:01] [info] [VisionLoco] initial UWB debounce passed: 3/3 fresh callbacks; starting policy from zero command
+[2026-08-09 02:54:01] [info] [VisionLoco] source=uwb theory=[0.085,-0.000,-0.088] exec=[0.085,0.000,-0.088] uwb_ok=true goal=[-0.55,0.93,5.10,2.03] clr=[0.00,0.00,0.00] infer=3.75ms loop=4.74ms miss=0
+[2026-08-09 02:54:02] [info] [VisionLoco] source=uwb theory=[0.218,-0.000,-0.020] exec=[0.218,0.000,-0.020] uwb_ok=true goal=[-0.01,0.98,4.98,2.03] clr=[0.00,0.00,0.00] infer=3.33ms loop=4.15ms miss=0
+[2026-08-09 02:54:03] [info] [VisionLoco] source=uwb theory=[0.184,0.000,0.134] exec=[0.184,0.000,0.134] uwb_ok=true goal=[0.15,1.00,4.42,2.03] clr=[0.00,0.00,0.00] infer=3.27ms loop=3.97ms miss=0
+[2026-08-09 02:54:04] [warning] [depth] unhealthy frame: raw valid fraction 0.003793 < 0.02
+[2026-08-09 02:54:04] [info] [VisionLoco] source=uwb theory=[0.131,0.000,0.292] exec=[0.131,0.000,0.292] uwb_ok=true goal=[0.36,1.06,4.00,2.05] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.86ms miss=0
+[2026-08-09 02:54:05] [critical] [VisionLoco] runtime depth stale: age=0.261s seq=99 frame=102 raw_valid=0.003 restarts=0; requesting FixStand
+[2026-08-09 02:54:05] [info] FSM: Change state from VisionLoco to FixStand
+[2026-08-09 02:54:05] [warning] [depth] camera restart: two consecutive unhealthy frames: raw valid fraction 0.003076 < 0.02
+[2026-08-09 02:54:05] [info] [VisionLoco] telemetry saved: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_025401_pid10475
+[2026-08-09 02:54:08] [info] FSM: Change state from FixStand to VisionLoco
+[2026-08-09 02:54:08] [info] [VisionLoco] telemetry session: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_025408_pid10475
+[2026-08-09 02:54:08] [warning] [VisionLoco] UWB 外部控制：SwitchSet ret=0 enabled=true tracking=false，vx 硬上限 0.55m/s。
+[2026-08-09 02:54:08] [warning] [VisionLoco] waiting for initial depth: age=infs seq=0 frame=0 raw_valid=0.000 restarts=0 waited=0.000s; holding default stand
+[2026-08-09 02:54:08] [info] [depth] RealSense 424x240@30fps scale=0.00100 intrinsics=[215.3,215.3,211.9,119.3] FOV=89.1x58.3deg
+[2026-08-09 02:54:08] [warning] [depth] unhealthy frame: raw valid fraction 0.014967 < 0.02
+[2026-08-09 02:54:08] [info] [VisionLoco] depth recovered: age=0.018s seq=1 restart_attempts=0; resuming from zero command
+[2026-08-09 02:54:08] [warning] [VisionLoco] waiting for initial UWB: seq=6241 streak=2/3 received=1 received_age=0.062s last_valid_age=0.062s error=0 enabled=1; holding default stand
+[2026-08-09 02:54:08] [warning] [VisionLoco] waiting for stand pose: max_err=0.273rad joint=11 tilt=0.054 stable=0.02/0.30s
+[2026-08-09 02:54:09] [critical] [VisionLoco] runtime depth stale: age=0.258s seq=1 frame=2 raw_valid=0.012 restarts=1; requesting FixStand
+[2026-08-09 02:54:09] [info] FSM: Change state from VisionLoco to FixStand
+[2026-08-09 02:54:09] [info] [VisionLoco] telemetry saved: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_025408_pid10475
+[2026-08-09 02:54:13] [info] FSM: Change state from FixStand to Passive
+[2026-08-09 02:54:35] [info] FSM: Change state from Passive to FixStand
+[2026-08-09 02:54:37] [info] FSM: Change state from FixStand to VisionLoco
+[2026-08-09 02:54:37] [info] [VisionLoco] telemetry session: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_025437_pid10475
+[2026-08-09 02:54:37] [warning] [VisionLoco] UWB 外部控制：SwitchSet ret=0 enabled=true tracking=false，vx 硬上限 0.55m/s。
+[2026-08-09 02:54:37] [warning] [VisionLoco] waiting for initial depth: age=infs seq=0 frame=0 raw_valid=0.000 restarts=0 waited=0.000s; holding default stand
+[2026-08-09 02:54:37] [info] [depth] RealSense 424x240@30fps scale=0.00100 intrinsics=[215.3,215.3,211.9,119.3] FOV=89.1x58.3deg
+[2026-08-09 02:54:37] [info] [VisionLoco] depth recovered: age=0.006s seq=1 restart_attempts=0; resuming from zero command
+[2026-08-09 02:54:37] [warning] [VisionLoco] waiting for initial UWB: seq=6385 streak=1/3 received=1 received_age=0.038s last_valid_age=0.038s error=0 enabled=1; holding default stand
+[2026-08-09 02:54:38] [warning] [VisionLoco] waiting for stand pose: max_err=0.260rad joint=11 tilt=0.037 stable=0.02/0.30s
+[2026-08-09 02:54:38] [info] [VisionLoco] policy start pose ready: max_err=0.260rad tilt=0.037; starting recurrent policy
+[2026-08-09 02:54:38] [info] [VisionLoco] initial UWB debounce passed: 3/3 fresh callbacks; starting policy from zero command
+[2026-08-09 02:54:38] [info] [VisionLoco] source=uwb theory=[0.033,0.000,0.088] exec=[0.033,0.000,0.088] uwb_ok=true goal=[0.80,0.66,4.70,1.62] clr=[0.00,0.00,0.00] infer=3.55ms loop=4.55ms miss=0
+[2026-08-09 02:54:39] [info] [VisionLoco] source=uwb theory=[0.121,0.000,0.342] exec=[0.121,0.000,0.342] uwb_ok=true goal=[0.41,0.67,4.20,1.63] clr=[0.00,0.00,0.00] infer=3.03ms loop=3.80ms miss=0
+[2026-08-09 02:54:40] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.02ms loop=3.78ms miss=0
+[2026-08-09 02:54:41] [critical] [VisionLoco] runtime depth stale: age=0.254s seq=105 frame=104 raw_valid=0.309 restarts=0; requesting FixStand
+[2026-08-09 02:54:41] [info] FSM: Change state from VisionLoco to FixStand
+[2026-08-09 02:54:42] [warning] [depth] camera restart: two consecutive frame timeouts
+[2026-08-09 02:54:42] [info] [VisionLoco] telemetry saved: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_025437_pid10475
+[2026-08-09 02:54:44] [info] FSM: Change state from FixStand to Passive
+[2026-08-09 02:55:36] [info] FSM: Change state from Passive to FixStand
+[2026-08-09 02:55:38] [info] FSM: Change state from FixStand to VisionLoco
+[2026-08-09 02:55:38] [info] [VisionLoco] telemetry session: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_025538_pid10475
+[2026-08-09 02:55:38] [warning] [VisionLoco] UWB 外部控制：SwitchSet ret=0 enabled=true tracking=false，vx 硬上限 0.55m/s。
+[2026-08-09 02:55:38] [warning] [VisionLoco] waiting for initial depth: age=infs seq=0 frame=0 raw_valid=0.000 restarts=0 waited=0.000s; holding default stand
+[2026-08-09 02:55:38] [info] [depth] RealSense 424x240@30fps scale=0.00100 intrinsics=[215.3,215.3,211.9,119.3] FOV=89.1x58.3deg
+[2026-08-09 02:55:39] [warning] [depth] camera restart: two consecutive frame timeouts
+[2026-08-09 02:55:39] [warning] [VisionLoco] waiting for initial depth: age=infs seq=0 frame=0 raw_valid=0.000 restarts=1 waited=1.000s; holding default stand
+[2026-08-09 02:55:39] [info] [depth] RealSense 424x240@30fps scale=0.00100 intrinsics=[215.3,215.3,211.9,119.3] FOV=89.1x58.3deg
+[2026-08-09 02:55:40] [info] [VisionLoco] depth recovered: age=0.007s seq=1 restart_attempts=1; resuming from zero command
+[2026-08-09 02:55:40] [warning] [VisionLoco] waiting for stand pose: max_err=0.326rad joint=11 tilt=0.077 stable=0.02/0.30s
+[2026-08-09 02:55:40] [info] [VisionLoco] policy start pose ready: max_err=0.326rad tilt=0.078; starting recurrent policy
+[2026-08-09 02:55:40] [info] [VisionLoco] initial UWB debounce passed: 3/3 fresh callbacks; starting policy from zero command
+[2026-08-09 02:55:40] [info] [VisionLoco] source=uwb theory=[0.160,-0.000,-0.043] exec=[0.160,0.000,-0.043] uwb_ok=true goal=[-0.25,0.68,5.13,-0.48] clr=[0.00,0.00,0.00] infer=3.71ms loop=4.73ms miss=0
+[2026-08-09 02:55:41] [info] [VisionLoco] source=uwb theory=[0.173,0.000,0.172] exec=[0.173,0.000,0.172] uwb_ok=true goal=[0.19,0.81,7.78,-0.72] clr=[0.00,0.00,0.00] infer=3.20ms loop=3.94ms miss=0
+[2026-08-09 02:55:42] [info] [VisionLoco] source=uwb theory=[0.212,-0.000,0.000] exec=[0.212,0.000,0.000] uwb_ok=true goal=[-0.03,0.86,10.34,0.44] clr=[0.00,0.00,0.00] infer=3.00ms loop=3.75ms miss=0
+[2026-08-09 02:55:43] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.01ms loop=3.75ms miss=0
+[2026-08-09 02:55:44] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.87ms miss=0
+[2026-08-09 02:55:45] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.87ms miss=0
+[2026-08-09 02:55:46] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.86ms miss=0
+[2026-08-09 02:55:47] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.87ms miss=0
+[2026-08-09 02:55:48] [info] [VisionLoco] source=uwb theory=[0.083,0.000,0.400] exec=[0.083,0.000,0.400] uwb_ok=true goal=[1.66,0.20,39.45,3.04] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.88ms miss=0
+[2026-08-09 02:55:49] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.86ms miss=0
+[2026-08-09 02:55:50] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.26ms loop=4.04ms miss=0
+[2026-08-09 02:55:51] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.86ms miss=0
+[2026-08-09 02:55:52] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.88ms miss=0
+[2026-08-09 02:55:53] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.90ms miss=0
+[2026-08-09 02:55:54] [warning] [VisionLoco] stop: forcing symmetric settle after 8 frames (joint_speed=2.77rad/s)
+[2026-08-09 02:55:54] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=true goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.89ms miss=0
+[2026-08-09 02:55:54] [info] [VisionLoco] stop: symmetric support captured after 20 settle frames
+[2026-08-09 02:55:55] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.10ms loop=3.88ms miss=0
+[2026-08-09 02:55:56] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.27ms loop=4.03ms miss=0
+[2026-08-09 02:55:57] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.399] exec=[0.033,0.000,-0.399] uwb_ok=true goal=[-2.88,0.37,14.90,-2.93] clr=[0.00,0.00,0.00] infer=3.25ms loop=4.06ms miss=0
+[2026-08-09 02:55:58] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.400] exec=[0.033,0.000,-0.400] uwb_ok=true goal=[-2.88,0.37,15.07,-3.05] clr=[0.00,0.00,0.00] infer=3.09ms loop=3.87ms miss=0
+[2026-08-09 02:55:59] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.400] exec=[0.033,0.000,-0.400] uwb_ok=true goal=[-2.71,0.32,15.84,2.99] clr=[0.00,0.00,0.00] infer=3.26ms loop=4.03ms miss=0
+[2026-08-09 02:56:00] [info] [VisionLoco] source=uwb theory=[0.033,-0.000,-0.400] exec=[0.033,0.000,-0.400] uwb_ok=true goal=[-2.43,0.35,16.54,2.83] clr=[0.00,0.00,0.00] infer=3.23ms loop=3.97ms miss=0
+[2026-08-09 02:56:01] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.25ms loop=4.00ms miss=0
+[2026-08-09 02:56:02] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.01ms loop=3.75ms miss=0
+[2026-08-09 02:56:02] [warning] [depth] unhealthy frame: raw valid fraction 0.019585 < 0.02
+[2026-08-09 02:56:03] [critical] [VisionLoco] runtime depth stale: age=0.262s seq=685 frame=687 raw_valid=0.007 restarts=1; requesting FixStand
+[2026-08-09 02:56:03] [info] FSM: Change state from VisionLoco to FixStand
+[2026-08-09 02:56:03] [info] [VisionLoco] telemetry saved: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_025538_pid10475
+[2026-08-09 02:56:11] [info] FSM: Change state from FixStand to Passive
+[2026-08-09 02:58:13] [info] FSM: Change state from Passive to FixStand
+[2026-08-09 02:58:15] [info] FSM: Change state from FixStand to VisionLoco
+[2026-08-09 02:58:15] [info] [VisionLoco] telemetry session: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_025815_pid10475
+[2026-08-09 02:58:15] [warning] [VisionLoco] UWB 外部控制：SwitchSet ret=0 enabled=true tracking=false，vx 硬上限 0.55m/s。
+[2026-08-09 02:58:15] [warning] [VisionLoco] waiting for initial depth: age=infs seq=0 frame=0 raw_valid=0.000 restarts=0 waited=0.000s; holding default stand
+[2026-08-09 02:58:15] [info] [depth] RealSense 424x240@30fps scale=0.00100 intrinsics=[215.3,215.3,211.9,119.3] FOV=89.1x58.3deg
+[2026-08-09 02:58:16] [info] [VisionLoco] depth recovered: age=0.003s seq=1 restart_attempts=0; resuming from zero command
+[2026-08-09 02:58:16] [warning] [VisionLoco] waiting for stand pose: max_err=0.272rad joint=11 tilt=0.042 stable=0.02/0.30s
+[2026-08-09 02:58:16] [info] [VisionLoco] policy start pose ready: max_err=0.272rad tilt=0.043; starting recurrent policy
+[2026-08-09 02:58:16] [info] [VisionLoco] initial UWB debounce passed: 3/3 fresh callbacks; starting policy from zero command
+[2026-08-09 02:58:16] [info] [VisionLoco] source=uwb theory=[0.196,0.000,0.017] exec=[0.196,0.000,0.017] uwb_ok=true goal=[0.10,0.92,6.83,-0.74] clr=[0.00,0.00,0.00] infer=4.36ms loop=5.44ms miss=0
+[2026-08-09 02:58:17] [info] [VisionLoco] source=uwb theory=[0.201,-0.000,-0.061] exec=[0.201,0.000,-0.061] uwb_ok=true goal=[-0.08,0.92,6.49,-0.75] clr=[0.00,0.00,0.00] infer=3.07ms loop=3.84ms miss=0
+[2026-08-09 02:58:18] [info] [VisionLoco] source=uwb theory=[0.184,-0.000,-0.118] exec=[0.184,0.000,-0.118] uwb_ok=true goal=[-0.15,0.92,5.84,-0.76] clr=[0.00,0.00,0.00] infer=3.06ms loop=3.80ms miss=0
+[2026-08-09 02:58:19] [info] [VisionLoco] source=uwb theory=[0.185,-0.000,-0.110] exec=[0.185,0.000,-0.110] uwb_ok=true goal=[-0.14,0.92,5.50,-0.76] clr=[0.00,0.00,0.00] infer=3.11ms loop=3.89ms miss=0
+[2026-08-09 02:58:20] [info] [VisionLoco] source=uwb theory=[0.186,0.000,0.094] exec=[0.186,0.000,0.094] uwb_ok=true goal=[0.14,0.90,5.18,-0.78] clr=[0.00,0.00,0.00] infer=3.05ms loop=3.84ms miss=0
+[2026-08-09 02:58:21] [info] [VisionLoco] source=uwb theory=[0.155,0.000,0.212] exec=[0.155,0.000,0.212] uwb_ok=true goal=[0.27,0.88,5.04,-0.77] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.92ms miss=0
+[2026-08-09 02:58:22] [info] [VisionLoco] source=uwb theory=[0.201,0.000,0.064] exec=[0.201,0.000,0.064] uwb_ok=true goal=[0.08,0.86,4.60,-0.77] clr=[0.00,0.00,0.00] infer=3.13ms loop=3.88ms miss=0
+[2026-08-09 02:58:23] [info] [VisionLoco] source=uwb theory=[0.191,0.000,0.093] exec=[0.191,0.000,0.093] uwb_ok=true goal=[0.12,0.87,4.39,-0.74] clr=[0.00,0.00,0.00] infer=3.33ms loop=4.11ms miss=0
+[2026-08-09 02:58:24] [info] [VisionLoco] source=uwb theory=[0.000,0.000,0.000] exec=[0.000,0.000,0.000] uwb_ok=false goal=[0.00,0.00,0.00,0.00] clr=[0.00,0.00,0.00] infer=3.15ms loop=3.95ms miss=0
+[2026-08-09 02:58:24] [info] FSM: Change state from VisionLoco to Passive
+[2026-08-09 02:58:25] [info] [VisionLoco] telemetry saved: /home/unitree/Kaiwu-test/lhy-test/sim2real_test_loco/deploy_loco/runtime/unitree_rl_lab_test/deploy/robots/go2_loco/../../../logs/loco_distill_20260809/logs/telemetry/session_20260809_025815_pid10475

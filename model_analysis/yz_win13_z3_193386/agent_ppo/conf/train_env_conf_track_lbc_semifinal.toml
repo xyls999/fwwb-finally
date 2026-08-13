@@ -1,0 +1,93 @@
+# LBC ablation distillation from semifinal PPO teacher.
+# Teacher input:  [proprio(45) | height_scan(256) | goal(3)] = 304
+# Student input:  [proprio(45) | depth(180*320) | goal(3)]
+# Train obs:      [proprio | height_scan | goal | depth]
+
+[env]
+num_envs = 32
+episode_length_s = 120.0
+
+[env_conf]
+task_name = "Unitree-Go2-Velocity-Camera"
+seed = 0
+
+[terrain]
+mode = "track"
+num_rows = 10
+num_cols = 10
+difficulty_range = [0.0, 1.0]
+curriculum = false
+max_init_terrain_level = 0
+
+[terrain.track]
+track_length = 5
+sub_terrains = ["pyramid_slope", "pyramid_slope_inv", "pyramid_stairs", "pyramid_stairs_inv", "open_entry_maze"]
+
+[terrain.level_mix]
+enabled = true
+levels = [0, 1, 3, 4, 5, 6, 7, 8, 9]
+weights = [0.050, 0.060, 0.080, 0.095, 0.115, 0.140, 0.160, 0.150, 0.150]
+pool_size = 200
+
+[domain_rand]
+enable_domain_rand = true
+randomize_friction = true
+friction_range = [0.45, 1.4]
+push_robots = false
+push_interval_s = 15
+max_push_vel_xy = 0.5
+
+[noise]
+add_noise = true
+
+[init_state]
+pos = [0.0, 0.0, 0.35]
+
+[commands]
+resampling_time = [2.5, 4.0]
+
+[commands.limit]
+lin_vel_x = [0.0, 0.8]
+lin_vel_y = [-0.3, 0.3]
+ang_vel_z = [-1.5, 1.5]
+
+[commands.ranges]
+lin_vel_x = [0.8, 0.8]
+lin_vel_y = [0.0, 0.0]
+ang_vel_yaw = [0.0, 0.0]
+
+[rl_navigation]
+phase_command_enabled = true
+pre_maze_lin_vel_x = [0.8, 0.8]
+slope_lin_vel_x = [0.8, 0.8]
+stairs_lin_vel_x = [0.66, 0.66]
+maze_lin_vel_x = [0.8, 0.8]
+phase_maze_goal_dist_gate = 20.0
+terrain_phase_speed_enabled = true
+eval_command_override = true
+eval_command = [0.8, 0.0, 0.0]
+
+[lbc_semifinal]
+learning_rate = 1e-4
+lr_min = 1e-5
+max_iterations = 0
+max_grad_norm = 1.0
+log_interval = 20
+monitor_interval_s = 60
+direct_save = true
+monitor_enabled = true
+num_steps_per_env = 1
+student_drive = false
+dagger_enabled = true
+dagger_start_ratio = 0.30
+dagger_end_ratio = 1.0
+dagger_ramp_iterations = 100000
+
+# Loss = scan_loss_weight * MSE(predicted_scan, height_scan)
+#      + action_loss_weight * MSE(student_action, teacher_action)
+scan_loss_weight = 1.0
+action_loss_weight = 5.0
+
+[camera.depth_camera]
+offset_pos = [0.486886, 0.024533, 0.079897]
+offset_rot = [0.995199, -0.001619, 0.097217, 0.011225]

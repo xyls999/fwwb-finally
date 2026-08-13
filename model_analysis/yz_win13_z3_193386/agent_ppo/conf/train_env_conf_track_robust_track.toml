@@ -1,0 +1,173 @@
+# Real-first, from-scratch Track PPO.  The objective is safe course completion,
+# not reproduction of the platform's pose/energy/time score formula.
+
+[env]
+num_envs = 2048
+episode_length_s = 120.0
+
+[env_conf]
+seed = 0
+
+[terrain]
+mode = "track"
+num_rows = 10
+num_cols = 10
+difficulty_range = [0.0, 1.0]
+curriculum = true
+max_init_terrain_level = 0
+
+[terrain.standard]
+sub_terrains = ["pyramid_slope", "pyramid_slope_inv", "pyramid_stairs", "pyramid_stairs_inv", "maze"]
+
+[terrain.track]
+track_length = 5
+sub_terrains = ["pyramid_slope", "pyramid_slope_inv", "pyramid_stairs", "pyramid_stairs_inv", "open_entry_maze"]
+
+[domain_rand]
+enable_domain_rand = true
+randomize_friction = true
+friction_range = [0.45, 1.35]
+push_robots = true
+push_interval_s = 25.0
+max_push_vel_xy = 0.10
+
+[noise]
+add_noise = true
+
+[init_state]
+pos = [0.0, 0.0, 0.35]
+
+[commands]
+resampling_time = [6.0, 10.0]
+
+[commands.limit]
+lin_vel_x = [0.0, 0.40]
+lin_vel_y = [0.0, 0.0]
+ang_vel_z = [0.0, 0.0]
+
+[commands.ranges]
+lin_vel_x = [0.18, 0.30]
+lin_vel_y = [0.0, 0.0]
+ang_vel_yaw = [0.0, 0.0]
+
+# Training-only actor perturbation.  The critic always receives clean state.
+# update 0-24: clean; 25-99: clean/mild; 100-249: +medium; >=250: 5% hard.
+[robustness]
+enabled = true
+goal_dims = 3
+phase_updates = [25, 100, 250]
+
+# A weak walking bootstrap only.  Navigation is optimized by path_progress.
+[rewards.track_lin_vel_xy]
+weight = 1.0
+[rewards.track_lin_vel_xy.params]
+std = 0.25
+command_name = "base_velocity"
+
+# Required by the platform's ang_vel_cmd_levels curriculum.  Keep the weight
+# tiny because the real navigation objective, not a zero-yaw command, decides
+# when the robot should turn toward UWB.
+[rewards.track_ang_vel_z]
+weight = 0.05
+[rewards.track_ang_vel_z.params]
+std = 0.25
+command_name = "base_velocity"
+
+[rewards.path_progress]
+weight = 4.0
+[rewards.path_progress.params]
+max_speed = 0.8
+negative_scale = 0.25
+
+[rewards.bearing_progress]
+weight = 0.25
+[rewards.bearing_progress.params]
+max_rate = 1.0
+negative_scale = 0.25
+stop_radius = 1.0
+
+[rewards.reach_goal]
+weight = 300.0
+[rewards.reach_goal.params]
+threshold = 0.60
+
+[rewards.settled_goal]
+weight = 100.0
+[rewards.settled_goal.params]
+threshold = 0.60
+max_linear_speed = 0.18
+max_yaw_rate = 0.30
+
+[rewards.goal_braking]
+weight = -2.0
+[rewards.goal_braking.params]
+slow_radius = 1.50
+stop_radius = 0.60
+max_decel = 0.35
+
+[rewards.stuck]
+weight = -1.5
+[rewards.stuck.params]
+window_s = 1.50
+displacement = 0.03
+goal_radius = 1.0
+
+[rewards.unsafe_tilt]
+weight = -8.0
+[rewards.unsafe_tilt.params]
+roll_limit = 0.35
+pitch_limit = 0.60
+
+[rewards.tilt_recovery]
+weight = 0.60
+[rewards.tilt_recovery.params]
+trigger_roll = 0.22
+trigger_pitch = 0.35
+scale = 0.08
+
+[rewards.termination]
+weight = -250.0
+
+[rewards.undesired_contacts]
+weight = -1.0
+[rewards.undesired_contacts.params]
+threshold = 1
+
+[rewards.feet_slide]
+weight = -0.20
+
+[rewards.lin_vel_z]
+weight = -2.0
+
+[rewards.ang_vel_xy]
+weight = -0.05
+
+[rewards.joint_acc]
+weight = -2.5e-7
+
+[rewards.joint_torques]
+weight = -1.0e-4
+
+[rewards.dof_pos_limits]
+weight = -2.0
+
+[rewards.action_rate]
+weight = -0.01
+
+[rewards.action_smoothness]
+weight = -0.01
+
+[rewards.feet_air_time]
+weight = 1.0
+[rewards.feet_air_time.params]
+command_name = "base_velocity"
+threshold = 0.50
+
+[rewards.action_magnitude_limit]
+weight = -0.10
+[rewards.action_magnitude_limit.params]
+soft_limit = 2.5
+hard_limit = 3.5
+
+[rewards.navigation_time]
+weight = -0.002

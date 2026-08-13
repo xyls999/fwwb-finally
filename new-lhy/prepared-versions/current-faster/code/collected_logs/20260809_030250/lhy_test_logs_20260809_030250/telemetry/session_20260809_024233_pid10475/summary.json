@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "session_id": "session_20260809_024233_pid10475",
+  "status": "normal_exit",
+  "end_unix_ms": 1786214561445,
+  "duration_ms": 7871,
+  "telemetry_rows": 143,
+  "events": 20,
+  "depth_frames": 13
+}

@@ -1,0 +1,4 @@
+Version: previous-1
+Source: immutable backup E:\fwwb\new-lhy\backups\1
+Behavior: previous deployment with maze speed limit disabled and legacy disabled configuration retained.
+One click: deploy-and-start.cmd

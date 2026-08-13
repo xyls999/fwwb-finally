@@ -1,0 +1,10 @@
+schema_version,unix_ms,t_ms,frame,severity,event,operation,detail
+2,1786215248404,0,0,INFO,OPERATION_CHANGE,WAIT_DEPTH,NONE -> WAIT_DEPTH; VisionLoco entered; waiting for the first healthy depth frame
+2,1786215248404,0,0,INFO,VISION_LOCO_ENTER,WAIT_DEPTH,controller state entered
+2,1786215248867,464,0,INFO,OPERATION_CHANGE,WAIT_UWB,WAIT_DEPTH -> WAIT_UWB; healthy depth stream acquired
+2,1786215248868,464,0,INFO,DEPTH_READY,WAIT_UWB,first healthy depth frame accepted
+2,1786215248987,583,0,INFO,OPERATION_CHANGE,STAND,WAIT_UWB -> STAND; waiting for standing pose before policy inference
+2,1786215249107,704,0,ERROR,OPERATION_CHANGE,FAILSAFE,STAND -> FAILSAFE; runtime depth stream became stale
+2,1786215249107,704,0,ERROR,DEPTH_STALE,FAILSAFE,runtime depth watchdog requested FixStand
+2,1786215249127,723,0,INFO,VISION_LOCO_EXIT,FAILSAFE,controller state exited
+2,1786215249127,723,0,INFO,SESSION_END,FAILSAFE,policy_fault

@@ -1,0 +1,82 @@
+FSM:
+  _: # 当前部署只启用这三个状态。
+    Passive:
+      id: 1
+    FixStand:
+      id: 2
+    VisionLoco:
+      id: 4
+      type: VisionLoco
+
+  Passive:
+    transitions:
+      FixStand: LT + A.on_pressed
+    mode: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    kd: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+
+  FixStand:
+    transitions:
+      Passive: LT + Y.on_pressed
+      VisionLoco: LT + X.on_pressed
+    kp: [60, 80, 80, 60, 80, 80, 60, 80, 80, 60, 80, 80]
+    kd: [5, 4, 4, 5, 4, 4, 5, 4, 4, 5, 4, 4]
+    ts: [0, 1, 2]
+    qs:
+      - []
+      - [0.0, 1.36, -2.65, 0.0, 1.36, -2.65, 0.0, 1.36, -2.65, 0.0, 1.36, -2.65]
+      - [0.0, 0.8, -1.5, 0.0, 0.8, -1.5, 0.0, 0.8, -1.5, 0.0, 0.8, -1.5]
+
+  VisionLoco:
+    transitions:
+      Passive: LT + Y.on_pressed
+
+    # 模型目录同时提供 policy.onnx 和 params/deploy.yaml。动作映射、控制周期
+    # 以及 UWB 命令合约均从 deploy.yaml 读取，避免与模型配置漂移。
+    policy_dir: ../../../logs/loco_lbc_181984
+
+    depth:
+      source: realsense
+      constant_value: 0.6 # 仅供 --check/无相机链路测试使用。
+      max_age_s: 0.25     # 运行中过期时复用最后一张有效深度图。
+
+    # UWB 模式会用同一数据包覆盖 goal 和速度命令。
+    goal: [0.0, 0.0, 10.0, 0.0]
+    command_source: uwb
+    fixed_cmd: [0.55, 0.0, 0.0]
+
+    # 不修改 ONNX 的 raw action，只在映射到物理关节后应用 Go2 软限位。
+    safety:
+      enabled: true
+      target_lower: [-0.9425, -0.9425, -0.9425, -0.9425, -1.3177, -1.3177, -0.2705, -0.2705, -2.6285, -2.6285, -2.6285, -2.6285]
+      target_upper: [0.9425, 0.9425, 0.9425, 0.9425, 3.2376, 3.2376, 4.2848, 4.2848, -0.9320, -0.9320, -0.9320, -0.9320]
+
+    # 这里只保留真机 UWB 接口、采样有效性和诊断参数。速度投影参数属于模型
+    # 合约，位于 loco_lbc_181984/params/deploy.yaml:command_contract。
+    uwb:
+      topic: rt/uwbstate
+      sport_state_topic: rt/sportmodestate
+      bearing_filter_alpha: 1.0
+      position_filter_alpha: 1.0
+      stale_timeout: 0.50
+      initial_valid_samples: 3
+      initial_signal_timeout_s: 2.0
+      policy_start_pose_gate_enabled: true
+      policy_start_pose_max_error_rad: 0.45
+      policy_start_pose_max_tilt: 0.20
+      policy_start_pose_confirm_s: 0.30
+      diagnostic_feedback: true
+      velocity_filter_alpha: 0.20
+
+    logging:
+      enabled: true
+      telemetry_frame_hz: 25.0
+      depth_preview_hz: 1.0
+      depth_preview_height: 45
+      depth_preview_width: 80
+      max_session_mb: 512
+      retention_sessions: 32
+      model_label: track_lbc_181984
+      model_sha256: 30edae86f9aa5eec333286e06d0e68186a0f1acb3c5ca5356006448538d0eae4
+      flush_every: 50
+      max_consecutive_errors: 5
+      max_raw_action_abs: 20.0

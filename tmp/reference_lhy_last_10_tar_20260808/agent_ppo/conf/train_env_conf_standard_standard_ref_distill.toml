@@ -1,0 +1,25 @@
+# Overrides merged on top of train_env_conf_standard_locomotion.toml.
+# The environment, terrain, commands and observations therefore remain exactly
+# aligned with the provincial standard teacher.
+
+[env]
+num_envs = 1024
+
+[standard_ref_distill]
+learning_rate = 3e-4
+max_iterations = 5000
+num_steps_per_env = 24
+log_interval = 50
+save_interval = 500
+max_grad_norm = 1.0
+
+# Train the official Stage-1 actor/encoder and critic from the provincial
+# teacher's deterministic actions and values.
+action_loss_weight = 1.0
+value_loss_weight = 0.25
+
+# false: teacher drives the environment throughout training.
+# true: after teacher_warmup_iterations, student drives while teacher labels
+# the visited states (DAgger-like closed-loop correction).
+student_drive = true
+teacher_warmup_iterations = 300

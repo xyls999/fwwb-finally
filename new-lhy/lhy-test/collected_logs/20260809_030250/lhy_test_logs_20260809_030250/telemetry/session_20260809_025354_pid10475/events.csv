@@ -1,0 +1,9 @@
+schema_version,unix_ms,t_ms,frame,severity,event,operation,detail
+2,1786215234824,0,0,INFO,OPERATION_CHANGE,WAIT_DEPTH,NONE -> WAIT_DEPTH; VisionLoco entered; waiting for the first healthy depth frame
+2,1786215234824,0,0,INFO,VISION_LOCO_ENTER,WAIT_DEPTH,controller state entered
+2,1786215235268,444,0,INFO,OPERATION_CHANGE,WAIT_UWB,WAIT_DEPTH -> WAIT_UWB; healthy depth stream acquired
+2,1786215235268,444,0,INFO,DEPTH_READY,WAIT_UWB,first healthy depth frame accepted
+2,1786215235607,783,0,INFO,OPERATION_CHANGE,STAND,WAIT_UWB -> STAND; waiting for standing pose before policy inference
+2,1786215236367,1543,0,INFO,OPERATION_CHANGE,WAIT_UWB,STAND -> WAIT_UWB; waiting for consecutive valid UWB packets
+2,1786215236674,1850,0,INFO,VISION_LOCO_EXIT,WAIT_UWB,controller state exited
+2,1786215236674,1850,0,INFO,SESSION_END,WAIT_UWB,normal_exit

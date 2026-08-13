@@ -1,0 +1,7 @@
+schema_version,record,unix_ms,t_ms,frame,operation,depth_sequence,depth_age_s,offset_bytes,length_bytes,height,width,encoding
+2,0,1786215278554,1168,0,TURN_LEFT,23,0.001516,0,3600,45,80,u8_normalized_depth_over_5m
+2,1,1786215279014,1627,23,FORWARD_LEFT,36,0.024091,3600,3600,45,80,u8_normalized_depth_over_5m
+2,2,1786215279974,2587,71,FORWARD,65,0.020102,7200,3600,45,80,u8_normalized_depth_over_5m
+2,3,1786215280454,3067,95,WAIT_UWB,79,0.030912,10800,3600,45,80,u8_normalized_depth_over_5m
+2,4,1786215280654,3267,105,FORWARD_RIGHT,85,0.030988,14400,3600,45,80,u8_normalized_depth_over_5m
+2,5,1786215281495,4108,147,WAIT_UWB,105,0.205503,18000,3600,45,80,u8_normalized_depth_over_5m
